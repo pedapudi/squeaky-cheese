@@ -88,7 +88,7 @@ export function showBin(C, id, start) {
     <div style="margin-top:48px"><h3>Where the numbers come from</h3><p class="note">Bar: the value used. Dots: what each source gives, at its distance from that value. The line spans 8 mm either side.</p>
     <table><tr><th>Dimension<th style="text-align:right">Used, mm<th>Sources, difference<th>Readings</tr>${b.evidence.map(e => `<tr><td>${esc(e.what)}<td class="n">${mm(e.use)}<td>${strip(e)}<td><p>${e.readings.map(r => `${link(r.from)}: ${r.min ? 'at least ' : ''}${mm(r.value)}`).join(', ')}</p><p class="note">${esc(e.note)}</p></tr>`).join('')}</table></div>`;
   if (start) $('#start').onclick = () => start(id); box.scrollTop = 0; scrollTo(0, 0);
-  const stage = $('#model'), rise = t.height * 1.05, view = new View({az:.55, el:.68}), fit = () => Math.min((stage.clientWidth - 90) / (t.width * .85 + t.depth * .53), (stage.clientHeight - 40) / ((t.width * .53 + t.depth * .85) * .63 + (t.height + rise) * .78));
+  const stage = $('#model'), rise = t.height * 1.05, view = new View({az:.55, el:.68}), fit = () => Math.min((stage.clientWidth - 130) / (t.width * .85 + t.depth * .53), (stage.clientHeight - 40) / ((t.width * .53 + t.depth * .85) * .63 + (t.height + rise) * .78));
   const fig = new Figure(stage, {view, parts:partsOf(b, f, `catalog/${id}/block.stl`), size:[t.width, t.depth, t.height], k:fit(), rise:rise + t.insert_height * .4}); figures.push(fig); fig.lift = rise; onPreset(box, view);
   $('#lower').oninput = e => { fig.lift = rise * (1 - e.target.value / 100); view.redraw(); }; new ResizeObserver(() => { fig.k = fit(); view.redraw(); }).observe(stage);
 }

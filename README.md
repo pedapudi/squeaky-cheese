@@ -2,6 +2,8 @@
 
 Designs 3D-printable inserts for Milwaukee Packout bins and drawers from photos of the objects they will hold. A person can work in the web page, and an AI agent can work through MCP tools. Both edit the same projects, and the page shows an agent's changes within about two seconds.
 
+The container catalog is online in 3D: https://pedapudi.github.io/squeaky-cheese/. The designer runs on your own computer.
+
 ## Run it
 
 ```
