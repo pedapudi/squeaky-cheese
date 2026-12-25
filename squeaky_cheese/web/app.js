@@ -78,6 +78,7 @@ function bin() {
   const b = binOf(), t = P.tub, held = b.tub.ribs.length + b.tub.blocks.length; if ($('#bin').contains(document.activeElement)) return;
   $('#bin').innerHTML = `<h3>${esc(b.name)}</h3><p class="note">${{'cross-checked':'The main dimensions agree across three published designs.', 'photo-measured':'The separator holders were measured on a catalog photo.', estimated:'Some dimensions are assumed to equal those of a similar container.', published:'Milwaukee publishes the width, depth and height, rounded to 0.1 in.', measured:'The dimensions are your measurements.'}[P.confidence]} <a href="#/bin/${b.id}">Dimensions and sources</a></p>` +
     field('Insert height', 'height', P.height) + field('Gap to bin, per side', 'fit', P.fit, 0.1) +
+    [['notches', 'Finger notches'], ['vents', 'Air holes'], ['tabs', 'Corner tabs for printing']].map(([k, name]) => `<label>${name}<input type="checkbox" data-key="${k}" ${P[k] ?? true ? 'checked' : ''}></label>`).join('') +
     `<details ${binOpen ? 'open' : ''}><summary>Correct the interior</summary>${field('Width at the rim', 'width', t.width)}${field('Depth at the rim', 'depth', t.depth)}${field('Floor to rim', 'bin_height', t.height)}${field('Corner clip leg', 'corner', t.corner)}${field('Lean at floor, per side', 'bevel_run', t.bevel_run)}${field('Lean starts at height', 'bevel_rise', t.bevel_rise)}
     ${held ? `<label>Separator holders<input type="checkbox" data-key="ribs" ${t.ribs.length ? 'checked' : ''}></label>` : ''}<p class="note">The walls lean in towards the floor. Enter how much narrower the floor is on each side, and the height at which the lean starts.</p></details>`;
   $('#bin details').ontoggle = e => binOpen = e.target.open;
@@ -104,16 +105,21 @@ function plan() {
   const step = Math.max(w, d) > 250 ? 100 : 20;
   for (let v = -step * Math.floor(w / 2 / step); v <= w / 2; v += step) { el('path', {d:`M${v} ${d / 2 + 3 * u}v${5 * u}`, stroke:INK, 'stroke-width':u}, s); text(v, d / 2 + 22 * u, mm(v), {'text-anchor':'middle'}); }
   for (let v = -step * Math.floor(d / 2 / step); v <= d / 2; v += step) { el('path', {d:`M${-w / 2 - 3 * u} ${-v}h${-5 * u}`, stroke:INK, 'stroke-width':u}, s); text(-w / 2 - 12 * u, -v + 5 * u, mm(v), {'text-anchor':'end'}); }
+  // Notches and air holes go through to the floor; the dashed line is the undercut that a fingertip hooks under.
+  el('g', {}, g).innerHTML = `<clipPath id="inside"><path d="${path(P.rim)}"/></clipPath>`;
+  const openings = to => { const o = el('g', {'clip-path':'url(#inside)', 'pointer-events':'none'}, to); for (const r of P.openings) el('path', {d:path(r), fill:PAPER, stroke:INK, 'stroke-width':1.5 * u}, o); for (const r of P.undercuts) el('path', {d:path(r), fill:'none', stroke:INK, 'stroke-width':1.2 * u, 'stroke-dasharray':`${4 * u} ${3 * u}`}, o); };
   const bad = new Set(P.issues.filter(i => i.level === 'error').map(i => i.item)), line = f.cut === INK ? f.field : INK;
+  const names = [];
   for (const c of P.cuts) {
     const i = P.items.find(i => i.id === c.item), on = i.id === sel, node = el('g', {class:'pocket', 'data-item':i.id, tabindex:0, role:'button', 'aria-label':i.name}, g), fault = bad.has(i.id);
     const body = el('g', {transform:pose(c, i)}, node);
     el('path', {d:path(c.shape), fill:fault ? RED : f.cut, stroke:on ? '#fffdf5' : 'none', 'stroke-width':3 * u, 'paint-order':'stroke'}, body);
     for (const r of c.contours) el('path', {d:path(r), fill:'none', stroke:fault ? '#fffdf5' : line, 'stroke-width':1.3 * u}, body);
-    text(i.x, -i.y + 5 * u, i.name, {transform:'scale(1,-1)', 'text-anchor':'middle', 'pointer-events':'none', style:`font-size:${16 * u}px; fill:${f.cut === INK || fault ? '#fffdf5' : INK}; stroke:${fault ? RED : f.cut}; stroke-width:${5 * u}px; paint-order:stroke; stroke-linejoin:round`}, node);
+    names.push(() => text(i.x, -i.y + 5 * u, i.name, {transform:'scale(1,-1)', 'text-anchor':'middle', 'pointer-events':'none', style:`font-size:${16 * u}px; fill:${f.cut === INK || fault ? '#fffdf5' : INK}; stroke:${fault ? RED : f.cut}; stroke-width:${5 * u}px; paint-order:stroke; stroke-linejoin:round`}, over));
     if (fault) el('g', {transform:`translate(${i.x} ${i.y + size(i)[1] / 2 + 34 * u}) scale(${.5 * u} ${-.5 * u})`, 'pointer-events':'none'}, node).innerHTML = burst('CLUNK!', PAPER, RED);
     if (on) { const a = i.angle * Math.PI / 180, r = size(i)[0] / 2 + 13 * u; el('circle', {cx:i.x + r * Math.cos(a), cy:i.y + r * Math.sin(a), r:7 * u, fill:'#fffdf5', stroke:INK, 'stroke-width':2 * u, 'data-turn':i.id, style:'cursor:grab'}, g); }
   }
+  openings(g); const over = el('g', {'pointer-events':'none'}, g); names.forEach(draw => draw());
   // Side view, looking from the front: the insert, its pockets, and each object standing in its pocket.
   const v = el('g', {transform:`translate(0 ${base}) scale(1 -1)`}, s);
   v.innerHTML = sideView(t, P.holders, H, f.field, `fill="none" stroke="${INK}" stroke-width="${u}"`, P.fit, '<g></g>'); const inside = v.querySelector('g:not([clip-path])');

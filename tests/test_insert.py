@@ -1,6 +1,10 @@
+import math
+
 import numpy as np
 import pytest
-from shapely.geometry import box
+from shapely import affinity
+from shapely.geometry import Polygon, box
+from shapely.ops import unary_union
 
 from squeaky_cheese import insert
 from squeaky_cheese.bins import BINS, octagon_at, section
@@ -55,8 +59,8 @@ def test_gauge_is_a_thin_ring():
 
 
 def test_pocket_has_its_depth_and_size():
-    p = project(items=[item()])
-    before, after = insert.build(project(), TUB).volume(), insert.build(p, TUB).volume()
+    p = project(items=[item()], notches=False, vents=False)
+    before, after = insert.build({**p, "items": []}, TUB).volume(), insert.build(p, TUB).volume()
     assert before - after == pytest.approx(insert.pocket(p["items"][0]).area * 20, rel=1e-3)
 
 
@@ -76,3 +80,68 @@ def test_arrange_separates_items():
     p = project(items=[item(id=f"i{n}", length=30, width=15) for n in range(4)])
     insert.arrange(p, TUB)
     assert not [i for i in insert.check(p, TUB) if i["level"] == "error"]
+
+
+def layers(solid, step=0.5):
+    z = np.arange(0.01, solid.bounding_box()[5], step)
+    return [unary_union([]) if not rings else _area(rings) for rings in (solid.slice(v).to_polygons() for v in z)]
+
+
+def _area(rings):
+    """Rings as an area: anticlockwise ones are solid, clockwise ones are holes."""
+    polys = [(Polygon(r), sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(r, np.roll(r, -1, 0)))) for r in rings if len(r) > 2]
+    return unary_union([p.buffer(0) for p, a in polys if a > 0]).difference(unary_union([p.buffer(0) for p, a in polys if a < 0]))
+
+
+@pytest.mark.parametrize("height", [15, 34.3])
+@pytest.mark.parametrize("bin", BINS)
+def test_prints_without_supports(bin, height):
+    """Each layer rests on the one below and reaches past it by no more than a 45 degree slope allows."""
+    p, tub = project(bin, [item(finger=True, depth=12)], height=height), BINS[bin]["tub"]
+    for solid in (insert.tabs(insert.build(p, tub), p, tub), insert.tabs(insert.gauge(p, tub), p, tub)):
+        cut = layers(solid)
+        for below, above in zip(cut, cut[1:]):
+            assert above.difference(below.buffer(0.5 + 0.02, join_style="mitre")).area < 0.01
+        assert len(solid.decompose()) == 1
+
+
+@pytest.mark.parametrize("bin", BINS)
+def test_air_can_get_under_the_insert(bin):
+    """Lifted at 0.1 m/s, the insert must not be held down by more than twice its own weight.
+
+    Air enters through the gap at the edge (laminar flow in a slot), the vents, and the quarter of each notch that a
+    finger leaves open (flow through an orifice, coefficient 0.6). The insert weighs as much as PLA at 25 % fill.
+    """
+    p, tub, speed = project(bin), BINS[bin]["tub"], 0.1
+    p["height"] = min(p["height"], 34.3)
+    out = octagon_at(tub, p["height"])
+    area, edge, gap = out.area * 1e-6, out.length * 1e-3, p["fit"] * 1e-3
+    holes = (sum(v.area for v in insert.vents(p, tub)) + 0.25 * sum(n.intersection(out).area for n, *_ in insert.notches(p, tub))) * 1e-6
+    # slot * dp + hole * sqrt(dp) = area * speed, a quadratic in sqrt(dp)
+    slot, hole = edge * gap ** 3 / (12 * 1.8e-5 * p["height"] * 1e-3), 0.6 * holes * math.sqrt(2 / 1.2)
+    suction = ((math.sqrt(hole ** 2 + 4 * slot * area * speed) - hole) / (2 * slot)) ** 2 * area
+    weight = insert.build(p, tub).volume() * 1e-9 * 1240 * 0.25 * 9.8
+    print(f"{bin}: suction {suction:.1f} N, weight {weight:.1f} N")
+    assert suction < 2 * weight
+
+
+@pytest.mark.parametrize("bin", BINS)
+def test_notches_lift_level_and_leave_walls(bin):
+    tub, p = BINS[bin]["tub"], project(bin, [item(60, 13, depth=12, angle=30)])
+    a, b = insert.notches(p, tub)
+    assert affinity.rotate(a[0], 180, origin=(0, 0)).symmetric_difference(b[0]).area < 1e-6
+    for shape, under, _ in (a, b):
+        for part in filter(None, (shape, under)):
+            assert part.distance(insert.pocket(p["items"][0])) >= insert.WALL - 1e-6
+        assert all(shape.distance(box(*c[0])) >= insert.WALL - 1e-6 for c in insert.cavities(tub, p["height"], p["fit"]))
+
+
+def test_notches_give_way_and_say_so():
+    p = project(items=[item(74, 74, depth=12)])
+    assert insert.notches(p, TUB) == [] and any("finger notches" in i["message"] for i in insert.check(p, TUB))
+
+
+def test_vents_stay_out_of_open_compartments():
+    p = project(items=[item(50, 50, thickness=None)])
+    assert all(v.disjoint(insert.pocket(p["items"][0])) for v in insert.vents(p, TUB))
+    assert insert.vents(project(items=[item(50, 50)]), TUB)[0].within(insert.pocket(p["items"][0]))

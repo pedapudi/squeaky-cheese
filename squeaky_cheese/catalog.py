@@ -137,12 +137,17 @@ def light(mesh):
     return insert.to_trimesh(solid.simplify(1e-3))
 
 
+def blank(tub):
+    """An insert with no pockets yet, as the container's page shows it."""
+    return insert.to_trimesh(insert.build({"items": [], "height": tub["insert_height"], "fit": 0.4}, tub))
+
+
 def example():
     """The insert in the opening picture of the web page: a line level and two sockets in the small bin."""
     ring = lambda r: [[r * np.cos(a), r * np.sin(a)] for a in np.linspace(0, 2 * np.pi, 40, endpoint=False)]
-    item = {"clearance": 0.5, "finger": False, "angle": 0}
+    item = {"clearance": 0.5, "finger": False, "angle": 0, "thickness": 20}
     items = [{**item, "outline": [[-40, -6.5], [40, -6.5], [40, 6.5], [-40, 6.5]], "x": 0, "y": 0, "angle": 45, "depth": 13, "finger": True},
-             {**item, "outline": ring(10), "x": -21, "y": 21, "depth": 20}, {**item, "outline": ring(8.5), "x": 21, "y": -21, "depth": 20}]
+             {**item, "outline": ring(10), "x": -20, "y": 20, "depth": 20}, {**item, "outline": ring(8.5), "x": 20, "y": -20, "depth": 20}]
     return insert.build({"items": items, "height": 34.3, "fit": 0.4}, BINS["low-profile-small"]["tub"])
 
 
@@ -172,7 +177,7 @@ def build(id, cli):
         light(meshes["Tub"]).export(d / "tub.stl")
         if names:
             trimesh.util.concatenate([light(meshes[n]) for n in names]).export(d / "holders.stl")
-        insert.to_trimesh(insert.block(tub, tub["insert_height"], 0.4)).export(d / "block.stl")
+        blank(tub).export(d / "block.stl")
     return f"{id:22} {len(names):2} holder parts   tub {volume / 1000:8.2f} cm3   (computed {want / 1000:8.2f})"
 
 

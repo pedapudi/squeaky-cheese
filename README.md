@@ -24,6 +24,18 @@ The first trace downloads the SAM 2.1 outline model (about 180 MB, Apache-2.0). 
 
 If the gauge does not fit, measure the container and enter the sizes under **Correct the interior**.
 
+## Print and use the insert
+
+Print the insert as it stands in the file, with its floor on the bed and supports turned off. The designer adds these features, and each can be turned off next to the insert height:
+
+- **Finger notches.** Two notches at opposite edges reach from the top to the floor. Hook a fingertip under the 45 degree undercut in each one and lift. Inserts wider than 120 mm get notches for three fingers, for lifting with two hands. The notches move to where the pockets leave room, and **Checks** reports when there is none.
+- **Air holes.** Holes 10 mm wide, about 80 mm apart, let air in under the insert. Without them, lifting a drawer insert quickly would take a calculated 135 N, because air enters only through the narrow gap at the edge. With the holes and notches the figure is 11 N, less than the weight of the insert. Holes stay out of compartments for loose parts.
+- **Corner tabs.** Round tabs 0.4 mm thick hold the corners on the print bed, where a print starts to warp. Cut them off with a knife and trim the edge flush, because the insert has a gap of only 0.4 mm to the bin.
+
+The upright corners are rounded, which also reduces warping. Every cavity on the underside has a 45 degree roof, so that it prints without support.
+
+A sparse infill of 10 to 15% shrinks with less force than a dense one. The infill value is general printing practice and has not been tested on these inserts.
+
 ## Connect an AI agent
 
 Start the server, then register its MCP address.
@@ -64,7 +76,7 @@ This writes the 3D catalog as a static web site. The insert designer is left out
 uv run pytest
 ```
 
-The tests lower an insert into the SolidCraft model of every container and require zero overlap at each height. They also check that an insert without notches collides with the separator holders.
+The tests lower an insert into the SolidCraft model of every container and require zero overlap at each height. They also check that an insert without room for the separator holders collides with them. Further tests compare each layer of an insert with the layer below to confirm that it needs no supports, and calculate the suction when it is lifted.
 
 ## Code
 

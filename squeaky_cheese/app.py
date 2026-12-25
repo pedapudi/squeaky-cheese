@@ -29,7 +29,7 @@ from starlette.responses import FileResponse, JSONResponse, Response
 from starlette.staticfiles import StaticFiles
 
 from . import insert, photo
-from .bins import BINS, octagon_at, section
+from .bins import BINS, octagon_at
 from .catalog import OUT as CATALOG, holder_boxes, page_data, rings
 
 DATA = Path(os.environ.get("SQUEAKY_CHEESE_DATA", "projects")).resolve()
@@ -120,7 +120,7 @@ def _summary(p):
         length, width = np.ptp(np.array(i["outline"]), axis=0)
         items.append({**{k: v for k, v in i.items() if k not in ("outline", "seen")}, "length": round(float(length), 1), "width": round(float(width), 1)})
     photos = [{k: v for k, v in ph.items() if k != "calibration"} | {"calibrated": bool(ph["calibration"])} for ph in p["photos"]]
-    return {**{k: p[k] for k in ("id", "rev", "name", "bin", "height", "fit", "confidence")}, "tub": tub,
+    return {**{k: p[k] for k in ("id", "rev", "name", "bin", "height", "fit", "confidence")}, **{k: p.get(k, True) for k in ("notches", "vents", "tabs")}, "tub": tub,
             "items": items, "photos": photos, "issues": insert.check(p, tub)}
 
 
@@ -177,15 +177,20 @@ def update_project(project: str, name: str | None = None, height: Mm | None = No
                    corner: Annotated[float, Field(ge=0, le=60)] | None = None,
                    bevel_run: Annotated[float, Field(ge=0, le=60)] | None = None,
                    bevel_rise: Annotated[float, Field(ge=0, le=60)] | None = None,
-                   ribs: bool | None = None) -> dict:
+                   ribs: bool | None = None, notches: bool | None = None, vents: bool | None = None,
+                   tabs: bool | None = None) -> dict:
     """Changes the insert or corrects the bin's interior dimensions with measured ones.
 
     height: insert height. fit: gap to the bin on every side. width, depth: interior between the walls just
     above the floor bevel. bin_height: floor to rim. corner: leg of the 45 degree corner clip. bevel_run and
     bevel_rise: how far the floor bevel comes in and goes up. ribs: false if the bin has no separator holders.
+
+    notches: two finger notches at opposite edges for lifting the insert out. They move to where the pockets leave room.
+    vents: holes that let air in under the insert as it is lifted. tabs: thin tabs at the corners of the exported file
+    that hold them on the print bed; the person cuts them off after printing. All three are on by default.
     """
     p = _load(project)
-    for k, v in {"name": name, "height": height, "fit": fit}.items():
+    for k, v in {"name": name, "height": height, "fit": fit, "notches": notches, "vents": vents, "tabs": tabs}.items():
         if v is not None:
             p[k] = v
     measured = {k: v for k, v in {"width": width, "depth": depth, "height": bin_height, "corner": corner,
@@ -438,12 +443,15 @@ def check(project: str) -> dict:
 @op()
 def export(project: str, part: Literal["insert", "gauge"] = "insert", format: Literal["stl", "3mf"] = "3mf") -> dict:
     """Writes the printable file and returns its path. "gauge" is a thin ring with the insert's outside shape: print
-    it first to confirm the fit in the bin."""
+    it first to confirm the fit in the bin. Both print as they stand, without supports. Tell the person to cut off the
+    corner tabs if the file has them."""
     p = _load(project)
     errors = [i["message"] for i in insert.check(p, tub_of(p)) if i["level"] == "error"]
     if errors and part == "insert":
         raise ValueError("Fix these first: " + " ".join(errors))
     solid = (insert.build if part == "insert" else insert.gauge)(p, tub_of(p))
+    if p.get("tabs", True):
+        solid = insert.tabs(solid, p, tub_of(p))
     mesh = insert.to_trimesh(solid)
     f = _dir(project) / f"{project}-{part}.{format}"
     mesh.export(f)
@@ -489,7 +497,9 @@ def files(request):
                     lines = insert.contours(shape, i["depth"], max(tub["width"], tub["depth"]) / 60)
                     drawn.append({"item": i["id"], "pocket": rings(insert.pocket(i)), "shape": rings(shape), "contours": [rings(c) for c in lines]})
                 return JSONResponse({**p, "tub": tub, "issues": insert.check(p, tub), "cuts": drawn, "holders": holder_boxes(tub), "rim": rings(octagon_at(tub, tub["height"])),
-                                     "top": rings(section(tub, p["height"] - 0.01, p["fit"])), "floor": rings(section(tub, 0, p["fit"]))})
+                                     "top": rings(insert.free(tub, p["height"], p["height"] - 0.01, p["fit"])), "floor": rings(insert.free(tub, p["height"], 0, p["fit"])),
+                                     "openings": [rings(s) for s in [n for n, *_ in insert.notches(p, tub)] + insert.vents(p, tub)],
+                                     "undercuts": [rings(u) for _, u, _ in insert.notches(p, tub) if u]})
             if name == "plan.png":
                 return Response(_png(insert.draw(p, tub_of(p))), media_type="image/png")
             if m := re.fullmatch(r"(p\d+)-flat\.jpg", name):
