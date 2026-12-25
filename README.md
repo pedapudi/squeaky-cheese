@@ -40,13 +40,21 @@ Agents receive a picture with most results, such as the traced outline on the ph
 
 ## Catalog models
 
-`squeaky_cheese/catalog/<id>/` holds a SolidCraft model, a STEP file and STL meshes for each container. They are built from `squeaky_cheese/bins.json`:
+`squeaky_cheese/catalog/<id>/` holds a SolidCraft model and a STEP file for each container, and light STL meshes for the web page: the container, its separator holders, and the block that an insert is cut from. They are built from `squeaky_cheese/bins.json`:
 
 ```
 SOLIDCRAFT_CLI=/path/to/solidcraft-cli uv run python -m squeaky_cheese.catalog
 ```
 
 Run this after changing `bins.json`. The build stops if the volume of a model differs from the volume computed from its dimensions.
+
+## Publish the catalog
+
+```
+uv run python -m squeaky_cheese.site OUTPUT_FOLDER
+```
+
+This writes the 3D catalog as a static web site. The insert designer is left out, because it needs the local server. The workflow in `.github/workflows/pages.yml` publishes the site to GitHub Pages after each push to `main`.
 
 ## Tests
 
@@ -66,6 +74,7 @@ The tests lower an insert into the SolidCraft model of every container and requi
 | `squeaky_cheese/insert.py` | Pockets, insert solid, fit gauge, checks |
 | `squeaky_cheese/catalog.py` | SolidCraft model builder |
 | `squeaky_cheese/app.py` | Operations, MCP server, web server |
-| `squeaky_cheese/web/` | Web page. Bundles three.js and ET Book, both MIT licensed |
+| `squeaky_cheese/site.py` | Static copy of the catalog for GitHub Pages |
+| `squeaky_cheese/web/` | Web page. Bundles three.js and ET Book (MIT) and Bangers (OFL) |
 
 This project is not made or endorsed by Milwaukee Tool.

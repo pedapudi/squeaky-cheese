@@ -29,8 +29,8 @@ from starlette.responses import FileResponse, JSONResponse, Response
 from starlette.staticfiles import StaticFiles
 
 from . import insert, photo
-from .bins import BINS, SOURCES, octagon_at, section
-from .catalog import OUT as CATALOG, holder_boxes
+from .bins import BINS, octagon_at, section
+from .catalog import OUT as CATALOG, holder_boxes, page_data, rings
 
 DATA = Path(os.environ.get("SQUEAKY_CHEESE_DATA", "projects")).resolve()
 WEB = Path(__file__).parent / "web"
@@ -469,16 +469,9 @@ async def call(request):
         return JSONResponse({"error": str(e)}, 400)
 
 
-def _rings(shape):
-    return [list(g.exterior.coords) for g in getattr(shape, "geoms", [shape]) if g.area > 0]
-
-
 @mcp.custom_route("/catalog.json", methods=["GET"])
 def catalog(request):
-    """The container library with what the page draws: the rim, the free floor and the holders."""
-    return JSONResponse({"sources": SOURCES, "bins": [
-        {**b, "rim": _rings(octagon_at(b["tub"], b["tub"]["height"])), "floor": _rings(section(b["tub"], 0)), "holders": holder_boxes(b["tub"]), "holders_note": b["holders"]}
-        for b in BINS.values()]})
+    return JSONResponse(page_data())
 
 
 @mcp.custom_route("/files/{project}/{name}", methods=["GET"])
@@ -494,9 +487,9 @@ def files(request):
                 for i in p["items"]:
                     shape = unary_union([s for s, _ in insert.cuts({**p, "items": [i]}, tub)])
                     lines = insert.contours(shape, i["depth"], max(tub["width"], tub["depth"]) / 60)
-                    drawn.append({"item": i["id"], "pocket": _rings(insert.pocket(i)), "shape": _rings(shape), "contours": [_rings(c) for c in lines]})
-                return JSONResponse({**p, "tub": tub, "issues": insert.check(p, tub), "cuts": drawn, "holders": holder_boxes(tub), "rim": _rings(octagon_at(tub, tub["height"])),
-                                     "top": _rings(section(tub, p["height"] - 0.01, p["fit"])), "floor": _rings(section(tub, 0, p["fit"]))})
+                    drawn.append({"item": i["id"], "pocket": rings(insert.pocket(i)), "shape": rings(shape), "contours": [rings(c) for c in lines]})
+                return JSONResponse({**p, "tub": tub, "issues": insert.check(p, tub), "cuts": drawn, "holders": holder_boxes(tub), "rim": rings(octagon_at(tub, tub["height"])),
+                                     "top": rings(section(tub, p["height"] - 0.01, p["fit"])), "floor": rings(section(tub, 0, p["fit"]))})
             if name == "plan.png":
                 return Response(_png(insert.draw(p, tub_of(p))), media_type="image/png")
             if m := re.fullmatch(r"(p\d+)-flat\.jpg", name):

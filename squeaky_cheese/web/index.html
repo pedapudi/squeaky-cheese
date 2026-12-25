@@ -4,14 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Squeaky Cheese</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4 1h8l3 3v8l-3 3H4l-3-3V4z' fill='%23f7b500'/><path d='M4 5h8v6H4z' fill='%23111'/></svg>">
-<link rel="stylesheet" href="/web/style.css">
-<script type="importmap">{"imports":{"three":"/web/vendor/three.module.min.js"}}</script>
+<meta name="description" content="Design 3D-printable inserts for Packout bins from photos, and look inside twenty containers in 3D.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M2 16L21 4q9 3 9 12v11H2z' fill='%23f7b500' stroke='%23111' stroke-width='2.5' stroke-linejoin='round'/><path d='M2 16h28' stroke='%23111' stroke-width='2.5'/><circle cx='11' cy='22' r='2.6' fill='%23111'/><circle cx='21' cy='21.500' r='3.4' fill='%23111'/></svg>">
+<link rel="stylesheet" href="web/style.css">
+<script type="importmap">{"imports":{"three":"./web/vendor/three.module.min.js"}}</script>
 </head>
 <body>
 <header>
-  <h2>Squeaky Cheese</h2><a href="#/catalog">Catalog</a><select id="projects" aria-label="Open an insert"></select><button id="new">New insert</button><span class="grow"></span>
-  <span class="row" id="downloads"><button id="gauge" title="A thin ring with the insert's outside shape. Print it first to confirm the fit.">Fit gauge</button><button id="stl">STL</button><button id="mf" class="main">Download 3MF</button></span>
+  <a href="#/catalog" class="mark"><svg width="46" height="38" viewBox="0 0 46 38" aria-hidden="true"><path d="M2 18L30 3q14 3 14 15v17H2z" fill="#f7b500" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M2 18h42" stroke="#111" stroke-width="3"/><g fill="#111"><circle cx="11" cy="27" r="3.4"/><circle cx="22" cy="25" r="2.2"/><circle cx="33" cy="27.500" r="4.4"/><circle cx="24" cy="32" r="1.500"/><circle cx="29" cy="11" r="2.200"/></g></svg>Squeaky Cheese</a>
+  <a href="#/catalog">Catalog</a><span class="row local"><select id="projects" aria-label="Open an insert"></select><button id="new">New insert</button></span><span class="grow"></span>
+  <span class="row" id="downloads" hidden><button id="gauge" title="A thin ring with the insert's outside shape. Print it first to confirm the fit.">Fit gauge</button><button id="stl">STL</button><button id="mf" class="main">Download 3MF</button></span>
+  <a class="remote" href="https://github.com/pedapudi/squeaky-cheese">Get it on GitHub</a>
 </header>
 <div id="catalog" hidden></div>
 <div id="detail" hidden></div>
@@ -25,12 +28,12 @@
   <main>
     <div class="tabs row" role="tablist"><button role="tab" data-tab="plan">Layout</button><button role="tab" data-tab="photo">Photo</button><button role="tab" data-tab="solid">3D</button><span class="grow"></span><span id="tools" class="row"></span></div>
     <div id="hint"></div>
-    <div id="stage"><svg id="plan"></svg><svg id="photo" hidden></svg><div id="solid" hidden></div><div id="empty" class="empty" hidden></div></div>
+    <div id="stage" class="panel"><svg id="plan"></svg><svg id="photo" hidden></svg><div id="solid" data-fill hidden></div><div id="empty" class="empty" hidden></div></div>
   </main>
   <aside id="right"><section id="inspector"></section><section><h3>Checks</h3><div id="issues"></div></section><section id="bin"></section></aside>
 </div>
 <dialog id="dialog"><form method="dialog"></form></dialog>
 <div id="toast" role="status" hidden></div>
-<script type="module" src="/web/app.js"></script>
+<script type="module" src="web/app.js"></script>
 </body>
 </html>

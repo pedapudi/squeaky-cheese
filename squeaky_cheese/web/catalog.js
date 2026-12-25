@@ -1,8 +1,8 @@
 // The reference catalog: every container to scale, and one page for each.
-import {$, esc, path, mm, FAMILIES, RED, INK, holderRects, sideView, viewer} from './lib.js';
+import {$, esc, path, mm, FAMILIES, RED, INK, holderRects, sideView, burst} from './lib.js';
+import {View, Figure, PRESETS, partsOf, tween} from './scene.js';
 
 const CONFIDENCE = {'cross-checked':'Cross-checked: independent models agree.', 'photo-measured':'Holders measured from a catalog photo, good to about 3 mm.', estimated:'Partly carried over from a similar container.', published:'Rounded published sizes only.'};
-let view;
 
 // Plan above, side view below, both at k pixels per mm. Coloured: what an insert can occupy at the floor. Red: holders.
 function drawing(b, k, ticks) {
@@ -17,21 +17,42 @@ function drawing(b, k, ticks) {
     <text x="${pad + W + 7}" y="${side + D / 2 + 5}">${mm(t.depth)}</text><text x="${pad + W + 7}" y="${Z - H / 2 + 5}">${mm(t.height)}</text><text x="${X}" y="${Z + 19}" text-anchor="middle">${mm(t.width)}</text>${marks}</svg>`;
 }
 
-// The small bin, large, with its parts named in place: this is the key to every other drawing.
-function key(b) {
-  const k = 3.6, W = b.tub.width * k, line = `fill="none" stroke="${INK}"`, at = (y, x, text, red) => `<path d="M${x} ${y}H${W + 22}" ${line}/><text x="${W + 28}" y="${y + 6}" style="font-size:18px${red ? ';fill:' + RED : ''}">${text}</text>`;
-  return `<a href="#/bin/${b.id}" aria-label="${esc(b.name)}"><svg width="${W + 190}" viewBox="0 0 ${W + 190} ${W + 2}"><g transform="translate(${W / 2} ${W / 2 + 1}) scale(${k} ${-k})"><path d="${path(b.floor)}" fill="${FAMILIES[b.family].field}"/><g fill="${RED}">${holderRects(b.holders)}</g><path d="${path(b.rim)}" ${line} vector-effect="non-scaling-stroke"/></g>
-    ${at(W * .28, W, 'rim')}${at(W * .455, W - 6, 'separator holder', true)}${at(W * .66, W - 46, 'free at the floor')}</svg></a>`;
+// What the tool does, in three pictures. The third is the real model: click it to drop the insert again.
+const STRIP = (() => {
+  const dots = (id, colour, r, gap) => `<pattern id="${id}" width="${gap}" height="${gap}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="${gap / 2}" cy="${gap / 2}" r="${r}" fill="${colour}"/></pattern>`, ink = `stroke="${INK}" stroke-width="4" stroke-linejoin="round"`;
+  const level = `<rect x="-80" y="-14" width="160" height="28" rx="5" fill="#f7b500" ${ink}/><rect x="-80" y="3" width="160" height="11" rx="4" fill="url(#shade)"/><rect x="-22" y="-14" width="44" height="28" fill="#b9e3c6" ${ink}/><ellipse cx="3" cy="-3" rx="9" ry="5" fill="#fffdf5" stroke="${INK}" stroke-width="2.500"/><path d="M-9 -14v28M14 -14v28" stroke="${INK}" stroke-width="2"/>`;
+  const socket = r => `<circle r="${r}" fill="#fffdf5" ${ink}/><circle r="${r}" fill="url(#steel)"/><circle r="${r * .62}" fill="${INK}"/><path d="M${[0, 1, 2, 3, 4, 5].map(n => `${r * .42 * Math.cos(n * Math.PI / 3)} ${r * .42 * Math.sin(n * Math.PI / 3)}`).join('L')}Z" fill="#fffdf5"/>`;
+  const things = `<g transform="translate(200 215) rotate(-38)">${level}</g><g transform="translate(138 150)">${socket(22)}</g><g transform="translate(264 286)">${socket(18)}</g>`, view = 'viewBox="0 0 400 430" preserveAspectRatio="xMidYMid slice"';
+  const photo = `<svg ${view} role="img" aria-label="A line level and two sockets on a sheet of paper"><defs>${dots('table', '#1546b0', 3.6, 11)}${dots('shade', INK, 1.300, 4.500)}${dots('steel', '#1546b0', 1.500, 5)}</defs><rect x="-300" y="-300" width="1000" height="1100" fill="#8fb0ea"/><rect x="-300" y="-300" width="1000" height="1100" fill="url(#table)"/>
+    <g transform="rotate(5 200 220)"><path d="M84 88h252v290H84z" fill="${INK}"/><path d="M74 78h252v290H74z" fill="#fffdf5" ${ink}/></g>${things}<path d="M34 118V88h30M336 88h30v30M366 352v30h-30M64 382H34v-30" fill="none" stroke="#fffdf5" stroke-width="6"/></svg>`;
+  const T = (x, y, t, a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}" style="font-size:22px">${t}</text>`;
+  const trace = `<svg ${view} role="img" aria-label="The same objects as outlines with their sizes"><g transform="translate(200 232) scale(1.32) translate(-200 -218)" fill="${INK}"><g transform="translate(200 215) rotate(-38)"><rect x="-80" y="-14" width="160" height="28" rx="5"/><path d="M-86 -30V-50M86 -30V-50M-86 -40H86" stroke="${INK}" stroke-width="2"/><text y="-50" text-anchor="middle" style="font-size:24px">80 mm</text></g><circle cx="138" cy="150" r="22"/><circle cx="264" cy="286" r="18"/>${T(108, 157, '20', 'end')}${T(290, 293, '17', 'start')}</g></svg>`;
+  return `<div class="strip"><div class="panel">${photo}<div class="caption">Photograph it on a sheet of paper</div></div><div class="panel" style="--tone:var(--yellow);--to:0deg">${trace}<div class="caption">Trace it at true size</div></div>
+    <div class="panel" style="--to:135deg"><div class="figure" id="hero" data-fill></div><svg class="burst" viewBox="-115 -85 230 170">${burst('CLICK!', '#f7b500', INK)}</svg><div class="caption">Print it to clear the separator holders</div></div></div>`;
+})();
+
+const turn = new View(), presets = `<button data-view="round">In the round</button><button data-view="above">From above</button><button data-view="front">From the front</button>`;
+const onPreset = (box, view) => box.querySelectorAll('[data-view]').forEach(b => b.onclick = () => view.go(b.dataset.view));
+let figures = [];
+const clear = () => { for (const f of figures) f.dispose(); figures = []; };
+
+function hero(b) {
+  const box = $('#hero'), f = FAMILIES[b.family], t = b.tub, rise = 62, pop = $('.strip .burst'); if (!box.clientWidth) return;
+  const fit = () => Math.min(box.clientWidth / 150, box.clientHeight / 168), fig = new Figure(box, {view:new View({az:.5, el:.6}), parts:partsOf(b, f, 'catalog/example.stl'), size:[t.width, t.depth, t.height], k:fit(), rise, labels:false}); figures.push(fig);
+  const drop = () => { pop.classList.remove('on'); tween(1000, s => { fig.lift = rise * (1 - s) ** 1.2; fig.view.redraw(); if (s === 1) pop.classList.add('on'); }, id => fig.move = id, fig.move); };
+  fig.lift = rise; fig.ready.then(() => new IntersectionObserver((e, o) => { if (e.at(-1).isIntersecting) { o.disconnect(); setTimeout(drop, 600); } }, {threshold:.5}).observe(box)); fig.canvas.addEventListener('click', () => { if (!fig.dragged) drop(); }); new ResizeObserver(() => { fig.k = fit(); fig.view.redraw(); }).observe(box);
 }
 
-export function showCatalog(C, projects) {
-  const bar = k => { const n = k > 1 ? 50 : 200; return `<svg width="${n * k + 60}" height="16"><path d="M.5 3v8M.5 7H${n * k}M${n * k} 3v8" stroke="${INK}" fill="none"/><text x="${n * k + 8}" y="12">${n} mm</text></svg>`; };
-  $('#catalog').innerHTML = `<div class="opening"><div><h1>The insides of Packout containers</h1>
-    <p>Colour is the space an insert can fill at the floor. <span class="red">Red is a separator holder</span>, which the insert has to go around. The black line is the rim. Choose a container to see its dimensions, or to design an insert for it.</p>
-    ${projects.length ? `<p class="note">Your inserts: ${projects.map(p => `<a href="#${esc(p.id)}">${esc(p.name)}</a>`).join(', ')}</p>` : ''}</div>${key(C.bins[0])}</div>` +
-    Object.entries(FAMILIES).map(([name, f]) => `<section class="family"><div><h2>${name}</h2><p class="note">${f.note}</p>${bar(f.scale)}</div><div class="plates">${C.bins.filter(b => b.family === name).map(b =>
-      `<a class="plate" href="#/bin/${b.id}">${drawing(b, f.scale)}<span><b>${esc(b.name)}</b><br><small>${b.skus.join(', ')}</small></span></a>`).join('')}</div></section>`).join('') +
-    `<p class="note">Drawn to one scale within each group, in millimetres at the rim. Models built in SolidCraft from the same numbers. Not made or endorsed by Milwaukee Tool.</p>`;
+export function showCatalog(C, projects, local) {
+  clear(); const {az, el} = PRESETS.round;
+  $('#catalog').innerHTML = `<div class="opening"><h1>Inserts that fit what is really in the bin</h1><p>Packout bins look like plain boxes. Inside are bevels, leaning walls and holders for the separators, and an insert has to clear them all. Squeaky Cheese designs one from a photo of your tools.
+    ${local ? (projects.length ? `<br><span class="note">Your inserts: ${projects.map(p => `<a href="#${esc(p.id)}">${esc(p.name)}</a>`).join(', ')}</span>` : '') : '<br><span class="note">The designer runs on your own computer. This page is its catalog of containers.</span>'}</p></div>${STRIP}
+    <div class="controls"><h2>Twenty containers</h2><span>Drag any one and they all turn.</span>${presets}<span class="red">Red is a separator holder</span></div>` +
+    Object.entries(FAMILIES).map(([name, f]) => { const n = f.scale > 1 ? 100 : 200; return `<section class="family panel" style="--field:${f.field};--on:${f.on};--tone:${f.field}"><div><h2>${name}</h2><p class="note">${f.note}</p><div class="bar" style="width:${n * f.scale}px"></div><span class="note">${n} mm</span></div><div class="plates">${C.bins.filter(b => b.family === name).map(b => { const t = b.tub, k = f.scale;
+      return `<a class="plate" href="#/bin/${b.id}" draggable="false"><div class="figure" data-bin="${b.id}" style="width:${(t.width * Math.cos(az) + t.depth * Math.sin(az)) * k + 50}px;height:${((t.width * Math.sin(az) + t.depth * Math.cos(az)) * Math.sin(el) + t.height * Math.cos(el)) * k + 34}px"></div><span><b>${esc(b.name)}</b><br><small>${b.skus.join(', ')}</small></span></a>`; }).join('')}</div></section>`; }).join('') +
+    `<p class="note">Interior sizes in millimetres, one scale within each group. Models built in SolidCraft; the wall thickness is nominal. Nothing here has been measured on a real container yet. Not made or endorsed by Milwaukee Tool.</p>`;
+  onPreset($('.controls'), turn); hero(C.bins[0]);
+  for (const box of document.querySelectorAll('[data-bin]')) { const b = C.bins.find(b => b.id === box.dataset.bin), f = FAMILIES[b.family], t = b.tub; figures.push(new Figure(box, {view:turn, parts:partsOf(b, f), size:[t.width, t.depth, t.height], k:f.scale})); }
 }
 
 // One holder, enlarged: seen from the middle of the container, and from the side against its leaning wall.
@@ -42,7 +63,7 @@ function holder(r, t, all) {
   const name = {pair:'Separator holder', ladder:'Ladder holder', ledge:'Tray ledge'}[r.kind], walls = [...new Set(all.map(a => a.wall))].join(', ');
   return `<figure style="margin:0"><svg width="${X + deep + 110}" height="${H + 46}"><path d="M0 ${H}H${w}" stroke="${INK}"/><g fill="${RED}"><rect y="${z(r.top)}" width="${fin}" height="${(r.top - bottom) * k}"/><rect x="${w - fin}" y="${z(r.top)}" width="${fin}" height="${(r.top - bottom) * k}"/><path d="${side}"/></g>
     <path d="M${X} 0V${z(t.bevel_rise)}L${wall(0)} ${H}H${X + deep + 16}" fill="none" stroke="${INK}"/>
-    <text x="${w / 2}" y="${H + 19}" text-anchor="middle">${mm(r.width)} wide</text><text x="${X + r.reach * k + 7}" y="${z(r.top) + 12}">${mm(r.top)} high, ${mm(r.reach)} out</text>
+    <text x="0" y="${H + 19}">${mm(r.width)} wide</text><text x="${X + r.reach * k + 7}" y="${z(r.top) + 12}">${mm(r.top)} high, ${mm(r.reach)} out</text>
     ${r.foot_top ? `<text x="${X + r.foot_reach * k + 7}" y="${z(r.foot_top) + 5}">${mm(r.foot_top)} high, ${mm(r.foot_reach)} out</text>` : ''}</svg><figcaption>${name}, ${all.length} in all<br><small>${walls}</small></figcaption></figure>`;
 }
 
@@ -55,16 +76,19 @@ function strip(e) {
     : `<text x="${d > 0 ? 2 * X - 30 : 30}" y="18" text-anchor="${d > 0 ? 'start' : 'end'}">${d > 0 ? '+' : ''}${mm(d)}</text>`).join('')}</svg>`;
 }
 
-export async function showBin(C, id, start) {
-  const b = C.bins.find(b => b.id === id), t = b.tub, box = $('#detail'), f = FAMILIES[b.family], k = Math.min((Math.min(box.clientWidth - 36, 720) - 100) / t.width, 430 / t.depth, 5);
+export function showBin(C, id, start) {
+  clear(); const b = C.bins.find(b => b.id === id), t = b.tub, box = $('#detail'), f = FAMILIES[b.family], k = Math.min(Math.min(380, box.clientWidth - 150) / t.width, 330 / t.depth, 4);
   const link = n => { const s = C.sources.find(s => n.toLowerCase().includes(s.name.split(' ').at(-1).toLowerCase()) || n.startsWith(s.name) || /catalog/i.test(n) && /catalog/.test(s.name)); return s ? `<a href="${s.url}" target="_blank" rel="noopener">${esc(n)}</a>` : esc(n); };
   const kinds = {}; for (const r of t.ribs) (kinds[[r.kind, r.width, r.reach, r.top]] ??= []).push(r);
   box.innerHTML = `<div class="top"><div><h1>${esc(b.name)}</h1><p>${b.skus.join(', ')}. ${CONFIDENCE[b.confidence]} ${esc(b.holders_note)}</p></div>
-    <div class="row"><a href="/catalog/${id}/${id}.step" download>STEP</a><a href="/catalog/${id}/${id}.sc" download>SolidCraft</a><button class="main" id="start">Design an insert</button></div></div>
-    <div class="spread"><div>${drawing(b, k, true)}</div><div><div class="model" id="model"></div><p class="note">SolidCraft model, wall thickness nominal. Drag to turn.</p>
-    ${t.ribs.length ? `<div style="margin-top:34px"><h3 style="margin-bottom:18px">What gets in the way</h3><div class="holders">${Object.values(kinds).map(all => holder(all[0], t, all)).join('')}</div></div>` : ''}</div></div>
+    <div class="row"><a href="catalog/${id}/${id}.step" download>STEP</a><a href="catalog/${id}/${id}.sc" download>SolidCraft</a>${start ? '<button class="main" id="start">Design an insert</button>' : ''}</div></div>
+    <div class="spread" style="--field:${f.field};--tone:${f.field}"><div class="panel stage3"><div class="row">${presets}</div><div class="figure" data-fill id="model"></div><div class="lower"><label for="lower" style="display:block;margin:0">Lower an insert into it</label><input type="range" id="lower" min="0" max="100" value="0"></div></div>
+    <div class="panel"><h3>Plan and side view</h3><p class="note">Colour is the space an insert can fill: at the floor above, up to its height below.</p>${drawing(b, k, true)}</div>
+    ${t.ribs.length ? `<div class="panel wide" style="--tone:var(--red);--to:270deg"><h3>What gets in the way</h3><div class="holders">${Object.values(kinds).map(all => holder(all[0], t, all)).join('')}</div></div>` : ''}</div>
     <div style="margin-top:48px"><h3>Where the numbers come from</h3><p class="note">Bar: the value used. Dots: what each source gives, at its distance from that value. The line spans 8 mm either side.</p>
     <table><tr><th>Dimension<th style="text-align:right">Used, mm<th>Sources, difference<th>Readings</tr>${b.evidence.map(e => `<tr><td>${esc(e.what)}<td class="n">${mm(e.use)}<td>${strip(e)}<td><p>${e.readings.map(r => `${link(r.from)}: ${r.min ? 'at least ' : ''}${mm(r.value)}`).join(', ')}</p><p class="note">${esc(e.note)}</p></tr>`).join('')}</table></div>`;
-  $('#start').onclick = () => start(id); box.scrollTop = 0; view?.dispose(); view = await viewer($('#model'));
-  view.show([{url:`/catalog/${id}/tub.stl`, color:'#ecebe0'}, ...(b.holders.length ? [{url:`/catalog/${id}/holders.stl`, color:RED}] : [])], [t.width, t.depth, t.height]);
+  if (start) $('#start').onclick = () => start(id); box.scrollTop = 0; scrollTo(0, 0);
+  const stage = $('#model'), rise = t.height * 1.05, view = new View({az:.55, el:.68}), fit = () => Math.min((stage.clientWidth - 90) / (t.width * .85 + t.depth * .53), (stage.clientHeight - 40) / ((t.width * .53 + t.depth * .85) * .63 + (t.height + rise) * .78));
+  const fig = new Figure(stage, {view, parts:partsOf(b, f, `catalog/${id}/block.stl`), size:[t.width, t.depth, t.height], k:fit(), rise:rise + t.insert_height * .4}); figures.push(fig); fig.lift = rise; onPreset(box, view);
+  $('#lower').oninput = e => { fig.lift = rise * (1 - e.target.value / 100); view.redraw(); }; new ResizeObserver(() => { fig.k = fit(); view.redraw(); }).observe(stage);
 }

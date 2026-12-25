@@ -2,6 +2,9 @@
 
     python -m squeaky_cheese.catalog [--solidcraft PATH] [bin ...]
 
+Beside each model are light meshes for the web page: the tub, the holders, and the block that an
+insert is cut from.
+
 Each model has the tub, drawn as a shell around the interior, and every separator holder as a
 body of its own. The interior is the subject, so the shell is a nominal 2.4 mm and the outside
 of the real container is not shown. Dimensions are named parameters in the .sc file: measure a
@@ -18,9 +21,12 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import numpy as np
 import trimesh
+from manifold3d import Manifold, Mesh
 
-from .bins import BINS, octagon_at
+from . import insert
+from .bins import BINS, SOURCES, octagon_at, section
 
 OUT = Path(__file__).parent / "catalog"
 SHELL = 2.4
@@ -54,6 +60,17 @@ def holder_boxes(tub):
     for n, b in enumerate(tub["blocks"], 1):
         out.append((f"Floor {n}", [b["x"] - b["w"] / 2, b["y"] - b["d"] / 2, 0], [b["w"], b["d"], b["top"]]))
     return out
+
+
+def rings(shape):
+    return [list(g.exterior.coords) for g in getattr(shape, "geoms", [shape]) if g.area > 0]
+
+
+def page_data():
+    """The container library with what the web page draws: the rim, the free floor and the holders."""
+    return {"sources": SOURCES, "bins": [
+        {**b, "rim": rings(octagon_at(b["tub"], b["tub"]["height"])), "floor": rings(section(b["tub"], 0)),
+         "holders": holder_boxes(b["tub"]), "holders_note": b["holders"]} for b in BINS.values()]}
 
 
 def outline(width, depth, corner):
@@ -114,6 +131,21 @@ def expected_volume(tub):
     return outside * (tub["height"] + SHELL) - cavity
 
 
+def light(mesh):
+    """The same solid with coplanar triangles merged. CAD exports flat faces as thousands of them."""
+    solid = Manifold(Mesh(np.asarray(mesh.vertices, np.float32), np.asarray(mesh.faces, np.uint32)))
+    return insert.to_trimesh(solid.simplify(1e-3))
+
+
+def example():
+    """The insert in the opening picture of the web page: a line level and two sockets in the small bin."""
+    ring = lambda r: [[r * np.cos(a), r * np.sin(a)] for a in np.linspace(0, 2 * np.pi, 40, endpoint=False)]
+    item = {"clearance": 0.5, "finger": False, "angle": 0}
+    items = [{**item, "outline": [[-40, -6.5], [40, -6.5], [40, 6.5], [-40, 6.5]], "x": 0, "y": 0, "angle": 45, "depth": 13, "finger": True},
+             {**item, "outline": ring(10), "x": -21, "y": 21, "depth": 20}, {**item, "outline": ring(8.5), "x": 21, "y": -21, "depth": 20}]
+    return insert.build({"items": items, "height": 34.3, "fit": 0.4}, BINS["low-profile-small"]["tub"])
+
+
 def build(id, cli):
     tub, d = BINS[id]["tub"], OUT / id
     commands, names = script(tub)
@@ -137,9 +169,10 @@ def build(id, cli):
         d.mkdir(parents=True)
         for ext in ("sc", "step"):
             shutil.move(tmp / f"model.{ext}", d / f"{id}.{ext}")
-        meshes["Tub"].export(d / "tub.stl")
+        light(meshes["Tub"]).export(d / "tub.stl")
         if names:
-            trimesh.util.concatenate([meshes[n] for n in names]).export(d / "holders.stl")
+            trimesh.util.concatenate([light(meshes[n]) for n in names]).export(d / "holders.stl")
+        insert.to_trimesh(insert.block(tub, tub["insert_height"], 0.4)).export(d / "block.stl")
     return f"{id:22} {len(names):2} holder parts   tub {volume / 1000:8.2f} cm3   (computed {want / 1000:8.2f})"
 
 
@@ -153,6 +186,7 @@ def main():
     with ThreadPoolExecutor(4) as pool:
         for line in pool.map(lambda id: build(id, args.solidcraft), args.bins or list(BINS)):
             print(line, flush=True)
+    insert.to_trimesh(example()).export(OUT / "example.stl")
 
 
 if __name__ == "__main__":

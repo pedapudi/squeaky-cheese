@@ -1,7 +1,9 @@
 // The insert designer. Projects live on the server, where AI agents edit the same ones.
-import {$, esc, path, mm, el, FAMILIES, RED, INK, holderRects, sideView, viewer} from './lib.js';
+import {$, esc, path, mm, el, FAMILIES, RED, INK, holderRects, sideView, burst, PAPER} from './lib.js';
+import {View, Figure, partsOf, insertPart} from './scene.js';
 import {showCatalog, showBin} from './catalog.js';
 
+const STATIC = document.documentElement.hasAttribute('data-static');  // the published catalog, without a server behind it
 let P = null, C, sel = null, photoId = null, tab = 'plan', mode = 'box', busy = 0, dragging = null;
 let toastTimer; const toast = (t, keep) => { $('#toast').textContent = t; $('#toast').hidden = !t; clearTimeout(toastTimer); if (!keep) toastTimer = setTimeout(() => $('#toast').hidden = true, 7000); };
 const binOf = () => C.bins.find(b => b.id === P.bin), look = () => FAMILIES[binOf().family];
@@ -9,7 +11,7 @@ const binOf = () => C.bins.find(b => b.id === P.bin), look = () => FAMILIES[binO
 async function op(name, args = {}, working) {
   busy++; if (working) toast(working, true);
   try {
-    const r = await fetch('/api/' + name, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(args)}), j = await r.json();
+    const r = await fetch('api/' + name, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(args)}), j = await r.json();
     if (!r.ok) throw Error(j.error);
     if (working) toast('');
     return j;
@@ -18,7 +20,7 @@ async function op(name, args = {}, working) {
 async function change(name, args = {}, working) { try { const r = await op(name, {project:P.id, ...args}, working); await refresh(); return r; } catch { await refresh(); } }
 
 async function refresh() {
-  const r = await fetch(`/files/${P.id}/project.json`); if (!r.ok) return;
+  const r = await fetch(`files/${P.id}/project.json`); if (!r.ok) return;
   P = await r.json(); for (const c of P.cuts) { const {x, y, angle} = P.items.find(i => i.id === c.item); c.base = {x, y, angle}; }
   if (!P.items.some(i => i.id === sel)) sel = null;
   if (!P.photos.some(p => p.id === photoId)) photoId = P.photos.at(-1)?.id ?? null;
@@ -31,15 +33,15 @@ async function projects() {
 }
 // Addresses: #/catalog, #/bin/<id>, and #<project id>.
 async function route() {
-  const h = decodeURIComponent(location.hash.slice(1)), id = h.startsWith('/bin/') && h.slice(5), all = await projects(), project = all.find(p => p.id === h);
+  const h = decodeURIComponent(location.hash.slice(1)), id = h.startsWith('/bin/') && h.slice(5), all = STATIC ? [] : await projects(), project = all.find(p => p.id === h);
   if (project) { if (P?.id !== h) { P = {id:h}; sel = photoId = null; tab = 'plan'; } } else P = null;
-  $('#work').hidden = !project; $('#downloads').hidden = !project; const bin = !project && C.bins.some(b => b.id === id); $('#detail').hidden = !bin; $('#catalog').hidden = !!project || bin; $('#projects').value = P?.id ?? '';
-  if (project) await refresh(); else if (bin) await showBin(C, id, create); else showCatalog(C, all);
+  $('#work').hidden = !project; $('#downloads').hidden = !project; const bin = !project && C.bins.some(b => b.id === id); $('#detail').hidden = !bin; $('#catalog').hidden = !!project || bin; if (!STATIC) $('#projects').value = P?.id ?? '';
+  if (project) await refresh(); else if (bin) showBin(C, id, !STATIC && create); else showCatalog(C, all, !STATIC);
 }
 // An agent may be working on the same project, so follow its changes.
 setInterval(async () => {
-  if (!P || busy || dragging || document.hidden || $('#dialog').open || $('#right').contains(document.activeElement)) return;
-  const all = await fetch('/api/list_projects', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{}'}).then(r => r.json()).catch(() => []);
+  if (STATIC || !P || busy || dragging || document.hidden || $('#dialog').open || $('#right').contains(document.activeElement)) return;
+  const all = await fetch('api/list_projects', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{}'}).then(r => r.json()).catch(() => []);
   if (all.length !== $('#projects').options.length - 1) projects();
   const live = all.find(p => p.id === P?.id); if (live && live.rev !== P.rev && !busy && !dragging) refresh();
 }, 1500);
@@ -49,7 +51,7 @@ function draw() {
   const none = tab === 'photo' && !P.photos.length;
   $('#empty').textContent = 'Add a photo of your objects lying on a sheet of paper.'; $('#empty').hidden = !none;
   $('#plan').toggleAttribute('hidden', tab !== 'plan'); $('#photo').toggleAttribute('hidden', tab !== 'photo' || none); $('#solid').hidden = tab !== 'solid';
-  $('#hint').textContent = none ? '' : {plan:'Drag to move, use the round handle to turn. Each line inside a pocket is 5 mm of depth.', solid:'Drag to turn, scroll to zoom. Red parts belong to the bin.',
+  $('#hint').textContent = none ? '' : {plan:'Drag to move, use the round handle to turn. Each line inside a pocket is 5 mm of depth.', solid:'Drag to turn, scroll to zoom.',
     photo:{box:'Drag a box around one object to trace it.', yes:'Click parts of the object that the outline missed.', no:'Click places that are not the object.', corners:'Drag the four handles onto the paper corners.'}[mode]}[tab];
   $('#tools').replaceChildren();
   $('#photos').innerHTML = P.photos.map(p => `<button data-photo="${p.id}" aria-current="${p.id === photoId}"><span>Photo ${p.id.slice(1)}</span><small>${p.calibration ? (p.camera_height ? `camera ${p.camera_height / 10 | 0} cm up` : 'no paper') : 'needs corners'}</small></button>`).join('');
@@ -106,10 +108,11 @@ function plan() {
   for (const c of P.cuts) {
     const i = P.items.find(i => i.id === c.item), on = i.id === sel, node = el('g', {class:'pocket', 'data-item':i.id, tabindex:0, role:'button', 'aria-label':i.name}, g), fault = bad.has(i.id);
     const body = el('g', {transform:pose(c, i)}, node);
-    el('path', {d:path(c.shape), fill:fault ? RED : f.cut, stroke:on ? '#fffff8' : 'none', 'stroke-width':3 * u, 'paint-order':'stroke'}, body);
-    for (const r of c.contours) el('path', {d:path(r), fill:'none', stroke:fault ? '#fffff8' : line, 'stroke-width':1.3 * u}, body);
-    text(i.x, -i.y + 5 * u, i.name, {transform:'scale(1,-1)', 'text-anchor':'middle', 'pointer-events':'none', style:`font-size:${16 * u}px; fill:${f.cut === INK || fault ? '#fffff8' : INK}; stroke:${fault ? RED : f.cut}; stroke-width:${5 * u}px; paint-order:stroke; stroke-linejoin:round`}, node);
-    if (on) { const a = i.angle * Math.PI / 180, r = size(i)[0] / 2 + 13 * u; el('circle', {cx:i.x + r * Math.cos(a), cy:i.y + r * Math.sin(a), r:7 * u, fill:'#fffff8', stroke:INK, 'stroke-width':2 * u, 'data-turn':i.id, style:'cursor:grab'}, g); }
+    el('path', {d:path(c.shape), fill:fault ? RED : f.cut, stroke:on ? '#fffdf5' : 'none', 'stroke-width':3 * u, 'paint-order':'stroke'}, body);
+    for (const r of c.contours) el('path', {d:path(r), fill:'none', stroke:fault ? '#fffdf5' : line, 'stroke-width':1.3 * u}, body);
+    text(i.x, -i.y + 5 * u, i.name, {transform:'scale(1,-1)', 'text-anchor':'middle', 'pointer-events':'none', style:`font-size:${16 * u}px; fill:${f.cut === INK || fault ? '#fffdf5' : INK}; stroke:${fault ? RED : f.cut}; stroke-width:${5 * u}px; paint-order:stroke; stroke-linejoin:round`}, node);
+    if (fault) el('g', {transform:`translate(${i.x} ${i.y + size(i)[1] / 2 + 34 * u}) scale(${.5 * u} ${-.5 * u})`, 'pointer-events':'none'}, node).innerHTML = burst('CLUNK!', PAPER, RED);
+    if (on) { const a = i.angle * Math.PI / 180, r = size(i)[0] / 2 + 13 * u; el('circle', {cx:i.x + r * Math.cos(a), cy:i.y + r * Math.sin(a), r:7 * u, fill:'#fffdf5', stroke:INK, 'stroke-width':2 * u, 'data-turn':i.id, style:'cursor:grab'}, g); }
   }
   // Side view, looking from the front: the insert, its pockets, and each object standing in its pocket.
   const v = el('g', {transform:`translate(0 ${base}) scale(1 -1)`}, s);
@@ -139,14 +142,14 @@ function photo() {
   const s = $('#photo'), ph = P.photos.find(p => p.id === photoId); s.replaceChildren(); if (!ph.calibration) mode = 'corners';
   if (mode === 'corners') {
     const [w, h] = ph.size, r = Math.max(w, h) / 90; corners ??= (ph.corners || [[.2, .2], [.8, .2], [.8, .8], [.2, .8]].map(([x, y]) => [x * w, y * h])).map(c => [...c]);
-    s.setAttribute('viewBox', `0 0 ${w} ${h}`); el('image', {href:`/files/${P.id}/${ph.id}.jpg`, width:w, height:h}, s);
+    s.setAttribute('viewBox', `0 0 ${w} ${h}`); el('image', {href:`files/${P.id}/${ph.id}.jpg`, width:w, height:h}, s);
     el('path', {d:path([corners]), fill:'none', stroke:MARK, 'stroke-width':r / 5}, s);
     corners.forEach((c, n) => el('circle', {cx:c[0], cy:c[1], r, fill:MARK + '33', stroke:MARK, 'stroke-width':r / 5, 'data-corner':n, style:'cursor:move'}, s));
     tools([['Use these corners', async () => { mode = 'box'; const c = corners; corners = null; await change('calibrate_photo', {photo_id:ph.id, paper:$('#paper').value === 'none' ? 'letter' : $('#paper').value, corners:c}, 'Flattening the photo…'); }], ['Cancel', () => { mode = 'box'; corners = null; if (ph.calibration) draw(); }]]);
     return;
   }
   const [w, h] = ph.sheet, m = 20; s.setAttribute('viewBox', `${-m} ${-m} ${w + 2 * m} ${h + 2 * m}`);
-  el('image', {href:`/files/${P.id}/${ph.id}-flat.jpg?r=${encodeURIComponent(JSON.stringify(ph.corners || 0))}`, x:-m, y:-m, width:w + 2 * m, height:h + 2 * m}, s);
+  el('image', {href:`files/${P.id}/${ph.id}-flat.jpg?r=${encodeURIComponent(JSON.stringify(ph.corners || 0))}`, x:-m, y:-m, width:w + 2 * m, height:h + 2 * m}, s);
   el('rect', {width:w, height:h, fill:'none', stroke:MARK, 'stroke-width':.4}, s);
   for (const i of P.items) if (i.photo === ph.id) el('path', {d:path([i.seen]), fill:i.id === sel ? TRACE + '33' : 'transparent', stroke:TRACE, 'stroke-width':i.id === sel ? 1.1 : .7, 'data-item':i.id, style:'cursor:pointer'}, s);
   for (const [k, c] of [['yes', TRACE], ['no', RED]]) for (const p of pts[k]) el('circle', {cx:p[0], cy:p[1], r:1.6, fill:c, stroke:'#fff', 'stroke-width':.4}, s);
@@ -170,12 +173,14 @@ async function ask(box, replace) {
   const r = await change('trace', {photo_id:photoId, ...v, ...(box && {box}), ...(replace && {replace})}, 'Tracing… The first trace also downloads the 180 MB outline model.'); if (r) { sel = r.traced[0].id; draw(); }
 }
 
-// --- 3D: the insert, with the bin's holders in red while the bin still has its catalog dimensions ---
-let view3;
+// --- 3D: the insert in its bin while the bin still has its catalog dimensions ---
+let model;
 async function solid() {
-  view3 ??= await viewer($('#solid')); const key = P.id + P.rev; if (view3.key === key) return view3.paint();
-  const same = view3.for === P.id, b = binOf(), f = look(), asBuilt = Object.keys(b.tub).every(k => JSON.stringify(b.tub[k]) === JSON.stringify(P.tub[k])); Object.assign(view3, {key, for:P.id});
-  await view3.show([{url:`/files/${P.id}/insert.stl?rev=${P.rev}`, color:f.field === INK ? '#55544e' : f.field}, ...(asBuilt && b.holders.length ? [{url:`/catalog/${b.id}/holders.stl`, color:RED}] : [])], [P.tub.width, P.tub.depth, P.height], same);
+  const key = P.id + P.rev, b = binOf(), f = look(), t = P.tub, box = $('#solid'); if (model?.key === key) return model.fig.view.redraw();
+  const asBuilt = Object.keys(b.tub).every(k => JSON.stringify(b.tub[k]) === JSON.stringify(t[k])), insert = insertPart(`files/${P.id}/insert.stl?rev=${P.rev}`, f), parts = asBuilt ? [...partsOf(b, f), insert] : [insert];
+  if (model?.for === P.id) { model.key = key; return model.fig.show(parts); }
+  model?.fig.dispose(); const rise = P.height, k = Math.min(box.clientWidth / (t.width + t.depth) * 1.1, box.clientHeight / ((t.width + t.depth) * .42 + (t.height + rise) * .85));
+  model = {key, for:P.id, fig:new Figure(box, {view:new View(), parts, size:[t.width, t.depth, t.height], k, rise, labels:false, wheel:true})}; model.fig.lift = rise * 1.15;
 }
 
 // --- commands ---
@@ -191,9 +196,9 @@ $('#upload').onclick = () => $('#file').click();
 $('#file').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = async () => { const res = await change('add_photo', {data_url:r.result, paper:$('#paper').value}, 'Finding the paper…'); if (res) { photoId = res.photo; tab = 'photo'; mode = 'box'; draw(); toast(res.note); } }; r.readAsDataURL(f); e.target.value = ''; };
 $('#shape').onclick = async () => { const v = await form('Add by size', [['name', 'Name', 'text', '', true], ['shape', 'Shape', {rectangle:'Rectangle', circle:'Circle', hexagon:'Hexagon'}], ['length', 'Length or diameter, mm', 'number', '', true], ['width', 'Width, mm', 'number', ''], ['thickness', 'Object thickness, mm', 'number', ''], ['depth', 'Pocket depth, mm', 'number', '']], 'Without a depth, the pocket is as deep as the object is thick. For an open compartment, give only the depth.', 'Add'); if (v) { const r = await change('add_shape', v); if (r) { sel = r.added; tab = 'plan'; draw(); } } };
 $('#arrange').onclick = () => change('arrange');
-const save = async (part, format) => { const r = await op('export', {project:P.id, part, format}, 'Building…'); const a = document.createElement('a'); a.href = `/files/${P.id}/${P.id}-${part}.${format}`; a.download = ''; a.click(); toast(`${r.size.join(' × ')} mm, ${r.volume_cm3} cm³. Also saved to ${r.path}`); };
+const save = async (part, format) => { const r = await op('export', {project:P.id, part, format}, 'Building…'); const a = document.createElement('a'); a.href = `files/${P.id}/${P.id}-${part}.${format}`; a.download = ''; a.click(); toast(`${r.size.join(' × ')} mm, ${r.volume_cm3} cm³. Also saved to ${r.path}`); };
 $('#gauge').onclick = () => save('gauge', '3mf'); $('#stl').onclick = () => save('insert', 'stl'); $('#mf').onclick = () => save('insert', '3mf');
 document.querySelector('.tabs').onclick = e => { if (e.target.dataset.tab) { tab = e.target.dataset.tab; draw(); } };
 $('#left').addEventListener('click', e => { const b = e.target.closest('[data-photo],[data-item]'); if (!b) return; if (b.dataset.photo) { photoId = b.dataset.photo; tab = 'photo'; mode = 'box'; corners = null; } else { sel = b.dataset.item; pts = {yes:[], no:[]}; } draw(); });
 
-C = await fetch('/catalog.json').then(r => r.json()); addEventListener('hashchange', route); await route();
+C = await fetch('catalog.json').then(r => r.json()); addEventListener('hashchange', route); await route();
