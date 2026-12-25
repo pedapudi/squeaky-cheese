@@ -4,11 +4,14 @@ To design an insert, use the `squeaky-cheese` MCP tools (see README.md). The ser
 
 - Look at every returned image before going on. The green outline must follow the object.
 - Ask the person for each object's thickness. It sets the correction for camera height and the pocket depth.
+- Ask which nozzle and print bed the person has, and set `nozzle` and `bed` with `update_project`. The defaults are 0.6 mm for bins, 0.8 mm for drawers, and a 256 mm bed.
+- An insert larger than the bed is made in parts that meet at the separator holders. Keep each object inside one part if it fits, or place its pocket squarely across the seam.
 - Export the `gauge` first and suggest printing it. No container dimension here has been measured on the real product.
 
 To change the code:
 
-- Inserts print floor down without supports, and `test_prints_without_supports` compares every layer with the one below. Give any new cavity a 45 degree roof.
+- Inserts print floor down without supports, and `test_prints_without_supports` compares every layer with the one below at three nozzle sizes. Give any new cavity a 45 degree roof. Size new walls and bevels with `wall(tub)` and `bevel(tub)`, which depend on the nozzle.
+- A part of an insert is a tub with a `cell`, the bounds of its area. Functions that take a tub also work on a part, so use `insert.parts` before `build`, `gauge`, `notches`, `vents` and `tabs`.
 - `python -m squeaky_cheese.catalog` also rebuilds the insert meshes that the web page shows. Run it after changing `squeaky_cheese/insert.py`.
 - Container data lives in `squeaky_cheese/bins.json`. Each value needs its source readings in `evidence`. After a change, rebuild the models with `python -m squeaky_cheese.catalog` and run `uv run pytest`.
 - In the web page, red always marks an obstruction or a fault, dots are shade, and each line inside a pocket is 5 mm of depth. Keep those meanings.

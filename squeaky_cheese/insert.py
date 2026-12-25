@@ -5,24 +5,30 @@ sits in the bin and how deep its pocket goes. The insert's top is at z = height.
 
 It prints standing on its floor without supports: every face that looks down slopes at 45
 degrees or steeper, and starts from solid material.
+
+An insert too large for the print bed is made in parts, which meet at the separator holders. A
+part is described by the tub it goes in plus "cell", the bounds of the part's own area. The tub
+also carries "nozzle", the nozzle diameter that the walls and bevels are sized for.
 """
+import itertools
 import math
 
 import cv2
 import numpy as np
 import trimesh
-from manifold3d import CrossSection, Manifold
+from manifold3d import CrossSection, Manifold, OpType
 from shapely import affinity, maximum_inscribed_circle
-from shapely.geometry import Point, Polygon, box
+from shapely.geometry import MultiLineString, MultiPoint, Point, Polygon, box
 from shapely.geometry.polygon import orient
 from shapely.ops import nearest_points, unary_union
 
 from .bins import keepouts, octagon_at
 
-WALL = 1.2   # thinnest wall or floor: three passes of a 0.4 mm nozzle, so it prints solid
+WALL = 1.2   # a thinner wall or floor bends and tears, whatever the nozzle
+NOZZLES = (0.4, 0.6, 0.8)  # the common sizes above the 0.2 mm nozzle, which would take days for an insert
 FINGER = 20  # width of a finger slot, an adult fingertip with room to move
 GAUGE = 15   # height of the fit test ring: above the floor bevel and holder feet of the small bins (10)
-BED = 256    # side of the most common large print bed
+BED = 256    # side of the most common large print bed; an insert that is larger is made in parts
 HAND = 60    # width of a notch for three fingers, for inserts too wide to lift with one hand
 SPAN = 120   # the widest insert that one hand lifts, thumb on one side and finger on the other
 GRIP = 13    # depth of a finger notch, the thickness of an adult fingertip
@@ -34,32 +40,155 @@ ARC = 8      # segments in a quarter circle, within 0.04 mm of a true arc at the
 TAB = (8, 0.4)  # radius and thickness of the tabs that hold the corners on the bed: two layers, cut off with a knife
 
 
+def nozzle_for(tub):
+    """The default nozzle. What fits on one bed gets 0.6 mm; larger containers hold several times the plastic and get 0.8 mm."""
+    return 0.8 if max(tub["width"], tub["depth"]) > BED else 0.6
+
+
+def nozzle(tub):
+    return tub.get("nozzle") or nozzle_for(tub)
+
+
+def wall(tub):
+    """The thinnest wall or floor: at least two passes of the nozzle side by side, so that it prints solid."""
+    return max(WALL, 2 * nozzle(tub))
+
+
+def bevel(tub):
+    """Size of the 45 degree bevel on upper edges. Layers are half a nozzle thick, so four of them form the slope.
+
+    Where two bevels meet on a wall of the least thickness, the wall ends in a ridge a little below the top.
+    """
+    return 2 * nozzle(tub)
+
+
+def lead(tub):
+    """Size of the bevel on the lower edges: one nozzle width, about as far as the first layer is squeezed outwards."""
+    return nozzle(tub)
+
+
+def _rise(tub):
+    # The bin's bevel moves a corner face in by sqrt 2 times as much as a wall, so 45 degrees there needs this much height.
+    return max(tub.get("bevel_rise", 0), 2 ** 0.5 * tub.get("bevel_run", 0))
+
+
+def sharp(tub, z, inset=0.0):
+    """The insert's outside at height z before its corners are rounded: the tub, or the part's share of it."""
+    shape = octagon_at({**tub, "bevel_rise": _rise(tub)}, z, inset)
+    if "cell" in tub:
+        x0, y0, x1, y1 = tub["cell"]
+        shape = shape.intersection(box(x0 + inset, y0 + inset, x1 - inset, y1 - inset))
+    return shape
+
+
 def outline(tub, z, inset=0.0):
-    """The insert's outside at height z: the tub, with rounded corners and no slope that needs support."""
-    # The bevel moves a corner face in by sqrt 2 times as much as a wall, so 45 degrees there needs this much height.
-    rise = max(tub.get("bevel_rise", 0), 2 ** 0.5 * tub.get("bevel_run", 0))
-    return octagon_at({**tub, "bevel_rise": rise}, z, inset).buffer(-ROUND, join_style="mitre").buffer(ROUND, quad_segs=ARC)
+    """The insert's outside at height z, with rounded corners and no slope that needs support."""
+    return sharp(tub, z, inset).buffer(-ROUND, join_style="mitre").buffer(ROUND, quad_segs=ARC)
+
+
+def frame(tub):
+    """Centre and half sizes (cx, cy, w, d) of the area that this insert or part fills."""
+    x0, y0, x1, y1 = sharp(tub, tub["height"]).bounds
+    return (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2
+
+
+def seams(project, tub):
+    """Where the insert is divided so that every part fits on the print bed, as (x positions, y positions).
+
+    The seams run between the separator holders on opposite walls. Each part is then notched around half a holder at its
+    corners, and the holders keep it in place in the bin. Among the divisions with the fewest parts, the best leaves no
+    thin walls beside a seam, then crosses the fewest pockets, then has the most equal parts. A container without
+    suitable holders is divided evenly, and its parts are held by the walls and by each other.
+    """
+    bed = project.get("bed", BED) - 2 * TAB[0] * project.get("tabs", True)
+    ways = []
+    for size, walls in ((tub["width"], ("front", "back")), (tub["depth"], ("left", "right"))):
+        spans = lambda cut: np.diff([-size / 2, *cut, size / 2])
+        at = sorted({r["at"] for r in tub["ribs"] if r["wall"] in walls and r["kind"] in ("pair", "ladder")})
+        for n in range(len(at) + 1):
+            if found := [c for c in itertools.combinations(at, n) if max(spans(c)) <= bed]:
+                break
+        else:
+            n = math.ceil(size / bed)
+            found = [tuple(size * (k / n - 0.5) for k in range(1, n))]
+        ways.append(sorted(found, key=lambda c: np.ptp(spans(c))))
+    options = list(itertools.product(*ways))
+    if len(options) == 1:
+        return options[0]
+    holes = [pocket(i) for i in project["items"]]
+
+    def cost(way):
+        lines = _seam_lines(way)
+        return len(slivers(project, tub, way)), sum(h.intersects(lines) for h in holes)
+    return min(options, key=cost)
+
+
+def _seam_lines(way):
+    xs, ys = way
+    return MultiLineString([((x, -999), (x, 999)) for x in xs] + [((-999, y), (999, y)) for y in ys])
+
+
+def _parts(tub, fit, way):
+    # The gap between two parts is `fit` wide. Every face is moved in by `fit`, so a cell reaches half of it past its seam.
+    xs, ys = ([-999, *cut, 999] for cut in way)
+    if len(xs) == len(ys) == 2:
+        return [tub]
+    g = fit / 2
+    names = lambda n, first, last: {1: [""], 2: [first, last], 3: [first, "middle", last]}.get(n, [f"{first} {k + 1}" for k in range(n)])
+    rows, columns = names(len(ys) - 1, "front", "back"), names(len(xs) - 1, "left", "right")
+    return [{**tub, "cell": (x0 - g, y0 - g, x1 + g, y1 + g), "part": " ".join(filter(None, (row, column)))}
+            for row, y0, y1 in zip(rows, ys, ys[1:]) for column, x0, x1 in zip(columns, xs, xs[1:])]
+
+
+def parts(project, tub):
+    """The insert's parts from left to right, front row first: the tub itself, or one with "cell" and "part" (its name) for each."""
+    return _parts(tub, project["fit"], seams(project, tub))
+
+
+def slivers(project, tub, way=None):
+    """Items that leave a wall beside a seam too thin to print, as (item, outline of the thin place)."""
+    t, way = wall(tub), way or seams(project, tub)
+    lines = _seam_lines(way)
+    out = []
+    for item in project["items"]:
+        for shape, _ in cuts({**project, "items": [item]}, tub):
+            if shape.distance(lines) >= t + project["fit"] / 2:
+                continue
+            for part in _parts(tub, project["fit"], way):
+                left = outline(part, project["height"], project["fit"]).difference(shape)
+                # What a disc as wide as the thinnest wall cannot reach. It leaves less than t squared in a square corner.
+                thin = left.difference(left.buffer(0.01 - t / 2).buffer(t / 2))
+                out += [(item, g) for g in getattr(thin, "geoms", [thin]) if g.area > t * t]
+    return out
 
 
 def cavities(tub, height, inset):
     """Room for each separator holder, as (bounds, top, bounds of the ridge, height of the ridge).
 
-    Above `top` the cavity closes with a 45 degree roof, because a flat ceiling would need support. Next to a wall the
-    roof rises towards the wall; over a holder on the floor it is a gable. A roof that would leave less than WALL
-    of insert above it is left out, and the cavity is open at the top.
+    Above `top` the cavity closes with a 45 degree roof, because a flat ceiling would need support. The roof is a gable
+    across the holder or, for a wide holder on a wall, slopes up to the wall, whichever is lower. A roof that would leave
+    less than a full wall of insert above it is left out, and the cavity is open at the top.
     """
     out = []
     for shape, top in keepouts(tub, inset):
+        if "cell" in tub and not shape.intersects(box(*tub["cell"])):
+            continue
         x0, y0, x1, y1 = b = shape.bounds
-        w, d = tub["width"] / 2, tub["depth"] / 2
-        if x1 > w and x0 > -w: ridge, rise = (x1, y0, x1, y1), x1 - x0
-        elif x0 < -w and x1 < w: ridge, rise = (x0, y0, x0, y1), x1 - x0
-        elif y1 > d and y0 > -d: ridge, rise = (x0, y1, x1, y1), y1 - y0
-        elif y0 < -d and y1 < d: ridge, rise = (x0, y0, x1, y0), y1 - y0
-        elif x1 - x0 < y1 - y0: ridge, rise = ((x0 + x1) / 2, y0, (x0 + x1) / 2, y1), (x1 - x0) / 2
-        else: ridge, rise = (x0, (y0 + y1) / 2, x1, (y0 + y1) / 2), (y1 - y0) / 2
-        out.append((b, math.inf if top + rise + WALL > height else top, ridge, rise))
+        x, y, side = (x0 + x1) / 2, (y0 + y1) / 2, _side(tub, b)
+        along_x, along_y = ((y1 - y0) / 2, (x0, y, x1, y)), ((x1 - x0) / 2, (x, y0, x, y1))
+        roofs = {None: [along_x, along_y],
+                 "left": [along_x, (x1 - x0, (x0, y0, x0, y1))], "right": [along_x, (x1 - x0, (x1, y0, x1, y1))],
+                 "front": [along_y, (y1 - y0, (x0, y0, x1, y0))], "back": [along_y, (y1 - y0, (x0, y1, x1, y1))]}[side]
+        rise, ridge = min(roofs)
+        out.append((b, math.inf if top + rise + wall(tub) > height else top, ridge, rise))
     return out
+
+
+def _side(tub, b):
+    """The wall that a holder stands on, or None for one on the floor. A ridge across the floor touches two walls."""
+    w, d = tub["width"] / 2, tub["depth"] / 2
+    sides = [side for side, beyond in (("left", b[0] < -w), ("right", b[2] > w), ("front", b[1] < -d), ("back", b[3] > d)) if beyond]
+    return sides[0] if len(sides) == 1 else None
 
 
 def free(tub, height, z, inset):
@@ -103,30 +232,31 @@ def cuts(project, tub):
         out.append((pocket(item), z))
         if item["finger"]:
             # The slot is only an aid, so it gives way to the outer wall instead of breaking it.
-            out.append((finger_slot(item).intersection(free(tub, project["height"], z, project["fit"] + WALL)), z))
+            out.append((finger_slot(item).intersection(free(tub, project["height"], z, project["fit"] + wall(tub))), z))
     return out
 
 
 def notches(project, tub):
-    """Two notches at the edge to lift the insert by, one the other's mirror image through the centre so that it rises level.
+    """Two notches at the edge to lift the insert or part by, mirror images through its centre so that it rises level.
 
     Each is (outline, outline of the undercut). They take the room that the pockets and separator holders leave, on two
     opposite walls or corners. An undercut comes before width, and both give way when room is short. The best pair is the one that fingers can press squarely, then the closest together.
     """
     if not project.get("notches", True):
         return []
-    H, w, d = project["height"], tub["width"] / 2, tub["depth"] / 2
+    H, (_, _, w, d) = project["height"], frame(tub)
     hooks = (HOOK, 0) if H - LIP - HOOK >= GRIP else (0,)
     sizes = (FINGER,) if 2 * min(w, d) <= SPAN else (HAND, FINGER)
     return next(filter(None, (_notch_pair(project, tub, size / 2, hook) for hook in hooks for size in sizes)), [])
 
 
 def _notch_pair(project, tub, half, hook):
-    H, fit = project["height"], project["fit"]
-    w, d, c = tub["width"] / 2, tub["depth"] / 2, tub.get("corner", 0)
+    H, fit, t = project["height"], project["fit"], wall(tub)
+    cx, cy, w, d = frame(tub)
+    c = tub.get("corner", 0)
     # (direction, distance from the centre, offset of the face's middle, room to slide along the face)
     faces = [(0, w, 0, d - c - half), (90, d, 0, w - c - half)]
-    if half - c / 2 ** 0.5 <= 2:  # a notch much wider than the corner's face would cut the corner off
+    if "cell" not in tub and half - c / 2 ** 0.5 <= 2:  # a notch much wider than the corner's face would cut the corner off
         faces += [(45, (w + d - c) / 2 ** 0.5, (d - w) / 2 ** 0.5, 0), (135, (w + d - c) / 2 ** 0.5, (w - d) / 2 ** 0.5, 0)]
     holders = [box(*b) for b, *_ in cavities(tub, H, fit)]
     roof = H - LIP  # the undercut ends here, and below roof - HOOK it has its full depth
@@ -135,11 +265,11 @@ def _notch_pair(project, tub, half, hook):
         taken = []
         for turn in (angle, angle + 180):
             for shape, z in [(h, 0) for h in holders] + cuts(project, tub):
-                reach = GRIP + (hook if z < roof + WALL else 0) + WALL
-                near = affinity.rotate(shape, -turn, origin=(0, 0)).intersection(box(far - reach, -999, 999, 999))
+                reach = GRIP + (hook if z < roof + t else 0) + t
+                near = affinity.rotate(affinity.translate(shape, -cx, -cy), -turn, origin=(0, 0)).intersection(box(far - reach, -999, far, 999))
                 if near.area > 0:
                     _, v0, _, v1 = near.bounds
-                    taken.append((v0 - half - WALL, v1 + half + WALL))
+                    taken.append((v0 - half - t, v1 + half + t))
         # The free place nearest the middle is the middle itself or the edge of something in the way.
         spots = [v for v in [middle] + [e for t in taken for e in t]
                  if abs(v - middle) <= slide + 1e-9 and not any(a + 1e-9 < v < b - 1e-9 for a, b in taken)]
@@ -151,7 +281,8 @@ def _notch_pair(project, tub, half, hook):
     _, far, angle, v = min(pairs)
     notch = box(far - GRIP, v - half, far + 9, v + half).buffer(-FINGER / 4, join_style="mitre").buffer(FINGER / 4, quad_segs=ARC)
     under = box(far - GRIP - hook, v - half, far - GRIP + FINGER / 2, v + half) if hook else None
-    place = lambda p, turn: p and affinity.rotate(p, turn, origin=(0, 0))
+    area = box(*tub.get("cell", (-999, -999, 999, 999)))
+    place = lambda p, turn: p and affinity.translate(affinity.rotate(p, turn, origin=(0, 0)), cx, cy).intersection(area)
     return [(place(notch, turn), place(under, turn), turn) for turn in (angle, angle + 180)]
 
 
@@ -162,22 +293,23 @@ def vents(project, tub):
     """
     if not project.get("vents", True):
         return []
-    r, H = VENT / 2, project["height"]
-    room = free(tub, H, 0, project["fit"] + WALL + r)
+    r, H, t = VENT / 2, project["height"], wall(tub)
+    room = free(tub, H, 0, project["fit"] + t + r)
     for notch, under, _ in notches(project, tub):
-        room = room.difference(unary_union([notch, under] if under else [notch]).buffer(WALL + r))
+        room = room.difference(unary_union([notch, under] if under else [notch]).buffer(t + r))
     for item in project["items"]:
         shape = unary_union([p for p, _ in cuts({**project, "items": [item]}, tub)])
-        room = room.difference((shape.boundary if item.get("thickness") else shape).buffer(WALL + r))
+        room = room.difference((shape.boundary if item.get("thickness") else shape).buffer(t + r))
     out = []
-    nx, ny = (max(1, round(tub[k] / PITCH)) for k in ("width", "depth"))
+    cx, cy, w, d = frame(tub)
+    nx, ny = (max(1, round(2 * side / PITCH)) for side in (w, d))
     for i in range(nx):
         for j in range(ny):
-            want = Point(((i + 0.5) / nx - 0.5) * tub["width"], ((j + 0.5) / ny - 0.5) * tub["depth"])
+            want = Point(cx + ((2 * i + 1) / nx - 1) * w, cy + ((2 * j + 1) / ny - 1) * d)
             if not room.is_empty:
                 at = nearest_points(room, want)[0]
                 out.append(at.buffer(r, quad_segs=ARC))
-                room = room.difference(at.buffer(VENT + WALL))
+                room = room.difference(at.buffer(VENT + t))
     return out
 
 
@@ -189,16 +321,41 @@ def _prism(shape, z0, z1):
     return CrossSection(polys).extrude(z1 - z0).translate((0, 0, z0))
 
 
-def block(tub, height, inset):
-    """The solid that fills the bin to `height`, `inset` away from every bin surface but the floor."""
-    rise = max(tub.get("bevel_rise", 0), 2 ** 0.5 * tub.get("bevel_run", 0))
-    levels = sorted({0.0, min(rise, height), height})
-    points = [(x, y, z) for z in levels for x, y in outline(tub, z, inset).exterior.coords[:-1]]
+def _flare(shape, z, r):
+    """Room for a bevel around an opening: `shape` at height z, widening at 45 degrees until it is r wider."""
+    out = []
+    disc = r * np.array([(math.cos(a), math.sin(a)) for a in np.arange(0, 2 * math.pi, math.pi / 8)])
+    for g in getattr(shape, "geoms", [shape]):
+        # Half a tenth of a millimetre is less than a printer resolves, and traced outlines have many more points than that.
+        ring = np.asarray(g.simplify(0.05).exterior.coords)
+        runs = [ring[:-1]] if g.convex_hull.area < g.area * 1.001 else [ring[k:k + 2] for k in range(len(ring) - 1)]
+        for run in runs:
+            wide = (run[:, None] + disc).reshape(-1, 2)
+            out.append(Manifold.hull_points(np.vstack([np.c_[run, np.full(len(run), z)], np.c_[wide, np.full(len(wide), z + r)]])))
+    return Manifold.batch_boolean(out + [_prism(shape, z, z + r)], OpType.Add)
+
+
+def block(tub, height, inset, bevels=True):
+    """The solid that fills the bin, or the part's cell, to `height`, `inset` away from every bin surface but the floor.
+
+    With `bevels`, the upper edges are bevelled for the hand. The lower edges are bevelled so that a squeezed first
+    layer stays inside the outline, and so that the cavities guide the insert onto the separator holders.
+    """
+    rise = min(_rise(tub), height)
+    top, low = (min(bevel(tub), height / 4), lead(tub)) if bevels else (0, 0)
+    lean = 2 ** 0.5 * tub.get("bevel_run", 0) / _rise(tub) if rise else 0  # with the lower bevel it must not pass 45 degrees
+    levels = {rise: 0.0, height - top: 0.0, low: 0.0, 0.0: low * max(0.0, 1 - lean), height: top}
+    points = [(x, y, z) for z, more in levels.items() for x, y in outline(tub, z, inset).buffer(-more, join_style="mitre").exterior.coords[:-1]]
     solid = Manifold.hull_points(np.array(points))  # the outside is convex, so its hull is exact
-    for b, top, ridge, rise in cavities(tub, height, inset):
-        solid -= _prism(box(*b), -1, min(top, height + 1))
-        if top < height:
-            solid -= _hull(b, top, ridge, top + rise)
+    wider = lambda b, by: (b[0] - by, b[1] - by, b[2] + by, b[3] + by)
+    for b, roof, ridge, rise in cavities(tub, height, inset):
+        solid -= _prism(box(*b), -1, min(roof, height + 1))
+        if low:
+            solid -= _hull(wider(b, low + 0.01), -0.01, b, low)
+        if roof < height:
+            solid -= _hull(b, roof, ridge, roof + rise)
+        elif top:
+            solid -= _hull(b, height - top, wider(b, top + 0.01), height + 0.01)
     return solid
 
 
@@ -207,46 +364,58 @@ def _hull(low, z0, high, z1):
 
 
 def build(project, tub):
-    H = project["height"]
+    """The insert, or the part of it that belongs to the tub's cell."""
+    H, b = project["height"], min(bevel(tub), project["height"] / 4)
+    cx, cy, _, _ = frame(tub)
     solid = block(tub, H, project["fit"])
-    for shape, z in cuts(project, tub):
-        solid -= _prism(shape, z, H + 1)
+    bounds = box(*(tub["cell"] if "cell" in tub else (-999, -999, 999, 999))).buffer(b)
+    holes = [(shape, z) for shape, z in cuts(project, tub) if shape.intersects(bounds)] + [(v, -1) for v in vents(project, tub)]
     for notch, under, turn in notches(project, tub):
-        solid -= _prism(notch, -1, H + 1)
+        holes.append((notch, -1))
         if under:
-            x0, y0, x1, y1 = affinity.rotate(under, -turn, origin=(0, 0)).bounds
-            b, z = (x0, y0, x1, y1), H - LIP - HOOK
-            solid -= (_hull(b, -1, b, z) + _hull(b, z, (x1, y0, x1, y1), z + x1 - x0)).rotate((0, 0, turn))
-    for hole in vents(project, tub):
-        solid -= _prism(hole, -1, H + 1)
+            x0, y0, x1, y1 = affinity.rotate(affinity.translate(under, -cx, -cy), -turn, origin=(0, 0)).bounds
+            u, z = (x0, y0, x1, y1), H - LIP - HOOK
+            solid -= (_hull(u, -1, u, z) + _hull(u, z, (x1, y0, x1, y1), z + x1 - x0)).rotate((0, 0, turn)).translate((cx, cy, 0))
+    for shape, z in holes:
+        r = min(b, (H - z) / 2)  # a very shallow pocket keeps half its depth upright
+        solid -= _prism(shape, z, H + 1) + _flare(shape, H - r, r + 0.01)
     return solid
 
 
 def tabs(solid, project, tub):
     """The solid with thin round tabs at its corners, which hold them on the print bed while the plastic shrinks."""
     radius, thick = TAB
-    corners = octagon_at(tub, 0, project["fit"]).exterior.coords[:-1]
+    gone = [box(*b) for b, *_ in cavities(tub, project["height"], project["fit"])] + [n for n, *_ in notches(project, tub)]
+    foot = sharp(tub, 0, project["fit"]).difference(unary_union(gone))
+    corners = MultiPoint(foot.convex_hull.exterior.coords[:-1])
     # The tabs reach 0.3 mm under the edge, enough to fuse with it.
-    ring = unary_union([Point(c).buffer(radius) for c in corners]).difference(outline(tub, 0, project["fit"] + 0.3))
+    ring = corners.buffer(radius).difference(free(tub, project["height"], 0, project["fit"] + lead(tub) + 0.3))
     return solid + _prism(ring, 0, thick)
 
 
 def gauge(project, tub):
-    """A thin ring with the insert's exact outside, to try in the bin before a full print.
+    """A thin ring with the exact outside of the insert or part, to try in the bin before a full print.
 
     It covers the floor edge, the corners and every separator holder on the walls. The walls open upwards,
     so if this part drops in, the rest does too.
     """
     h = min(project["height"], GAUGE)
-    inner = project["fit"] + WALL
-    bare = {**tub, "blocks": []}  # holders in the middle of the floor are inside the ring
+    inner = project["fit"] + wall(tub)
+    # A holder in the middle of the floor is inside the ring. One that a seam runs along is part of the ring's own edge.
+    edge = sharp(tub, 0, project["fit"]).exterior if "cell" in tub else Polygon().exterior
+    bare = {**tub, "blocks": [b for b in tub["blocks"] if box(b["x"] - b["w"] / 2, b["y"] - b["d"] / 2, b["x"] + b["w"] / 2, b["y"] + b["d"] / 2).buffer(-1).intersects(edge)]}
     open_ends = _prism(free(bare, h, 0, inner), -1, 0.01) + _prism(free(bare, h, h, inner), h - 0.01, h + 1)
-    return block(tub, h, project["fit"]) - block(bare, h, inner) - open_ends
+    return block(tub, h, project["fit"], bevels=False) - block(bare, h, inner, bevels=False) - open_ends
 
 
 def to_trimesh(solid):
     m = solid.to_mesh()
     return trimesh.Trimesh(np.asarray(m.vert_properties)[:, :3], np.asarray(m.tri_verts), process=False)
+
+
+def mesh(project, tub, make=build):
+    """All parts in their places in the bin, as one mesh to look at."""
+    return trimesh.util.concatenate([to_trimesh(make(project, part)) for part in parts(project, tub)])
 
 
 NOTES = {
@@ -264,12 +433,13 @@ def check(project, tub):
         say("error", f"The insert is {H:.1f} mm tall and the bin is {rim:.1f} mm deep.")
     elif H > tub["insert_height"]:
         say("warning", f"Inserts up to {tub['insert_height']:.1f} mm are known to close under the lid. {H:.1f} mm is untested.")
+    t = wall(tub)
     placed = [(i, pocket(i)) for i in project["items"]]
     for n, (item, p) in enumerate(placed):
         z = H - item["depth"]
-        if z < WALL:
-            say("error", f"{item['name']}: pocket is {item['depth']:.1f} mm deep. The most this insert allows is {H - WALL:.1f} mm.", item)
-        room = free(tub, H, max(z, 0), project["fit"] + WALL)
+        if z < t:
+            say("error", f"{item['name']}: pocket is {item['depth']:.1f} mm deep. The most this insert allows is {H - t:.1f} mm.", item)
+        room = free(tub, H, max(z, 0), project["fit"] + t)
         if not room.contains(p):
             x0, y0, x1, y1 = room.bounds
             out = p.difference(room)
@@ -278,7 +448,7 @@ def check(project, tub):
                          f"At its floor (z = {z:.1f}) the free area spans {x1 - x0:.1f} x {y1 - y0:.1f} mm.", item)
         for other, q in placed[n + 1:]:
             gap = p.distance(q)
-            if gap < WALL:
+            if gap < t - 0.05:  # positions are rounded to 0.01 mm
                 say("error" if gap == 0 else "warning",
                     f"{item['name']} and {other['name']}: " + ("pockets overlap." if gap == 0 else f"only {gap:.1f} mm of wall between pockets."), item)
         if item.get("thickness"):
@@ -289,47 +459,88 @@ def check(project, tub):
                 say("warning", f"{item['name']}: its top is at {top:.1f} mm. Lid clearance above {tub['insert_height']:.1f} mm is unmeasured.", item)
             if item["depth"] >= item["thickness"] and not item["finger"]:
                 say("warning", f"{item['name']}: is fully below the surface and cannot be gripped. Add a finger slot or make the pocket shallower.", item)
-    x0, y0, x1, y1 = octagon_at(tub, H, project["fit"]).bounds
-    if max(x1 - x0, y1 - y0) + 2 * TAB[0] * project.get("tabs", True) > BED:
-        say("warning", f"The insert is {x1 - x0:.0f} x {y1 - y0:.0f} mm, larger than a {BED} mm print bed. Cut it into parts in the slicer.")
-    if project.get("notches", True) and not notches(project, tub):
-        say("warning", f"There is no room for the finger notches that lift the insert out. Leave {FINGER} x {GRIP} mm free at two opposite walls or corners.")
+    way = seams(project, tub)
+    for item, thin in slivers(project, tub, way):
+        x, y = thin.centroid.coords[0]
+        say("error", f"{item['name']}: leaves less than {t:.1f} mm of wall beside a seam between parts, near x = {x:.0f}, y = {y:.0f}. "
+                     "Move the pocket clear of the seam or squarely across it.", item)
+    if project.get("notches", True):
+        for part in _parts(tub, project["fit"], way):
+            if not notches(project, part):
+                name = f"the {part['part']} part" if "cell" in part else "the insert"
+                say("warning", f"There is no room for the finger notches that lift {name} out. Leave {FINGER} x {GRIP} mm free at two opposite edges{'' if 'cell' in part else ' or corners'}.")
     if project["confidence"] in NOTES:
         say("warning", NOTES[project["confidence"]])
     return issues
 
 
+def core(tub, height, z, inset):
+    """The rectangle between the holders on opposite walls at height z, as bounds."""
+    x0, y0, x1, y1 = free(tub, height, z, inset).bounds
+    for b, top, _, rise in cavities(tub, height, inset):
+        if z < top + rise:
+            side = _side(tub, b)
+            if side == "left": x0 = max(x0, b[2])
+            elif side == "right": x1 = min(x1, b[0])
+            elif side == "front": y0 = max(y0, b[3])
+            elif side == "back": y1 = min(y1, b[1])
+    return x0, y0, x1, y1
+
+
 def arrange(project, tub):
-    """A starting layout: items in rows, longest first. A lone item too long to lie straight goes diagonal."""
-    items = sorted(project["items"], key=lambda i: -np.ptp(np.array(i["outline"])[:, 0]))
-    if len(items) == 1:
-        i = items[0]
-        i.update(x=0.0, y=0.0, angle=0.0)
-        if not free(tub, project["height"], max(0, project["height"] - i["depth"]), project["fit"] + WALL).contains(pocket(i)):
-            i["angle"] = 45.0
-        return
-    size = lambda i: np.ptp(np.array(i["outline"]), axis=0) + 2 * i["clearance"]
+    """A starting layout: items in rows, longest first. A lone item too long to lie straight goes diagonal.
+
+    Each item stays inside one part if all of them can. Otherwise the rows run across the seams.
+    """
+    items, H, inset, t = project["items"], project["height"], project["fit"] + wall(tub), wall(tub)
     if not items:
         return
-    room = np.array(free(tub, project["height"], max(0, project["height"] - max(i["depth"] for i in items)), project["fit"] + WALL).bounds)
-    width = room[2] - room[0]
-    rows = []
-    for i in items:
-        w, h = size(i)
-        row = next((r for r in rows if r["w"] + WALL + w <= width), None)
-        if row is None:
-            rows.append(row := {"w": -WALL, "h": 0, "items": []})
-        row["items"].append(i)
-        row["w"] += WALL + w
-        row["h"] = max(row["h"], h)
-    y = -(sum(r["h"] for r in rows) + WALL * (len(rows) - 1)) / 2
-    for r in rows:
-        x = -r["w"] / 2
-        for i in r["items"]:
-            w, _ = size(i)
-            i.update(x=round(float(x + w / 2), 2), y=round(float(y + r["h"] / 2), 2), angle=0.0)
-            x += w + WALL
-        y += r["h"] + WALL
+    z = max(0, H - max(i["depth"] for i in items))
+    rooms = parts({**project, "items": []}, tub)
+    if len(items) == 1 and len(rooms) == 1:
+        i = items[0]
+        i.update(x=0.0, y=0.0, angle=0.0)
+        if not free(tub, H, z, inset).contains(pocket(i)):
+            i["angle"] = 45.0
+        return
+    x0, y0, x1, y1 = free(tub, H, z, inset).bounds
+    for bounds in ([core(r, H, z, inset) for r in rooms], [core(tub, H, z, inset)], [(x0, -math.inf, x1, math.inf)]):
+        if rows := _rows(items, bounds, t):
+            break
+    for (x0, y0, x1, y1), shelves in rows:
+        y = ((y0 + y1) / 2 if math.isfinite(y0) else 0) - (sum(r["h"] for r in shelves) + t * (len(shelves) - 1)) / 2
+        for r in shelves:
+            x = (x0 + x1 - r["w"]) / 2
+            for i, w, angle in r["items"]:
+                i.update(x=round(x + w / 2, 2), y=round(y + r["h"] / 2, 2), angle=angle)
+                x += w + t
+            y += r["h"] + t
+
+
+def _rows(items, rooms, t):
+    """Items in rows inside rooms, as (room, rows) pairs, or None if they do not all fit.
+
+    An item goes in the emptiest room that has a place for it. This spreads the items, so that every part keeps
+    some free edge for its finger notches.
+    """
+    out = [(room, []) for room in rooms]
+    size = lambda i: np.ptp(np.array(i["outline"]), axis=0) + 2 * i["clearance"]
+    for i in sorted(items, key=lambda i: -size(i)[0]):
+        length, width = map(float, size(i))
+        used = lambda o: sum(w * r["h"] for r in o[1] for _, w, _ in r["items"]) / ((o[0][2] - o[0][0]) * (o[0][3] - o[0][1]))
+        for ((x0, y0, x1, y1), rows), (w, h, angle) in itertools.product(sorted(out, key=used), ((length, width, 0.0), (width, length, 90.0))):
+            left = y1 - y0 - sum(r["h"] + t for r in rows)
+            row = next((r for r in rows if r["w"] + t + w <= x1 - x0 and h - r["h"] <= left), None)
+            if row is None and w <= x1 - x0 and h <= left:
+                rows.append(row := {"w": -t, "h": 0.0, "items": []})
+            if row:
+                row["items"].append((i, w, angle))
+                row["w"] += t + w
+                row["h"] = max(row["h"], h)
+                break
+        else:
+            return None
+    return out
 
 
 def draw(project, tub, scale=9):
@@ -342,11 +553,12 @@ def draw(project, tub, scale=9):
     rings = lambda s: [at(g.exterior.coords) for g in getattr(s, "geoms", [s]) if g.area > 0]
     H, fit = project["height"], project["fit"]
     cv2.fillPoly(img, rings(octagon_at(tub, H)), (190, 190, 235))
-    cv2.fillPoly(img, rings(free(tub, H, H - 0.01, fit)), (225, 225, 225))
+    for part in parts(project, tub):
+        cv2.fillPoly(img, rings(free(part, H, H - 0.01, fit)), (225, 225, 225))
     for shape, z in sorted(cuts(project, tub), key=lambda c: -c[1]):
         g = int(200 - 150 * (H - z) / H)
         cv2.fillPoly(img, rings(shape), (g, g, g))
-    for shape in [n for n, *_ in notches(project, tub)] + vents(project, tub):
+    for shape in [s for part in parts(project, tub) for s in [n for n, *_ in notches(project, part)] + vents(project, part)]:
         cv2.fillPoly(img, rings(shape.intersection(octagon_at(tub, H))), (250, 250, 250))
         cv2.polylines(img, rings(shape.intersection(octagon_at(tub, H))), True, (90, 90, 90), 1, cv2.LINE_AA)
     for v in range(-10 * int(w // 20), int(w / 2) + 1, 10):
@@ -355,7 +567,8 @@ def draw(project, tub, scale=9):
     for v in range(-10 * int(d // 20), int(d / 2) + 1, 10):
         cv2.line(img, *at([(-w / 2 - 3, v), (w / 2, v)]).tolist(), (205, 205, 205) if v else (150, 150, 150), 1)
         cv2.putText(img, str(v), at([(-w / 2 - 10, v - 1)])[0].tolist(), 0, 0.4, (110, 110, 110), 1, cv2.LINE_AA)
-    cv2.polylines(img, rings(free(tub, H, 0, fit)), True, (170, 120, 60), 1, cv2.LINE_AA)
+    for part in parts(project, tub):
+        cv2.polylines(img, rings(free(part, H, 0, fit)), True, (170, 120, 60), 1, cv2.LINE_AA)
     bad = {i["item"] for i in check(project, tub) if i["level"] == "error"}
     for i in project["items"]:
         cv2.polylines(img, rings(pocket(i)), True, (40, 40, 220) if i["id"] in bad else (30, 120, 30), 2, cv2.LINE_AA)

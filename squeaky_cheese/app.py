@@ -12,11 +12,13 @@ import math
 import os
 import re
 import threading
+import zipfile
 from pathlib import Path
 from typing import Annotated, Literal
 
 import cv2
 import numpy as np
+import trimesh
 import uvicorn
 from mcp.server.mcpserver import Image, MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
@@ -43,7 +45,8 @@ Millimetres throughout. In the bin, the origin is the centre, x is right and y i
 In a photo, coordinates are millimetres on the paper sheet, x right and y down from its top left corner.
 Look at every returned image: confirm that the green outline follows the object before you use it.
 Ask the person for the object's thickness, and for its length if they can measure it. Do not guess
-them from the photo without saying so. A person may be editing the same project in the web page.""")
+them from the photo without saying so. Ask which nozzle and print bed they have, and set both with
+update_project; an insert larger than the bed is made in parts that meet at the separator holders. A person may be editing the same project in the web page.""")
 
 Mm = Annotated[float, Field(gt=0, le=1000)]
 Point = tuple[float, float]
@@ -109,7 +112,8 @@ def _new_id(things, letter):
 
 
 def tub_of(p):
-    return {**BINS[p["bin"]]["tub"], **p["tub"]}
+    tub = {**BINS[p["bin"]]["tub"], **p["tub"]}
+    return {**tub, "nozzle": p.get("nozzle") or insert.nozzle_for(tub)}
 
 
 def _summary(p):
@@ -120,7 +124,8 @@ def _summary(p):
         length, width = np.ptp(np.array(i["outline"]), axis=0)
         items.append({**{k: v for k, v in i.items() if k not in ("outline", "seen")}, "length": round(float(length), 1), "width": round(float(width), 1)})
     photos = [{k: v for k, v in ph.items() if k != "calibration"} | {"calibrated": bool(ph["calibration"])} for ph in p["photos"]]
-    return {**{k: p[k] for k in ("id", "rev", "name", "bin", "height", "fit", "confidence")}, **{k: p.get(k, True) for k in ("notches", "vents", "tabs")}, "tub": tub,
+    return {**{k: p[k] for k in ("id", "rev", "name", "bin", "height", "fit", "confidence")}, **{k: p.get(k, True) for k in ("notches", "vents", "tabs")},
+            "nozzle": tub["nozzle"], "bed": p.get("bed", insert.BED), "parts": [part.get("part", "whole") for part in insert.parts(p, tub)], "tub": tub,
             "items": items, "photos": photos, "issues": insert.check(p, tub)}
 
 
@@ -161,7 +166,8 @@ def create_project(name: str, bin: str) -> dict:
     (DATA / id).mkdir(parents=True)
     # 0.4 mm per side takes up printing error and the spread between published bin models.
     return _summary(_save({"id": id, "rev": 0, "name": name, "bin": bin, "tub": {}, "confidence": b["confidence"],
-                           "height": min(b["tub"]["insert_height"], 34.3), "fit": 0.4, "items": [], "photos": []}))
+                           "height": min(b["tub"]["insert_height"], 34.3), "fit": 0.4, "nozzle": insert.nozzle_for(b["tub"]),
+                           "bed": insert.BED, "items": [], "photos": []}))
 
 
 @op()
@@ -178,7 +184,8 @@ def update_project(project: str, name: str | None = None, height: Mm | None = No
                    bevel_run: Annotated[float, Field(ge=0, le=60)] | None = None,
                    bevel_rise: Annotated[float, Field(ge=0, le=60)] | None = None,
                    ribs: bool | None = None, notches: bool | None = None, vents: bool | None = None,
-                   tabs: bool | None = None) -> dict:
+                   tabs: bool | None = None, nozzle: Annotated[float, Field(ge=0.2, le=1.2)] | None = None,
+                   bed: Annotated[float, Field(ge=120, le=1000)] | None = None) -> dict:
     """Changes the insert or corrects the bin's interior dimensions with measured ones.
 
     height: insert height. fit: gap to the bin on every side. width, depth: interior between the walls just
@@ -188,9 +195,14 @@ def update_project(project: str, name: str | None = None, height: Mm | None = No
     notches: two finger notches at opposite edges for lifting the insert out. They move to where the pockets leave room.
     vents: holes that let air in under the insert as it is lifted. tabs: thin tabs at the corners of the exported file
     that hold them on the print bed; the person cuts them off after printing. All three are on by default.
+
+    nozzle: diameter in mm of the nozzle that will print the insert, usually 0.4, 0.6 or 0.8. It sets the thinnest wall and
+    the size of the bevels. The default is 0.6, and 0.8 for drawers and other containers larger than a print bed.
+    bed: shorter side of the print bed. A larger insert is made in parts that meet at the separator holders, which keep
+    the parts in place.
     """
     p = _load(project)
-    for k, v in {"name": name, "height": height, "fit": fit, "notches": notches, "vents": vents, "tabs": tabs}.items():
+    for k, v in {"name": name, "height": height, "fit": fit, "notches": notches, "vents": vents, "tabs": tabs, "nozzle": nozzle, "bed": bed}.items():
         if v is not None:
             p[k] = v
     measured = {k: v for k, v in {"width": width, "depth": depth, "height": bin_height, "corner": corner,
@@ -444,19 +456,36 @@ def check(project: str) -> dict:
 def export(project: str, part: Literal["insert", "gauge"] = "insert", format: Literal["stl", "3mf"] = "3mf") -> dict:
     """Writes the printable file and returns its path. "gauge" is a thin ring with the insert's outside shape: print
     it first to confirm the fit in the bin. Both print as they stand, without supports. Tell the person to cut off the
-    corner tabs if the file has them."""
+    corner tabs if the file has them, and which nozzle to use.
+
+    An insert made in several parts is written as a 3mf file with one object for each part, or as a zip file with one
+    stl for each. The parts may need arranging on the print bed in the slicer."""
     p = _load(project)
     errors = [i["message"] for i in insert.check(p, tub_of(p)) if i["level"] == "error"]
     if errors and part == "insert":
         raise ValueError("Fix these first: " + " ".join(errors))
-    solid = (insert.build if part == "insert" else insert.gauge)(p, tub_of(p))
-    if p.get("tabs", True):
-        solid = insert.tabs(solid, p, tub_of(p))
-    mesh = insert.to_trimesh(solid)
+    meshes = {}
+    for t in insert.parts(p, tub_of(p)):
+        solid = (insert.build if part == "insert" else insert.gauge)(p, t)
+        if p.get("tabs", True):
+            solid = insert.tabs(solid, p, t)
+        mesh = insert.to_trimesh(solid)
+        if "cell" in t:  # moved apart, because the tabs of neighbouring parts would overlap
+            cx, cy, _, _ = insert.frame(t)
+            mesh.apply_translation((cx * 0.25, cy * 0.25, 0))
+        meshes[t.get("part", part)] = mesh
     f = _dir(project) / f"{project}-{part}.{format}"
-    mesh.export(f)
-    size = np.round(mesh.extents, 1).tolist()
-    return {"path": str(f), "size": size, "volume_cm3": round(mesh.volume / 1000, 1), "watertight": bool(mesh.is_watertight)}
+    if len(meshes) == 1:
+        mesh.export(f)
+    elif format == "3mf":
+        trimesh.Scene(meshes).export(f)
+    else:
+        f = f.with_suffix(".zip")
+        with zipfile.ZipFile(f, "w", zipfile.ZIP_DEFLATED) as z:
+            for name, m in meshes.items():
+                z.writestr(f"{project}-{part}-{name.replace(' ', '-')}.stl", m.export(file_type="stl"))
+    return {"path": str(f), "nozzle": tub_of(p)["nozzle"], "parts": [{"part": name, "size": np.round(m.extents, 1).tolist()} for name, m in meshes.items()],
+            "volume_cm3": round(sum(m.volume for m in meshes.values()) / 1000, 1), "watertight": all(bool(m.is_watertight) for m in meshes.values())}
 
 
 # --- web ----------------------------------------------------------------------------------
@@ -496,19 +525,21 @@ def files(request):
                     shape = unary_union([s for s, _ in insert.cuts({**p, "items": [i]}, tub)])
                     lines = insert.contours(shape, i["depth"], max(tub["width"], tub["depth"]) / 60)
                     drawn.append({"item": i["id"], "pocket": rings(insert.pocket(i)), "shape": rings(shape), "contours": [rings(c) for c in lines]})
-                return JSONResponse({**p, "tub": tub, "issues": insert.check(p, tub), "cuts": drawn, "holders": holder_boxes(tub), "rim": rings(octagon_at(tub, tub["height"])),
-                                     "top": rings(insert.free(tub, p["height"], p["height"] - 0.01, p["fit"])), "floor": rings(insert.free(tub, p["height"], 0, p["fit"])),
-                                     "openings": [rings(s) for s in [n for n, *_ in insert.notches(p, tub)] + insert.vents(p, tub)],
-                                     "undercuts": [rings(u) for _, u, _ in insert.notches(p, tub) if u]})
+                parts = insert.parts(p, tub)
+                notches = [n for part in parts for n in insert.notches(p, part)]
+                level = lambda z: [r for part in parts for r in rings(insert.free(part, p["height"], z, p["fit"]))]
+                return JSONResponse({**p, "bed": p.get("bed", insert.BED), "tub": tub, "seams": insert.seams(p, tub), "parts": len(parts), "issues": insert.check(p, tub), "cuts": drawn, "holders": holder_boxes(tub), "rim": rings(octagon_at(tub, tub["height"])),
+                                     "top": level(p["height"] - 0.01), "floor": level(0),
+                                     "openings": [rings(s) for s in [n for n, *_ in notches] + [v for part in parts for v in insert.vents(p, part)]],
+                                     "undercuts": [rings(u) for _, u, _ in notches if u]})
             if name == "plan.png":
                 return Response(_png(insert.draw(p, tub_of(p))), media_type="image/png")
             if m := re.fullmatch(r"(p\d+)-flat\.jpg", name):
                 img = flat_photo(p, _find(p["photos"], m[1], "photo"))
                 return Response(cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 88])[1].tobytes(), media_type="image/jpeg")
             if name in ("insert.stl", "gauge.stl"):
-                solid = (insert.build if name[0] == "i" else insert.gauge)(p, tub_of(p))
-                return Response(insert.to_trimesh(solid).export(file_type="stl"), media_type="model/stl")
-        if re.fullmatch(rf"p\d+\.jpg|{project}-(insert|gauge)\.(stl|3mf)", name) and (d / name).exists():
+                return Response(insert.mesh(p, tub_of(p), insert.build if name[0] == "i" else insert.gauge).export(file_type="stl"), media_type="model/stl")
+        if re.fullmatch(rf"p\d+\.jpg|{project}-(insert|gauge)\.(stl|3mf|zip)", name) and (d / name).exists():
             return FileResponse(d / name, filename=None if name.endswith("jpg") else name)
         return JSONResponse({"error": "Not found"}, 404)
     except ValueError as e:

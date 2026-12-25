@@ -1,5 +1,6 @@
 import asyncio
 import json
+import zipfile
 
 import cv2
 import numpy as np
@@ -57,6 +58,21 @@ def test_errors_block_the_insert_but_not_the_gauge(data):
     with pytest.raises(ValueError, match="Fix these first"):
         app.OPS["export"](project=p)
     assert app.OPS["export"](project=p, part="gauge")["watertight"]
+
+
+def test_a_drawer_insert_is_exported_in_parts(data):
+    p = app.OPS["create_project"](name="n", bin="drawer-4")
+    assert p["nozzle"] == 0.8 and p["parts"] == ["front left", "front right", "back left", "back right"]
+    e = app.OPS["export"](project="n")
+    assert e["watertight"] and all(max(x["size"]) <= p["bed"] for x in e["parts"])
+    assert len(trimesh.load(e["path"]).geometry) == 4
+    e = app.OPS["export"](project="n", format="stl")
+    with zipfile.ZipFile(e["path"]) as z:
+        assert len(z.namelist()) == 4
+    p = app.OPS["update_project"](project="n", nozzle=0.4, bed=500)
+    assert p["nozzle"] == 0.4 and p["parts"] == ["whole"]
+    with pytest.raises(ValueError):
+        app.OPS["update_project"](project="n", nozzle=3)
 
 
 def test_http_refuses_other_sites(data):

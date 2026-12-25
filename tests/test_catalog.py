@@ -24,10 +24,25 @@ def overlap(solid, parts):
 @pytest.mark.parametrize("id", BINS)
 def test_insert_clears_the_cad_model_all_the_way_down(id):
     tub = BINS[id]["tub"]
-    parts, solid = cad(id), insert.block(tub, tub["insert_height"], 0.4)
-    assert all(p.volume() > 0 for p in parts)
-    for lift in (0.01, *np.linspace(1, tub["height"], 12)):  # 0.01: resting on the floor, faces not coincident
-        assert overlap(solid.translate((0, 0, lift)), parts) < 1e-3
+    model = cad(id)
+    assert all(p.volume() > 0 for p in model)
+    for part in insert.parts({"items": [], "fit": 0.4}, tub):
+        solid = insert.block(part, tub["insert_height"], 0.4)
+        for lift in (0.01, *np.linspace(1, tub["height"], 12)):  # 0.01: resting on the floor, faces not coincident
+            assert overlap(solid.translate((0, 0, lift)), model) < 1e-3
+
+
+@pytest.mark.parametrize("id", [i for i, b in BINS.items() if b["family"] == "Drawers"])
+def test_drawer_holds_the_parts_in_place(id):
+    """The drawer alone stops the outer parts within 1 mm in every direction, except where a neighbouring part does."""
+    tub, model = BINS[id]["tub"], cad(id)
+    parts = insert.parts({"items": [], "fit": 0.4}, tub)
+    solids = [insert.block(p, 30, 0.4).translate((0, 0, 0.01)) for p in parts]
+    for n, (part, solid) in enumerate(zip(parts, solids)):
+        for step in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            moved = solid.translate((*step, 0))
+            by_drawer, by_parts = overlap(moved, model) > 1, overlap(moved, solids[:n] + solids[n + 1:]) > 1
+            assert by_drawer or ("middle" in part["part"] and by_parts), (part["part"], step)
 
 
 @pytest.mark.parametrize("id", [i for i, b in BINS.items() if b["tub"]["ribs"]])
@@ -43,4 +58,4 @@ def test_catalog_is_up_to_date(id):
     tub = BINS[id]["tub"]
     low, high = trimesh.load(OUT / id / "tub.stl").bounds
     assert np.allclose(high, [tub["width"] / 2 + 2.4, tub["depth"] / 2 + 2.4, tub["height"]], atol=1e-3)
-    assert len(cad(id)) - 1 == sum(1 if r["kind"] == "ledge" else 2 for r in tub["ribs"]) + len(tub["blocks"])
+    assert len(cad(id)) - 1 == sum(1 if r["kind"] in ("ledge", "housing") else 2 for r in tub["ribs"]) + len(tub["blocks"])

@@ -2,7 +2,7 @@
 
 Designs 3D-printable inserts for Milwaukee Packout bins and drawers from photos of the objects they will hold. A person can work in the web page, and an AI agent can work through MCP tools. Both edit the same projects, and the page shows an agent's changes within about two seconds.
 
-The [3D catalog](https://pedapudi.github.io/squeaky-cheese/) shows the inside of 20 containers, with dimensions and CAD files. To design an insert, run the program on your own computer.
+The [3D catalog](https://pedapudi.github.io/squeaky-cheese/) shows 21 interiors of bins, drawers and boxes, with dimensions and CAD files. To design an insert, run the program on your own computer.
 
 ## Run it
 
@@ -20,19 +20,46 @@ The first trace downloads the SAM 2.1 outline model (about 180 MB, Apache-2.0). 
 2. Lay the objects on a sheet of Letter or A4 paper. Photograph them from directly above, at least 60 cm away, with all four corners of the sheet in view.
 3. Add the photo, drag a box around each object, and enter its thickness. The paper sets the scale. The thickness corrects the traced size, because tall objects look larger in a photo. If you also enter a caliper reading of the length, it replaces the size from the photo.
 4. Arrange the pockets. Problems marked red under **Checks** prevent export until they are fixed.
-5. Print the **fit gauge** first. It is a ring 15 mm tall with the outside shape of the insert, including the notches for the separator holders. If it drops in and sits flat, print the insert.
+5. Print the **fit gauge** first. It is a ring 15 mm tall with the outside shape of the insert, including the notches for the separator holders. For an insert in several parts, the gauge has the same parts. If it drops in and sits flat, print the insert.
 
 If the gauge does not fit, measure the container and enter the sizes under **Correct the interior**.
 
 ## Print and use the insert
 
-Print the insert as it stands in the file, with its floor on the bed and supports turned off. The designer adds these features, and each can be turned off next to the insert height:
+Set the nozzle and the size of the print bed under **Printer**, next to the insert height. Print each part as it stands in the file, with its floor on the bed and supports turned off.
 
-- **Finger notches.** Two notches at opposite edges reach from the top to the floor. Hook a fingertip under the 45 degree undercut in each one and lift. Inserts wider than 120 mm get notches for three fingers, for lifting with two hands. The notches move to where the pockets leave room, and **Checks** reports when there is none.
-- **Air holes.** Holes 10 mm wide, about 80 mm apart, let air in under the insert. Without them, lifting a drawer insert quickly would take a calculated 135 N, because air enters only through the narrow gap at the edge. With the holes and notches the figure is 11 N, less than the weight of the insert. Holes stay out of compartments for loose parts.
+### Nozzle and layer height
+
+| | 0.4 mm | 0.6 mm | 0.8 mm |
+|---|---|---|---|
+| Default for | | Inserts that fit on one 256 mm bed, such as the organizer bins | Drawers and other containers longer than 256 mm |
+| Thinnest wall and floor | 1.2 mm | 1.2 mm | 1.6 mm |
+| Bevel on upper edges | 0.8 mm | 1.2 mm | 1.6 mm |
+| Bevel on lower edges | 0.4 mm | 0.6 mm | 0.8 mm |
+
+Walls are at least two passes of the nozzle wide, so that they print solid. The bevels are sized for layers half as thick as the nozzle is wide. An upper bevel is then four layers tall.
+
+### Inserts in several parts
+
+An insert that is larger than the print bed is divided into parts that fit it. The seams run between the separator holders on opposite walls of the drawer. Each part has a notch for half a holder where a seam meets the wall, and the holders keep the parts in position. No glue or connectors are needed. In the drawer models, a part at a corner can move less than 1 mm in any direction. A part in the middle of a row is held on three sides by the drawer and on the fourth by the part behind or in front of it.
+
+- On a 256 mm bed, a drawer from the 4-drawer box takes four parts, and the other drawers take six. Each section of the deep organizer takes two.
+- **Arrange** keeps each object inside one part where it can. A pocket may also run across a seam, for a tool longer than one part. **Checks** reports a pocket that leaves too thin a wall beside a seam.
+- The 3MF file holds one named object for each part. The STL download is a zip file with one STL for each part. Use the arrange command of the slicer to spread the parts over print plates.
+- A larger bed needs fewer parts. Enter its shorter side under **Printer**.
+
+### Features added to every part
+
+The notches, holes and tabs can each be turned off.
+
+- **Finger notches.** Two notches at opposite edges reach from the top to the floor. Hook a fingertip under the 45 degree undercut in each one and lift. Parts wider than 120 mm get notches for three fingers where there is room, for lifting with two hands. The notches move to where the pockets leave room, and **Checks** reports when there is none.
+- **Air holes.** Holes 10 mm wide, about 80 mm apart, let air in under the insert. Without holes and notches, lifting the largest part of a 4-drawer insert quickly would take a calculated 27 N, because air enters only through the narrow gap at the edge. With them the figure is 1 N, less than the weight of the part. Holes stay out of compartments for loose parts.
 - **Corner tabs.** Round tabs 0.4 mm thick hold the corners on the print bed, where a print starts to warp. Cut them off with a knife and trim the edge flush, because the insert has a gap of only 0.4 mm to the bin.
+- **Bevels.** The upper edges and the mouths of the pockets are bevelled for the hand and to guide objects in. The lower edges are bevelled so that a squeezed first layer does not make the insert too wide. The same bevel guides the insert onto the separator holders.
 
-The upright corners are rounded, which also reduces warping. Every cavity on the underside has a 45 degree roof, so that it prints without support.
+The upright corners are rounded, which also reduces warping, and smaller parts warp less than one large insert.
+
+No supports are included, because no face needs them. Every cavity on the underside has a 45 degree roof, and every other downward face is at least as steep.
 
 A sparse infill of 10 to 15% shrinks with less force than a dense one. The infill value is general printing practice and has not been tested on these inserts.
 
@@ -76,7 +103,7 @@ This writes the 3D catalog as a static web site. The insert designer is left out
 uv run pytest
 ```
 
-The tests lower an insert into the SolidCraft model of every container and require zero overlap at each height. They also check that an insert without room for the separator holders collides with them. Further tests compare each layer of an insert with the layer below to confirm that it needs no supports, and calculate the suction when it is lifted.
+The tests lower an insert into the SolidCraft model of every container and require zero overlap at each height. They also check that an insert without room for the separator holders collides with them. Further tests build every insert for 0.4, 0.6 and 0.8 mm nozzles and compare each layer with the layer below, to confirm that no part needs supports. They check that parts fit the print bed and do not overlap, that a drawer keeps its parts in place, and how much suction resists lifting.
 
 ## Code
 
@@ -85,7 +112,7 @@ The tests lower an insert into the SolidCraft model of every container and requi
 | `squeaky_cheese/bins.json` | Interior dimensions, separator holders and evidence for each container |
 | `squeaky_cheese/bins.py` | Free space in a container at any height |
 | `squeaky_cheese/photo.py` | Paper detection, outline tracing, correction for object height |
-| `squeaky_cheese/insert.py` | Pockets, insert solid, fit gauge, checks |
+| `squeaky_cheese/insert.py` | Pockets, bevels, division into parts, fit gauge, checks |
 | `squeaky_cheese/catalog.py` | SolidCraft model builder |
 | `squeaky_cheese/app.py` | Operations, MCP server, web server |
 | `squeaky_cheese/site.py` | Static copy of the catalog for GitHub Pages |

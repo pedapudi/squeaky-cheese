@@ -25,7 +25,7 @@ TUB = BINS["low-profile-small"]["tub"]
 @pytest.mark.parametrize("bin", BINS)
 def test_solids_are_closed_and_stay_in_the_bin(bin):
     p, tub = project(bin), BINS[bin]["tub"]
-    for solid in (insert.build(p, tub), insert.gauge(p, tub)):
+    for solid in (make(p, part) for part in insert.parts(p, tub) for make in (insert.build, insert.gauge)):
         mesh = insert.to_trimesh(solid)
         assert mesh.is_watertight and mesh.volume > 0
         for z in np.linspace(0.05, mesh.bounds[1][2] - 0.05, 7):
@@ -61,7 +61,9 @@ def test_gauge_is_a_thin_ring():
 def test_pocket_has_its_depth_and_size():
     p = project(items=[item()], notches=False, vents=False)
     before, after = insert.build({**p, "items": []}, TUB).volume(), insert.build(p, TUB).volume()
-    assert before - after == pytest.approx(insert.pocket(p["items"][0]).area * 20, rel=1e-3)
+    area, edge, b = insert.pocket(p["items"][0]).area, insert.pocket(p["items"][0]).length, insert.bevel(TUB)
+    bevel = edge * b ** 2 / 2 + math.pi * b ** 3 / 3  # a triangle along the edge and, at the corners together, a cone
+    assert before - after == pytest.approx(area * 20 + bevel, rel=1e-3)
 
 
 @pytest.mark.parametrize("change, words", [
@@ -93,16 +95,53 @@ def _area(rings):
     return unary_union([p.buffer(0) for p, a in polys if a > 0]).difference(unary_union([p.buffer(0) for p, a in polys if a < 0]))
 
 
-@pytest.mark.parametrize("height", [15, 34.3])
+@pytest.mark.parametrize("nozzle, height", [(0.4, 34.3), (0.6, 34.3), (0.8, 15), (0.8, 300)])
 @pytest.mark.parametrize("bin", BINS)
-def test_prints_without_supports(bin, height):
+def test_prints_without_supports(bin, nozzle, height):
     """Each layer rests on the one below and reaches past it by no more than a 45 degree slope allows."""
-    p, tub = project(bin, [item(finger=True, depth=12)], height=height), BINS[bin]["tub"]
-    for solid in (insert.tabs(insert.build(p, tub), p, tub), insert.tabs(insert.gauge(p, tub), p, tub)):
-        cut = layers(solid)
-        for below, above in zip(cut, cut[1:]):
-            assert above.difference(below.buffer(0.5 + 0.02, join_style="mitre")).area < 0.01
-        assert len(solid.decompose()) == 1
+    tub, layer = {**BINS[bin]["tub"], "nozzle": nozzle}, nozzle / 2
+    p = project(bin, [item(finger=True, depth=8)], height=min(height, tub["height"]))
+    for part in insert.parts(p, tub):
+        for solid in (insert.tabs(make(p, part), p, part) for make in (insert.build, insert.gauge)):
+            cut = layers(solid, layer)
+            for below, above in zip(cut, cut[1:]):
+                assert above.difference(below.buffer(layer + 0.02, join_style="mitre")).area < 0.01
+            assert len(solid.decompose()) == 1
+
+
+@pytest.mark.parametrize("bed", [180, 256, 350])
+@pytest.mark.parametrize("bin", BINS)
+def test_parts_fit_the_bed_and_each_other(bin, bed):
+    p, tub = project(bin, height=30, bed=bed), BINS[bin]["tub"]
+    solids = [insert.build(p, part) for part in insert.parts(p, tub)]
+    for n, (solid, part) in enumerate(zip(solids, insert.parts(p, tub))):
+        assert max(insert.to_trimesh(insert.tabs(solid, p, part)).extents[:2]) <= bed
+        assert all((solid ^ other).volume() < 1e-3 for other in solids[:n])
+
+
+def test_seams_run_between_the_holders():
+    for bin, x in (("drawer-3", (-69, 69)), ("drawer-4", (0,)), ("deep-organizer-front", (0,))):
+        xs, ys = insert.seams(project(bin), BINS[bin]["tub"])
+        assert xs == x and all(abs(y) == 54 for y in ys)
+    # A pocket moves the seam to the other pair of holders on the side walls.
+    p = project("drawer-4", [item(60, 30, x=100, y=-54)])
+    assert insert.seams(p, BINS["drawer-4"]["tub"])[1] == (54,)
+
+
+def test_thin_walls_at_a_seam_are_reported():
+    p, tub = project("drawer-4", [item(60, 30, x=31)]), BINS["drawer-4"]["tub"]
+    assert any("beside a seam" in i["message"] for i in insert.check(p, tub))
+    p["items"][0]["x"] = 0  # squarely across the seam
+    assert not [i for i in insert.check(p, tub) if i["level"] == "error"]
+
+
+def test_walls_and_bevels_follow_the_nozzle():
+    assert [insert.wall({**TUB, "nozzle": n}) for n in insert.NOZZLES] == [1.2, 1.2, 1.6]
+    assert insert.nozzle(TUB) == 0.6 and insert.nozzle(BINS["drawer-3"]["tub"]) == 0.8
+    p = project(items=[item()], vents=False)
+    for n in insert.NOZZLES:
+        solid = insert.build(p, {**TUB, "nozzle": n})
+        assert solid.slice(34.29).area() < solid.slice(34.3 - 2 * n - 0.01).area() - 2 * n * 80
 
 
 @pytest.mark.parametrize("bin", BINS)
@@ -114,7 +153,12 @@ def test_air_can_get_under_the_insert(bin):
     """
     p, tub, speed = project(bin), BINS[bin]["tub"], 0.1
     p["height"] = min(p["height"], 34.3)
-    out = octagon_at(tub, p["height"])
+    for part in insert.parts(p, tub):
+        _check_suction(bin, p, part, speed)
+
+
+def _check_suction(bin, p, tub, speed):
+    out = insert.sharp(tub, p["height"])
     area, edge, gap = out.area * 1e-6, out.length * 1e-3, p["fit"] * 1e-3
     holes = (sum(v.area for v in insert.vents(p, tub)) + 0.25 * sum(n.intersection(out).area for n, *_ in insert.notches(p, tub))) * 1e-6
     # slot * dp + hole * sqrt(dp) = area * speed, a quadratic in sqrt(dp)
@@ -128,12 +172,14 @@ def test_air_can_get_under_the_insert(bin):
 @pytest.mark.parametrize("bin", BINS)
 def test_notches_lift_level_and_leave_walls(bin):
     tub, p = BINS[bin]["tub"], project(bin, [item(60, 13, depth=12, angle=30)])
-    a, b = insert.notches(p, tub)
-    assert affinity.rotate(a[0], 180, origin=(0, 0)).symmetric_difference(b[0]).area < 1e-6
-    for shape, under, _ in (a, b):
-        for part in filter(None, (shape, under)):
-            assert part.distance(insert.pocket(p["items"][0])) >= insert.WALL - 1e-6
-        assert all(shape.distance(box(*c[0])) >= insert.WALL - 1e-6 for c in insert.cavities(tub, p["height"], p["fit"]))
+    for part in insert.parts(p, tub):
+        a, b = insert.notches(p, part)
+        a_cut, b_cut = (n[0].intersection(insert.sharp(part, tub["height"])) for n in (a, b))
+        assert affinity.rotate(a_cut, 180, origin=insert.frame(part)[:2]).symmetric_difference(b_cut).area < 1e-6
+        for shape, under, _ in (a, b):
+            for hole in filter(None, (shape, under)):
+                assert hole.distance(insert.pocket(p["items"][0])) >= insert.wall(tub) - 1e-6
+            assert all(shape.distance(box(*c[0])) >= insert.wall(tub) - 1e-6 for c in insert.cavities(part, p["height"], p["fit"]))
 
 
 def test_notches_give_way_and_say_so():

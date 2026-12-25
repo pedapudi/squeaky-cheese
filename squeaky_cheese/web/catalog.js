@@ -8,7 +8,7 @@ const CONFIDENCE = {'cross-checked':'The main dimensions come from three publish
 function drawing(b, k, ticks) {
   const t = b.tub, W = t.width * k, D = t.depth * k, H = t.height * k, f = FAMILIES[b.family], pad = ticks ? 46 : 0, gap = ticks ? 48 : 12;
   const line = `fill="none" stroke="${INK}" stroke-width="1" vector-effect="non-scaling-stroke"`, X = pad + W / 2, side = pad ? 22 : 0, Z = side + D + gap + H;
-  const front = t.ribs.filter(r => r.wall === 'front'), left = t.ribs.filter(r => r.wall === 'left');
+  const front = t.ribs.filter(r => r.wall === 'front'), left = t.ribs.filter(r => r.wall === 'left' && r.kind !== 'housing');
   const marks = !ticks ? '' : [...new Set(front.map(r => r.at))].map(v => `<path d="M${X + v * k} ${side + D + 3}v6" ${line}/><text x="${X + v * k}" y="${side + D + 23}" text-anchor="middle">${mm(v)}</text>`).join('') +
     [...new Set(left.map(r => r.at))].map(v => `<path d="M${pad - 9} ${side + D / 2 - v * k}h6" ${line}/><text x="${pad - 13}" y="${side + D / 2 - v * k + 5}" text-anchor="end">${mm(v)}</text>`).join('');
   return `<svg width="${W + pad + 48}" height="${Z + 24}" role="img" aria-label="${esc(b.name)}, plan and side view">
@@ -47,9 +47,9 @@ function hero(b) {
 
 export function showCatalog(C, projects, local) {
   clear(); const {az, el} = PRESETS.round;
-  $('#catalog').innerHTML = `<div class="opening"><h1>3D-printed tool inserts for Packout</h1><p>Squeaky Cheese designs inserts for Milwaukee Packout bins and drawers from a photo of your tools. The catalog below shows the inside of 20 containers, with dimensions and CAD files.
+  $('#catalog').innerHTML = `<div class="opening"><h1>3D-printed tool inserts for Packout</h1><p>Squeaky Cheese designs inserts for Milwaukee Packout bins and drawers from a photo of your tools. The catalog below shows ${C.bins.length} interiors, with dimensions and CAD files.
     ${local ? (projects.length ? `<br><span class="note">Your inserts: ${projects.map(p => `<a href="#${esc(p.id)}">${esc(p.name)}</a>`).join(', ')}</span>` : '') : '<br><span class="note">To design an insert, <a href="https://github.com/pedapudi/squeaky-cheese#run-it">install Squeaky Cheese</a> on your computer.</span>'}</p></div>${STRIP}
-    <div class="controls"><h2>20 containers</h2>${presets}<span class="red">Separator holders are red</span></div>` +
+    <div class="controls"><h2>${C.bins.length} interiors</h2>${presets}<span class="red">Red parts are in the way of an insert</span></div>` +
     Object.entries(FAMILIES).map(([name, f]) => { const n = f.scale > 1 ? 100 : 200, plate = b => { const t = b.tub, k = f.scale, wide = (t.width * Math.cos(az) + t.depth * Math.sin(az)) * k + 50;
       return `<a class="plate" href="#/bin/${b.id}" draggable="false"><div class="figure${wide > 310 ? ' wide' : ''}" data-bin="${b.id}" style="width:${wide}px;height:${((t.width * Math.sin(az) + t.depth * Math.cos(az)) * Math.sin(el) + t.height * Math.cos(el)) * k + 34}px"></div><span><b>${esc(b.name)}</b><br><small>${b.skus.join(', ')}</small></span></a>`; };
       const bins = C.bins.filter(b => b.family === name), groups = f.byHeight ? [...new Set(bins.map(b => b.tub.height))].sort((a, b) => a - b).map(h => [h, bins.filter(b => b.tub.height === h)]) : [[0, bins]];
@@ -62,9 +62,9 @@ export function showCatalog(C, projects, local) {
 // One holder, enlarged: seen from the middle of the container, and from the side against its leaning wall.
 function holder(r, t, all) {
   const k = Math.min(210 / t.height, 5), w = r.width * k, H = t.height * k, z = v => H - v * k, deep = Math.max(r.reach, r.foot_reach || 0, t.bevel_run) * k;
-  const bottom = {pair:0, ladder:43, ledge:r.top - 8}[r.kind], fin = r.kind === 'ledge' ? w : w / 3, X = w + 60, wall = v => X + (t.bevel_rise ? t.bevel_run * Math.max(0, 1 - v / t.bevel_rise) : 0) * k;
+  const bottom = {pair:0, ladder:43, ledge:r.top - 8, housing:0}[r.kind], fin = r.kind === 'ledge' || r.kind === 'housing' ? w : w / 3, X = w + 60, wall = v => X + (t.bevel_rise ? t.bevel_run * Math.max(0, 1 - v / t.bevel_rise) : 0) * k;
   const side = `M${wall(r.top)} ${z(r.top)}H${X + r.reach * k}V${r.foot_top ? z(r.foot_top) + `H${X + r.foot_reach * k}V${z(0)}` : z(bottom)}H${wall(bottom)}${t.bevel_rise > bottom && t.bevel_rise < r.top ? `L${X} ${z(t.bevel_rise)}` : ''}Z`;
-  const name = {pair:'Separator holder', ladder:'Toothed holder', ledge:'Tray ledge'}[r.kind], walls = new Intl.ListFormat('en-GB').format(new Set(all.map(a => a.wall)));
+  const name = {pair:'Separator holder', ladder:'Toothed holder', ledge:'Tray ledge', housing:'Slide housing'}[r.kind], walls = new Intl.ListFormat('en-GB').format(new Set(all.map(a => a.wall)));
   return `<figure style="margin:0"><svg width="${X + deep + 110}" height="${H + 46}"><path d="M0 ${H}H${w}" stroke="${INK}"/><g fill="${RED}"><rect y="${z(r.top)}" width="${fin}" height="${(r.top - bottom) * k}"/><rect x="${w - fin}" y="${z(r.top)}" width="${fin}" height="${(r.top - bottom) * k}"/><path d="${side}"/></g>
     <path d="M${X} 0V${z(t.bevel_rise)}L${wall(0)} ${H}H${X + deep + 16}" fill="none" stroke="${INK}"/>
     <text x="0" y="${H + 19}">${mm(r.width)} wide</text><text x="${X + r.reach * k + 7}" y="${z(r.top) + 12}">${mm(r.top)} high, projects ${mm(r.reach)}</text>
@@ -88,7 +88,7 @@ export function showBin(C, id, start) {
     <div class="row"><a href="catalog/${id}/${id}.step" download>STEP file</a><a href="catalog/${id}/${id}.sc" download>SolidCraft file</a>${start ? '<button class="main" id="start">Design an insert</button>' : ''}</div></div>
     <div class="spread" style="--field:${f.field};--tone:${f.field}"><div class="panel stage3"><div class="row">${presets}</div><div class="figure" data-fill id="model"></div><div class="lower"><label for="lower" style="display:block;margin:0">Lower an insert</label><input type="range" id="lower" min="0" max="100" value="0"></div></div>
     <div class="panel"><h3>Plan and side view</h3><p class="note">Colour shows the space for an insert: at floor level in the plan, and up to the insert height in the side view.</p>${drawing(b, k, true)}</div>
-    ${t.ribs.length ? `<div class="panel wide" style="--tone:var(--red);--to:270deg"><h3>Separator holders${t.ribs.some(r => r.kind === 'ledge') ? ' and tray ledges' : ''}</h3><div class="holders">${Object.values(kinds).map(all => holder(all[0], t, all)).join('')}</div></div>` : ''}</div>
+    ${t.ribs.length ? `<div class="panel wide" style="--tone:var(--red);--to:270deg"><h3>Separator holders${t.ribs.some(r => r.kind === 'ledge') ? ' and tray ledges' : t.ribs.some(r => r.kind === 'housing') ? ' and slide housings' : ''}</h3><div class="holders">${Object.values(kinds).map(all => holder(all[0], t, all)).join('')}</div></div>` : ''}</div>
     <div style="margin-top:48px"><h3>Sources</h3><p class="note">The bar marks the value used in the model. Each dot is a source, placed by how far its value differs. The line covers 8 mm in each direction.</p>
     <table><tr><th>Dimension<th style="text-align:right">Used, mm<th>Difference<th>Source values</tr>${b.evidence.map(e => `<tr><td>${esc(e.what)}<td class="n">${mm(e.use)}<td>${strip(e)}<td><p>${e.readings.map(r => `${link(r.from)}: ${r.min ? 'at least ' : ''}${mm(r.value)}`).join(', ')}</p><p class="note">${esc(e.note)}</p></tr>`).join('')}</table></div>`;
   if (start) $('#start').onclick = () => start(id); box.scrollTop = 0; scrollTo(0, 0);

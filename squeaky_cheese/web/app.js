@@ -79,11 +79,13 @@ function bin() {
   $('#bin').innerHTML = `<h3>${esc(b.name)}</h3><p class="note">${{'cross-checked':'The main dimensions agree across three published designs.', 'photo-measured':'The separator holders were measured on a catalog photo.', estimated:'Some dimensions are assumed to equal those of a similar container.', published:'Milwaukee publishes the width, depth and height, rounded to 0.1 in.', measured:'The dimensions are your measurements.'}[P.confidence]} <a href="#/bin/${b.id}">Dimensions and sources</a></p>` +
     field('Insert height', 'height', P.height) + field('Gap to bin, per side', 'fit', P.fit, 0.1) +
     [['notches', 'Finger notches'], ['vents', 'Air holes'], ['tabs', 'Corner tabs for printing']].map(([k, name]) => `<label>${name}<input type="checkbox" data-key="${k}" ${P[k] ?? true ? 'checked' : ''}></label>`).join('') +
+    `<h3 style="margin-top:22px">Printer</h3><label>Nozzle, mm<select data-key="nozzle">${[...new Set([.4, .6, .8, t.nozzle])].sort().map(n => `<option ${n === t.nozzle ? 'selected' : ''}>${n}</option>`).join('')}</select></label>${field('Print bed, shorter side', 'bed', P.bed, 1)}
+    ${P.parts > 1 ? `<p class="note">Prints in ${P.parts} parts, which meet at the ${t.ribs.some(r => r.kind === 'pair') ? 'separator holders' : 'lines in the plan'}.</p>` : ''}` +
     `<details ${binOpen ? 'open' : ''}><summary>Correct the interior</summary>${field('Width at the rim', 'width', t.width)}${field('Depth at the rim', 'depth', t.depth)}${field('Floor to rim', 'bin_height', t.height)}${field('Corner clip leg', 'corner', t.corner)}${field('Lean at floor, per side', 'bevel_run', t.bevel_run)}${field('Lean starts at height', 'bevel_rise', t.bevel_rise)}
     ${held ? `<label>Separator holders<input type="checkbox" data-key="ribs" ${t.ribs.length ? 'checked' : ''}></label>` : ''}<p class="note">The walls lean in towards the floor. Enter how much narrower the floor is on each side, and the height at which the lean starts.</p></details>`;
   $('#bin details').ontoggle = e => binOpen = e.target.open;
 }
-const read = e => e.type === 'checkbox' ? e.checked : e.type === 'number' ? (e.value === '' ? undefined : +e.value) : e.value;
+const read = e => e.type === 'checkbox' ? e.checked : e.type === 'number' || e.tagName === 'SELECT' ? (e.value === '' ? undefined : +e.value) : e.value;
 $('#inspector').onchange = e => change('update_item', {item:sel, [e.target.dataset.key]:read(e.target)});
 $('#bin').onchange = e => { const k = e.target.dataset.key, v = read(e.target); e.target.blur();
   change('update_project', k === 'width' || k === 'depth' ? {width:+$('#bin [data-key=width]').value, depth:+$('#bin [data-key=depth]').value} : {[k]:v}); };
@@ -119,7 +121,10 @@ function plan() {
     if (fault) el('g', {transform:`translate(${i.x} ${i.y + size(i)[1] / 2 + 34 * u}) scale(${.5 * u} ${-.5 * u})`, 'pointer-events':'none'}, node).innerHTML = burst('CLUNK!', PAPER, RED);
     if (on) { const a = i.angle * Math.PI / 180, r = size(i)[0] / 2 + 13 * u; el('circle', {cx:i.x + r * Math.cos(a), cy:i.y + r * Math.sin(a), r:7 * u, fill:'#fffdf5', stroke:INK, 'stroke-width':2 * u, 'data-turn':i.id, style:'cursor:grab'}, g); }
   }
-  openings(g); const over = el('g', {'pointer-events':'none'}, g); names.forEach(draw => draw());
+  openings(g);
+  const [xs, ys] = P.seams, seam = xs.map(x => `M${x} ${-d / 2}V${d / 2}`).join('') + ys.map(y => `M${-w / 2} ${y}H${w / 2}`).join('');
+  el('path', {d:seam, fill:'none', stroke:f.on, 'stroke-width':2.5 * u, 'clip-path':'url(#inside)', 'pointer-events':'none'}, g);
+  const over = el('g', {'pointer-events':'none'}, g); names.forEach(draw => draw());
   // Side view, looking from the front: the insert, its pockets, and each object standing in its pocket.
   const v = el('g', {transform:`translate(0 ${base}) scale(1 -1)`}, s);
   v.innerHTML = sideView(t, P.holders, H, f.field, `fill="none" stroke="${INK}" stroke-width="${u}"`, P.fit, '<g></g>'); const inside = v.querySelector('g:not([clip-path])');
@@ -202,7 +207,7 @@ $('#upload').onclick = () => $('#file').click();
 $('#file').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = async () => { const res = await change('add_photo', {data_url:r.result, paper:$('#paper').value}, 'Finding the paper…'); if (res) { photoId = res.photo; tab = 'photo'; mode = 'box'; draw(); toast(res.note); } }; r.readAsDataURL(f); e.target.value = ''; };
 $('#shape').onclick = async () => { const v = await form('Add by size', [['name', 'Name', 'text', '', true], ['shape', 'Shape', {rectangle:'Rectangle', circle:'Circle', hexagon:'Hexagon'}], ['length', 'Length or diameter, mm', 'number', '', true], ['width', 'Width, mm', 'number', ''], ['thickness', 'Object thickness, mm', 'number', ''], ['depth', 'Pocket depth, mm', 'number', '']], 'Without a depth, the pocket is as deep as the object is thick. For an open compartment, give only the depth.', 'Add'); if (v) { const r = await change('add_shape', v); if (r) { sel = r.added; tab = 'plan'; draw(); } } };
 $('#arrange').onclick = () => change('arrange');
-const save = async (part, format) => { const r = await op('export', {project:P.id, part, format}, 'Building…'); const a = document.createElement('a'); a.href = `files/${P.id}/${P.id}-${part}.${format}`; a.download = ''; a.click(); toast(`${r.size.join(' × ')} mm, ${r.volume_cm3} cm³. Also saved to ${r.path}`); };
+const save = async (part, format) => { const r = await op('export', {project:P.id, part, format}, 'Building…'); const a = document.createElement('a'); a.href = `files/${P.id}/${r.path.split(/[\\/]/).at(-1)}`; a.download = ''; a.click(); toast(`${r.parts.length > 1 ? `${r.parts.length} parts, the largest ` : ''}${r.parts.map(p => p.size).sort((a, b) => b[0] * b[1] - a[0] * a[1])[0].join(' × ')} mm. ${r.volume_cm3} cm³ in all, for a ${r.nozzle} mm nozzle. Also saved to ${r.path}`); };
 $('#gauge').onclick = () => save('gauge', '3mf'); $('#stl').onclick = () => save('insert', 'stl'); $('#mf').onclick = () => save('insert', '3mf');
 document.querySelector('.tabs').onclick = e => { if (e.target.dataset.tab) { tab = e.target.dataset.tab; draw(); } };
 $('#left').addEventListener('click', e => { const b = e.target.closest('[data-photo],[data-item]'); if (!b) return; if (b.dataset.photo) { photoId = b.dataset.photo; tab = 'photo'; mode = 'box'; corners = null; } else { sel = b.dataset.item; pts = {yes:[], no:[]}; } draw(); });

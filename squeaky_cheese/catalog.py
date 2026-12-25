@@ -37,17 +37,18 @@ def holder_boxes(tub):
     """The visible parts of each holder as (name, [x, y, z], [dx, dy, dz]), inside its keep-out box.
 
     The keep-out sizes are the evidence. Only the split into parts is drawn from the photos: a pair is two
-    fins with the separator's slot between them, a ladder the same but raised, a ledge a shelf.
+    fins with the separator's slot between them, a ladder the same but raised, a ledge a shelf, a housing one box.
     """
     out = []
     for n, r in enumerate(tub["ribs"], 1):
         horizontal = r["wall"] in ("front", "back")
         half = (tub["depth"] if horizontal else tub["width"]) / 2
         sign = -1 if r["wall"] in ("front", "left") else 1
-        z0 = {"pair": 0, "ladder": 43, "ledge": r["top"] - 8}[r["kind"]]
-        fin = r["width"] if r["kind"] == "ledge" else r["width"] / 3
+        z0 = {"pair": 0, "ladder": 43, "ledge": r["top"] - 8, "housing": 0}[r["kind"]]
+        single = r["kind"] in ("ledge", "housing")
+        fin = r["width"] if single else r["width"] / 3
         spans = [(r["at"] - r["width"] / 2, r["reach"], r["top"])]
-        if r["kind"] != "ledge":
+        if not single:
             spans.append((r["at"] + r["width"] / 2 - fin, r["reach"], r["top"]))
         if "foot_reach" in r:
             spans += [(u, r["foot_reach"], r["foot_top"]) for u, _, _ in spans[:2]]
@@ -138,8 +139,8 @@ def light(mesh):
 
 
 def blank(tub):
-    """An insert with no pockets yet, as the container's page shows it."""
-    return insert.to_trimesh(insert.build({"items": [], "height": tub["insert_height"], "fit": 0.4}, tub))
+    """An insert with no pockets yet, in the parts it would be printed in, as the container's page shows it."""
+    return insert.mesh({"items": [], "height": tub["insert_height"], "fit": 0.4}, tub)
 
 
 def example():
