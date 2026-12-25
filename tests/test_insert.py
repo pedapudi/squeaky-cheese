@@ -109,13 +109,14 @@ def test_prints_without_supports(bin, nozzle, height):
             assert len(solid.decompose()) == 1
 
 
-@pytest.mark.parametrize("bed", [180, 256, 350])
+@pytest.mark.parametrize("bed", [(180, 180, 180), (238, 256, 250), (325, 320, 320), (360, 360, 360)])
 @pytest.mark.parametrize("bin", BINS)
 def test_parts_fit_the_bed_and_each_other(bin, bed):
     p, tub = project(bin, height=30, bed=bed), BINS[bin]["tub"]
     solids = [insert.build(p, part) for part in insert.parts(p, tub)]
     for n, (solid, part) in enumerate(zip(solids, insert.parts(p, tub))):
-        assert max(insert.to_trimesh(insert.tabs(solid, p, part)).extents[:2]) <= bed
+        x, y = insert.to_trimesh(insert.tabs(solid, p, part)).extents[:2]
+        assert (x <= bed[0] and y <= bed[1]) or (y <= bed[0] and x <= bed[1])
         assert all((solid ^ other).volume() < 1e-3 for other in solids[:n])
 
 
@@ -126,6 +127,13 @@ def test_seams_run_between_the_holders():
     # A pocket moves the seam to the other pair of holders on the side walls.
     p = project("drawer-4", [item(60, 30, x=100, y=-54)])
     assert insert.seams(p, BINS["drawer-4"]["tub"])[1] == (54,)
+
+
+def test_a_rectangular_bed_takes_a_part_turned_by_90_degrees():
+    tub = {**BINS["organizer-half"]["tub"]}  # 203 x 305 mm
+    assert insert.seams(project("organizer-half", bed=(325, 320, 320)), tub) == ((), ())
+    assert insert.fits(project(bed=(325, 320, 320)), 203.2, 304.8) == 2
+    assert any("printer builds up to" in i["message"] for i in insert.check(project("tool-box", height=100, bed=(256, 256, 90)), BINS["tool-box"]["tub"]))
 
 
 def test_thin_walls_at_a_seam_are_reported():

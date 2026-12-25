@@ -22,31 +22,43 @@ The first trace downloads the SAM 2.1 outline model (about 180 MB, Apache-2.0). 
 4. Arrange the pockets. Problems marked red under **Checks** prevent export until they are fixed.
 5. Print the **fit gauge** first. It is a ring 15 mm tall with the outside shape of the insert, including the notches for the separator holders. For an insert in several parts, the gauge has the same parts. If it drops in and sits flat, print the insert.
 
-If the gauge does not fit, measure the container and enter the sizes under **Correct the interior**.
+If the gauge does not fit, [measure the container](docs/measure.md) and enter the sizes under **Correct the interior**.
 
 ## Print and use the insert
 
-Set the nozzle and the size of the print bed under **Printer**, next to the insert height. Print each part as it stands in the file, with its floor on the bed and supports turned off.
+Choose the printer and the nozzle under **Printer**, next to the insert height. Print each part as it stands in the file, with its floor on the bed and supports turned off.
 
 ### Nozzle and layer height
 
 | | 0.4 mm | 0.6 mm | 0.8 mm |
 |---|---|---|---|
-| Default for | | Inserts that fit on one 256 mm bed, such as the organizer bins | Drawers and other containers longer than 256 mm |
+| Default for | | Containers up to 256 mm long, such as the organizer bins | Drawers and other longer containers |
 | Thinnest wall and floor | 1.2 mm | 1.2 mm | 1.6 mm |
 | Bevel on upper edges | 0.8 mm | 1.2 mm | 1.6 mm |
 | Bevel on lower edges | 0.4 mm | 0.6 mm | 0.8 mm |
 
 Walls are at least two passes of the nozzle wide, so that they print solid. The bevels are sized for layers half as thick as the nozzle is wide. An upper bevel is then four layers tall.
 
+### Printers
+
+The list has the current Bambu Lab printers, including the H2D, P3C and X2D, and common printers from Anycubic, Creality, Elegoo, Flashforge, Prusa, Qidi, Snapmaker, Sovol and Voron. For any other printer, choose **Other** and enter the width, depth and height it can print. A new insert starts with the printer you used last.
+
+The sizes come from the printer profiles of Bambu Studio and OrcaSlicer and are listed in `squeaky_cheese/printers.py`. The H2D counts as 325 × 320 mm, because each of its nozzles reaches 325 mm of the 350 mm bed. Printers whose slicer blocks a corner of the bed, such as the P1S and X1 Carbon, count as slightly narrower than their bed.
+
+| Parts per insert | H2D | P3C, X2D, P1S, X1 Carbon | Prusa MK4S | A1 mini |
+|---|---|---|---|---|
+| Drawer of the 4-drawer box | 4 | 4 | 6 | 12 |
+| Other drawers | 4 | 6 | 6 | 9 |
+| Deep organizer, front section | 2 | 2 | 4 | 8 |
+| Deep organizer, back section | 2 | 2 | 2 | 4 |
+| Organizer bins, small and large | 1 | 1 | 1 | 1 or 2 |
+
 ### Inserts in several parts
 
 An insert that is larger than the print bed is divided into parts that fit it. The seams run between the separator holders on opposite walls of the drawer. Each part has a notch for half a holder where a seam meets the wall, and the holders keep the parts in position. No glue or connectors are needed. In the drawer models, a part at a corner can move less than 1 mm in any direction. A part in the middle of a row is held on three sides by the drawer and on the fourth by the part behind or in front of it.
 
-- On a 256 mm bed, a drawer from the 4-drawer box takes four parts, and the other drawers take six. Each section of the deep organizer takes two.
 - **Arrange** keeps each object inside one part where it can. A pocket may also run across a seam, for a tool longer than one part. **Checks** reports a pocket that leaves too thin a wall beside a seam.
 - The 3MF file holds one named object for each part. The STL download is a zip file with one STL for each part. Use the arrange command of the slicer to spread the parts over print plates.
-- A larger bed needs fewer parts. Enter its shorter side under **Printer**.
 
 ### Features added to every part
 

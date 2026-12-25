@@ -32,6 +32,7 @@ from starlette.staticfiles import StaticFiles
 
 from . import insert, photo
 from .bins import BINS, octagon_at
+from .printers import DEFAULT, PRINTERS
 from .catalog import OUT as CATALOG, holder_boxes, page_data, rings
 
 DATA = Path(os.environ.get("SQUEAKY_CHEESE_DATA", "projects")).resolve()
@@ -45,10 +46,11 @@ Millimetres throughout. In the bin, the origin is the centre, x is right and y i
 In a photo, coordinates are millimetres on the paper sheet, x right and y down from its top left corner.
 Look at every returned image: confirm that the green outline follows the object before you use it.
 Ask the person for the object's thickness, and for its length if they can measure it. Do not guess
-them from the photo without saying so. Ask which nozzle and print bed they have, and set both with
-update_project; an insert larger than the bed is made in parts that meet at the separator holders. A person may be editing the same project in the web page.""")
+them from the photo without saying so. Ask which printer and nozzle they have, and set both with
+update_project (list_printers has the names); an insert larger than the print bed is made in parts that meet at the separator holders. A person may be editing the same project in the web page.""")
 
 Mm = Annotated[float, Field(gt=0, le=1000)]
+Bed = Annotated[float, Field(ge=100, le=1000)]
 Point = tuple[float, float]
 
 
@@ -88,7 +90,10 @@ def _all():
 
 
 def _load(project):
-    return json.loads((_dir(project) / "project.json").read_text())
+    p = json.loads((_dir(project) / "project.json").read_text())
+    if isinstance(p.get("bed"), (int, float)):  # projects saved before beds had a depth and height
+        p["bed"] = (p["bed"], p["bed"], DEFAULT[2])
+    return p
 
 
 def _save(p):
@@ -125,7 +130,7 @@ def _summary(p):
         items.append({**{k: v for k, v in i.items() if k not in ("outline", "seen")}, "length": round(float(length), 1), "width": round(float(width), 1)})
     photos = [{k: v for k, v in ph.items() if k != "calibration"} | {"calibrated": bool(ph["calibration"])} for ph in p["photos"]]
     return {**{k: p[k] for k in ("id", "rev", "name", "bin", "height", "fit", "confidence")}, **{k: p.get(k, True) for k in ("notches", "vents", "tabs")},
-            "nozzle": tub["nozzle"], "bed": p.get("bed", insert.BED), "parts": [part.get("part", "whole") for part in insert.parts(p, tub)], "tub": tub,
+            "nozzle": tub["nozzle"], "printer": p.get("printer"), "bed": p.get("bed", DEFAULT), "parts": [part.get("part", "whole") for part in insert.parts(p, tub)], "tub": tub,
             "items": items, "photos": photos, "issues": insert.check(p, tub)}
 
 
@@ -150,6 +155,12 @@ def list_bins() -> list:
 
 
 @op()
+def list_printers() -> dict:
+    """Printers by name with the width, depth and height in mm that one part can use. For others, give bed to update_project."""
+    return PRINTERS
+
+
+@op()
 def list_projects() -> list:
     """All insert projects."""
     return [{k: p[k] for k in ("id", "name", "bin", "rev")} for p in _all()]
@@ -159,6 +170,8 @@ def list_projects() -> list:
 def create_project(name: str, bin: str) -> dict:
     """Starts an insert for one container. `bin` is an id from list_bins."""
     b = BINS.get(bin) or _raise(f"No bin '{bin}'. Bins: {list(BINS)}")
+    # A new project starts with the printer of the project changed last, since most people have one printer.
+    last = _load(max(files, key=os.path.getmtime).parent.name) if (files := list(DATA.glob("*/project.json"))) else {}
     base = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "insert"
     id, n = base, 2
     while (DATA / id).exists():
@@ -167,7 +180,7 @@ def create_project(name: str, bin: str) -> dict:
     # 0.4 mm per side takes up printing error and the spread between published bin models.
     return _summary(_save({"id": id, "rev": 0, "name": name, "bin": bin, "tub": {}, "confidence": b["confidence"],
                            "height": min(b["tub"]["insert_height"], 34.3), "fit": 0.4, "nozzle": insert.nozzle_for(b["tub"]),
-                           "bed": insert.BED, "items": [], "photos": []}))
+                           "printer": last.get("printer"), "bed": last.get("bed", DEFAULT), "items": [], "photos": []}))
 
 
 @op()
@@ -185,7 +198,7 @@ def update_project(project: str, name: str | None = None, height: Mm | None = No
                    bevel_rise: Annotated[float, Field(ge=0, le=60)] | None = None,
                    ribs: bool | None = None, notches: bool | None = None, vents: bool | None = None,
                    tabs: bool | None = None, nozzle: Annotated[float, Field(ge=0.2, le=1.2)] | None = None,
-                   bed: Annotated[float, Field(ge=120, le=1000)] | None = None) -> dict:
+                   printer: str | None = None, bed: tuple[Bed, Bed, Bed] | None = None) -> dict:
     """Changes the insert or corrects the bin's interior dimensions with measured ones.
 
     height: insert height. fit: gap to the bin on every side. width, depth: interior between the walls just
@@ -197,14 +210,18 @@ def update_project(project: str, name: str | None = None, height: Mm | None = No
     that hold them on the print bed; the person cuts them off after printing. All three are on by default.
 
     nozzle: diameter in mm of the nozzle that will print the insert, usually 0.4, 0.6 or 0.8. It sets the thinnest wall and
-    the size of the bevels. The default is 0.6, and 0.8 for drawers and other containers larger than a print bed.
-    bed: shorter side of the print bed. A larger insert is made in parts that meet at the separator holders, which keep
-    the parts in place.
+    the size of the bevels. The default is 0.6, and 0.8 for drawers and other containers longer than 256 mm.
+    printer: a name from list_printers. It sets the print volume, and a larger insert is made in parts that meet at the
+    separator holders, which keep the parts in place. bed: usable width, depth and height of a printer that is not listed.
     """
     p = _load(project)
-    for k, v in {"name": name, "height": height, "fit": fit, "notches": notches, "vents": vents, "tabs": tabs, "nozzle": nozzle, "bed": bed}.items():
+    for k, v in {"name": name, "height": height, "fit": fit, "notches": notches, "vents": vents, "tabs": tabs, "nozzle": nozzle}.items():
         if v is not None:
             p[k] = v
+    if printer:
+        p["bed"], p["printer"] = PRINTERS.get(printer) or _raise(f"No printer '{printer}'. Give its bed instead, or one of: {list(PRINTERS)}"), printer
+    if bed:
+        p["bed"], p["printer"] = bed, None
     measured = {k: v for k, v in {"width": width, "depth": depth, "height": bin_height, "corner": corner,
                                   "bevel_run": bevel_run, "bevel_rise": bevel_rise}.items() if v is not None}
     if ribs is not None:
@@ -470,9 +487,11 @@ def export(project: str, part: Literal["insert", "gauge"] = "insert", format: Li
         if p.get("tabs", True):
             solid = insert.tabs(solid, p, t)
         mesh = insert.to_trimesh(solid)
-        if "cell" in t:  # moved apart, because the tabs of neighbouring parts would overlap
-            cx, cy, _, _ = insert.frame(t)
-            mesh.apply_translation((cx * 0.25, cy * 0.25, 0))
+        _, _, w, d = insert.frame(t)
+        if insert.fits(p, 2 * w, 2 * d) == 2:  # turned in the file, because slicers do not turn parts by default
+            mesh.apply_transform(trimesh.transformations.rotation_matrix(math.pi / 2, (0, 0, 1)))
+        if "cell" in t:  # side by side, 10 mm apart
+            mesh.apply_translation((max((m.bounds[1][0] for m in meshes.values()), default=-10) + 10 - mesh.bounds[0][0], -mesh.bounds[:, 1].mean(), 0))
         meshes[t.get("part", part)] = mesh
     f = _dir(project) / f"{project}-{part}.{format}"
     if len(meshes) == 1:
@@ -528,7 +547,7 @@ def files(request):
                 parts = insert.parts(p, tub)
                 notches = [n for part in parts for n in insert.notches(p, part)]
                 level = lambda z: [r for part in parts for r in rings(insert.free(part, p["height"], z, p["fit"]))]
-                return JSONResponse({**p, "bed": p.get("bed", insert.BED), "tub": tub, "seams": insert.seams(p, tub), "parts": len(parts), "issues": insert.check(p, tub), "cuts": drawn, "holders": holder_boxes(tub), "rim": rings(octagon_at(tub, tub["height"])),
+                return JSONResponse({**p, "printers": PRINTERS, "bed": p.get("bed", DEFAULT), "tub": tub, "seams": insert.seams(p, tub), "parts": len(parts), "issues": insert.check(p, tub), "cuts": drawn, "holders": holder_boxes(tub), "rim": rings(octagon_at(tub, tub["height"])),
                                      "top": level(p["height"] - 0.01), "floor": level(0),
                                      "openings": [rings(s) for s in [n for n, *_ in notches] + [v for part in parts for v in insert.vents(p, part)]],
                                      "undercuts": [rings(u) for _, u, _ in notches if u]})

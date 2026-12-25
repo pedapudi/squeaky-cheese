@@ -25,7 +25,7 @@ import numpy as np
 import trimesh
 from manifold3d import Manifold, Mesh
 
-from . import insert
+from . import insert, measure
 from .bins import BINS, SOURCES, octagon_at, section
 
 OUT = Path(__file__).parent / "catalog"
@@ -193,6 +193,7 @@ def main():
         for line in pool.map(lambda id: build(id, args.solidcraft), args.bins or list(BINS)):
             print(line, flush=True)
     insert.to_trimesh(example()).export(OUT / "example.stl")
+    measure.main()
 
 
 if __name__ == "__main__":

@@ -64,15 +64,21 @@ def test_a_drawer_insert_is_exported_in_parts(data):
     p = app.OPS["create_project"](name="n", bin="drawer-4")
     assert p["nozzle"] == 0.8 and p["parts"] == ["front left", "front right", "back left", "back right"]
     e = app.OPS["export"](project="n")
-    assert e["watertight"] and all(max(x["size"]) <= p["bed"] for x in e["parts"])
+    assert e["watertight"] and all(max(x["size"]) <= 256 for x in e["parts"])
     assert len(trimesh.load(e["path"]).geometry) == 4
     e = app.OPS["export"](project="n", format="stl")
     with zipfile.ZipFile(e["path"]) as z:
         assert len(z.namelist()) == 4
-    p = app.OPS["update_project"](project="n", nozzle=0.4, bed=500)
+    p = app.OPS["update_project"](project="n", nozzle=0.4, bed=(500, 500, 300))
     assert p["nozzle"] == 0.4 and p["parts"] == ["whole"]
     with pytest.raises(ValueError):
         app.OPS["update_project"](project="n", nozzle=3)
+    with pytest.raises(ValueError, match="No printer"):
+        app.OPS["update_project"](project="n", printer="Typewriter")
+    app.OPS["update_project"](project="n", printer="Bambu Lab H2D, H2D Pro")
+    assert app.OPS["create_project"](name="next", bin="drawer-3")["printer"] == "Bambu Lab H2D, H2D Pro"
+    e = app.OPS["export"](project="next")
+    assert len(e["parts"]) == 4 and all(x["size"][0] <= 325 and x["size"][1] <= 320 for x in e["parts"])
 
 
 def test_http_refuses_other_sites(data):
@@ -96,3 +102,11 @@ def test_catalog_page_data_covers_every_bin():
         assert b["rim"] and b["floor"] and b["evidence"]
         assert web.get(f"/catalog/{b['id']}/{b['id']}.step").status_code == 200
         assert web.get(f"/catalog/{b['id']}/holders.stl").status_code == (200 if b["holders"] else 404)
+
+
+def test_projects_saved_with_a_square_bed_still_open():
+    p = app.OPS["create_project"](name="old", bin="drawer-4")
+    f = app.DATA / p["id"] / "project.json"
+    saved = json.loads(f.read_text())
+    f.write_text(json.dumps({**saved, "bed": 300}))
+    assert app.OPS["update_project"](project=p["id"], fit=0.5)["bed"] == (300, 300, 250)

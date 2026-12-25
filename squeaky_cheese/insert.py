@@ -23,12 +23,13 @@ from shapely.geometry.polygon import orient
 from shapely.ops import nearest_points, unary_union
 
 from .bins import keepouts, octagon_at
+from .printers import DEFAULT
 
 WALL = 1.2   # a thinner wall or floor bends and tears, whatever the nozzle
 NOZZLES = (0.4, 0.6, 0.8)  # the common sizes above the 0.2 mm nozzle, which would take days for an insert
 FINGER = 20  # width of a finger slot, an adult fingertip with room to move
 GAUGE = 15   # height of the fit test ring: above the floor bevel and holder feet of the small bins (10)
-BED = 256    # side of the most common large print bed; an insert that is larger is made in parts
+LARGE = 256  # an insert longer than this takes several times the plastic of a bin insert and gets the 0.8 mm nozzle
 HAND = 60    # width of a notch for three fingers, for inserts too wide to lift with one hand
 SPAN = 120   # the widest insert that one hand lifts, thumb on one side and finger on the other
 GRIP = 13    # depth of a finger notch, the thickness of an adult fingertip
@@ -41,8 +42,8 @@ TAB = (8, 0.4)  # radius and thickness of the tabs that hold the corners on the 
 
 
 def nozzle_for(tub):
-    """The default nozzle. What fits on one bed gets 0.6 mm; larger containers hold several times the plastic and get 0.8 mm."""
-    return 0.8 if max(tub["width"], tub["depth"]) > BED else 0.6
+    """The default nozzle: 0.8 mm for drawers and other large containers, 0.6 mm for the rest."""
+    return 0.8 if max(tub["width"], tub["depth"]) > LARGE else 0.6
 
 
 def nozzle(tub):
@@ -92,6 +93,13 @@ def frame(tub):
     return (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2
 
 
+def fits(project, width, depth):
+    """Whether a part of this size fits the print bed with its corner tabs: 0 if it does not, 1 as it is, 2 turned by 90 degrees."""
+    x, y, _ = project.get("bed", DEFAULT)
+    room = 2 * TAB[0] * project.get("tabs", True)
+    return 1 if width + room <= x and depth + room <= y else 2 if width + room <= y and depth + room <= x else 0
+
+
 def seams(project, tub):
     """Where the insert is divided so that every part fits on the print bed, as (x positions, y positions).
 
@@ -100,26 +108,31 @@ def seams(project, tub):
     thin walls beside a seam, then crosses the fewest pockets, then has the most equal parts. A container without
     suitable holders is divided evenly, and its parts are held by the walls and by each other.
     """
-    bed = project.get("bed", BED) - 2 * TAB[0] * project.get("tabs", True)
-    ways = []
-    for size, walls in ((tub["width"], ("front", "back")), (tub["depth"], ("left", "right"))):
-        spans = lambda cut: np.diff([-size / 2, *cut, size / 2])
+    if fits(project, tub["width"], tub["depth"]):
+        return (), ()
+    room = min(project.get("bed", DEFAULT)[:2]) - 2 * TAB[0] * project.get("tabs", True)
+    sides = [(tub["width"], ("front", "back")), (tub["depth"], ("left", "right"))]
+    even = [[tuple(size * (k / n - 0.5) for k in range(1, n)) for n in range(1, math.ceil(size / room) + 1)] for size, _ in sides]
+    held = []
+    for (_, walls), without in zip(sides, even):
         at = sorted({r["at"] for r in tub["ribs"] if r["wall"] in walls and r["kind"] in ("pair", "ladder")})
-        for n in range(len(at) + 1):
-            if found := [c for c in itertools.combinations(at, n) if max(spans(c)) <= bed]:
-                break
-        else:
-            n = math.ceil(size / bed)
-            found = [tuple(size * (k / n - 0.5) for k in range(1, n))]
-        ways.append(sorted(found, key=lambda c: np.ptp(spans(c))))
-    options = list(itertools.product(*ways))
+        held.append([c for n in range(len(at) + 1) for c in itertools.combinations(at, n)] if at else without)
+    spans = lambda size, cut: np.diff([-size / 2, *cut, size / 2])
+    sizes = lambda way: [spans(size, cut) for (size, _), cut in zip(sides, way)]
+    for ways in (held, [h + e for h, e in zip(held, even)]):
+        options = [way for way in itertools.product(*ways) if all(fits(project, w, d) for w, d in itertools.product(*sizes(way)))]
+        if options:
+            break
+    count = lambda way: (len(way[0]) + 1) * (len(way[1]) + 1)
+    fewest = min(map(count, options))
+    options = [way for way in options if count(way) == fewest]
     if len(options) == 1:
         return options[0]
     holes = [pocket(i) for i in project["items"]]
 
     def cost(way):
         lines = _seam_lines(way)
-        return len(slivers(project, tub, way)), sum(h.intersects(lines) for h in holes)
+        return len(slivers(project, tub, way)), sum(h.intersects(lines) for h in holes), round(sum(map(np.ptp, sizes(way))))
     return min(options, key=cost)
 
 
@@ -433,6 +446,8 @@ def check(project, tub):
         say("error", f"The insert is {H:.1f} mm tall and the bin is {rim:.1f} mm deep.")
     elif H > tub["insert_height"]:
         say("warning", f"Inserts up to {tub['insert_height']:.1f} mm are known to close under the lid. {H:.1f} mm is untested.")
+    if H > (tallest := project.get("bed", DEFAULT)[2]):
+        say("error", f"The insert is {H:.0f} mm tall and the printer builds up to {tallest:.0f} mm.")
     t = wall(tub)
     placed = [(i, pocket(i)) for i in project["items"]]
     for n, (item, p) in enumerate(placed):

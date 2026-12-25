@@ -62,6 +62,7 @@ details { margin-top:10px; } summary { cursor:pointer; }
 dialog { border:4px solid var(--ink); padding:26px 30px 30px; width:min(450px,calc(100vw - 32px)); background:var(--paper); color:var(--ink); box-shadow:9px 9px 0 var(--ink); } dialog::backdrop { background:radial-gradient(circle,#1546b0 0 2px,#fffdf5b0 2.6px) 0 0/9px 9px; } dialog h2 { margin-bottom:14px; } dialog label { grid-template-columns:150px 1fr; margin:7px 0; } dialog .note { margin:14px 0; }
 #toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--paper); border:3px solid var(--ink); box-shadow:5px 5px 0 var(--ink); padding:10px 18px; max-width:min(640px,calc(100vw - 32px)); width:max-content; z-index:9; }
 
+label:has(select.wide) { display:grid; grid-template-columns:auto minmax(0,1fr); gap:14px; } label select.wide { width:100%; }
 @media (max-width:980px) {
   html, body { height:auto; overflow-x:clip; } header, #catalog, #detail, #work { padding-left:16px; padding-right:16px; } #catalog, #detail { overflow:visible; }
   header { padding:12px 16px; } .mark { font-size:30px; margin-right:0; } header { column-gap:14px; } header .remote { margin-left:auto; } html[data-static] .grow { display:none; } .plate .wide { position:relative; left:-22px; } .height > div { justify-content:center; }

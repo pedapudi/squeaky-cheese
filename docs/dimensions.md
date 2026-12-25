@@ -62,10 +62,11 @@ Published sizes are taken as the size at the rim, and the floor is smaller. The 
 
 ## Measurements needed
 
-1. In the low-profile small bin: how far the fins project, at the top and at the foot.
-2. In the same bin: the height from the floor to the closed lid.
-3. In a drawer: the width at the floor, the distance between the holders on the front wall, how far the slide housings stand out, and whether the floor has fins.
-4. In the deep organizer: the depth of the front section and of the back section, at the floor.
+[Measuring a container](measure.md) shows each size on a diagram, with the value the model uses now and how to take the reading. The least certain sizes are these:
+
+1. In the low-profile small bin: how far the holders project, at the top (P) and at the foot (Q), and the height under the closed lid (R).
+2. In a drawer: the width at the floor (A), the gap between the holders on the front wall (C), how far the slide housings stand out (G), and whether the floor has strips (H).
+3. In the deep organizer: the depth of the front section (J) and of the back section (K), at the floor.
 
 ## Sources
 
