@@ -1,0 +1,2653 @@
+{
+ "units": "mm",
+ "sources": [
+  {
+   "name": "Milwaukee catalog",
+   "title": "PACKOUT dimension catalog, summer 2023",
+   "url": "https://www.milwaukeetool.com/-/media/PDFs/Sizing-Charts/Summer-2023_PACKOUT-Dimension-Catalog.pdf"
+  },
+  {
+   "name": "electronsmith",
+   "title": "Replica bin, STEP files",
+   "url": "https://github.com/electronsmith/Packout-Bin-STEP-Files"
+  },
+  {
+   "name": "pcon",
+   "title": "Replica bin, OpenSCAD",
+   "url": "https://github.com/pcon/printing"
+  },
+  {
+   "name": "HumanCrafted",
+   "title": "Inserts made for the low-profile bins",
+   "url": "https://github.com/HumanCrafted/xyz-fyi"
+  },
+  {
+   "name": "KevinPuklicz",
+   "title": "Parametric drawer organizer",
+   "url": "https://github.com/KevinPuklicz/Drawer-Organizer-Parametric-STL"
+  }
+ ],
+ "bins": [
+  {
+   "id": "low-profile-small",
+   "family": "Organizer bins",
+   "name": "Low-profile small bin",
+   "skus": [
+    "48-22-8431",
+    "48-22-8436"
+   ],
+   "confidence": "cross-checked",
+   "outside": [
+    101.6,
+    101.6,
+    45.7
+   ],
+   "tub": {
+    "width": 88,
+    "depth": 88,
+    "height": 43,
+    "corner": 12,
+    "bevel_run": 6,
+    "bevel_rise": 10,
+    "insert_height": 34.3,
+    "ribs": [
+     {
+      "wall": "front",
+      "at": 0,
+      "width": 12,
+      "reach": 4,
+      "top": 34.3,
+      "kind": "pair",
+      "foot_reach": 7.5,
+      "foot_top": 10
+     },
+     {
+      "wall": "back",
+      "at": 0,
+      "width": 12,
+      "reach": 4,
+      "top": 34.3,
+      "kind": "pair",
+      "foot_reach": 7.5,
+      "foot_top": 10
+     },
+     {
+      "wall": "left",
+      "at": 0,
+      "width": 12,
+      "reach": 4,
+      "top": 34.3,
+      "kind": "pair",
+      "foot_reach": 7.5,
+      "foot_top": 10
+     },
+     {
+      "wall": "right",
+      "at": 0,
+      "width": 12,
+      "reach": 4,
+      "top": 34.3,
+      "kind": "pair",
+      "foot_reach": 7.5,
+      "foot_top": 10
+     }
+    ],
+    "blocks": []
+   },
+   "evidence": [
+    {
+     "what": "Between walls",
+     "use": 88,
+     "note": "Just above the floor bevel.",
+     "readings": [
+      {
+       "from": "electronsmith bin",
+       "value": 90
+      },
+      {
+       "from": "pcon bin",
+       "value": 88
+      },
+      {
+       "from": "HumanCrafted insert",
+       "value": 87.7,
+       "min": 1
+      }
+     ]
+    },
+    {
+     "what": "Floor to rim",
+     "use": 43,
+     "note": "Two replica bins agree. Milwaukee gives 45.7 outside.",
+     "readings": [
+      {
+       "from": "electronsmith bin",
+       "value": 43
+      },
+      {
+       "from": "pcon bin",
+       "value": 43
+      }
+     ]
+    },
+    {
+     "what": "Floor width",
+     "use": 76,
+     "note": "The bevel runs round the whole floor, so a block with square lower edges would sit on it.",
+     "readings": [
+      {
+       "from": "electronsmith bin",
+       "value": 78
+      },
+      {
+       "from": "pcon bin",
+       "value": 76
+      },
+      {
+       "from": "HumanCrafted insert",
+       "value": 75.5,
+       "min": 1
+      }
+     ]
+    },
+    {
+     "what": "Bevel height",
+     "use": 10,
+     "note": "Taller than any source, which keeps the insert off the bevel.",
+     "readings": [
+      {
+       "from": "electronsmith bin",
+       "value": 6
+      },
+      {
+       "from": "pcon bin",
+       "value": 9
+      },
+      {
+       "from": "HumanCrafted insert",
+       "value": 8.3
+      }
+     ]
+    },
+    {
+     "what": "Corner clip",
+     "use": 12,
+     "note": "Leg of the 45 degree corner. Above a small ledge near the rim the clip gets smaller, which does not obstruct an insert.",
+     "readings": [
+      {
+       "from": "electronsmith bin",
+       "value": 7.7
+      },
+      {
+       "from": "pcon bin",
+       "value": 9.5
+      },
+      {
+       "from": "HumanCrafted insert",
+       "value": 11.8
+      }
+     ]
+    },
+    {
+     "what": "Holder reach",
+     "use": 4,
+     "note": "The only estimated size. The catalog photo suggests 2 to 3; the HumanCrafted insert keeps a 6.3 V clear.",
+     "readings": [
+      {
+       "from": "Catalog photo",
+       "value": 2.5
+      },
+      {
+       "from": "HumanCrafted insert",
+       "value": 6.3
+      }
+     ]
+    },
+    {
+     "what": "Holder width",
+     "use": 12,
+     "note": "Two fins with a slot between them, and a foot that runs down the bevel to the floor.",
+     "readings": [
+      {
+       "from": "Catalog photo",
+       "value": 10.5
+      },
+      {
+       "from": "HumanCrafted insert",
+       "value": 12.6
+      }
+     ]
+    },
+    {
+     "what": "Insert height",
+     "use": 34.3,
+     "note": "Known to close under the lid. The real limit is between this and the rim and is unmeasured.",
+     "readings": [
+      {
+       "from": "HumanCrafted insert",
+       "value": 34.3,
+       "min": 1
+      }
+     ]
+    }
+   ],
+   "holders": "One pair in the middle of each wall. The photo shows two of the four walls; the others are taken to match."
+  },
+  {
+   "id": "low-profile-large",
+   "family": "Organizer bins",
+   "name": "Low-profile large bin",
+   "skus": [
+    "48-22-8431",
+    "48-22-8436"
+   ],
+   "confidence": "cross-checked",
+   "outside": [
+    203.2,
+    101.6,
+    45.7
+   ],
+   "tub": {
+    "width": 188,
+    "depth": 88,
+    "height": 43,
+    "corner": 12,
+    "bevel_run": 6,
+    "bevel_rise": 10,
+    "insert_height": 34.3,
+    "ribs": [
+     {
+      "wall": "front",
+      "at": -32.2,
+      "width": 12,
+      "reach": 4,
+      "top": 34.3,
+      "kind": "pair",
+      "foot_reach": 7.5,
+      "foot_top": 10
+     },
+     {
+      "wall": "front",
+      "at": 32.2,
+      "width": 12,
+      "reach": 4,
+      "top": 34.3,
+      "kind": "pair",
+      "foot_reach": 7.5,
+      "foot_top": 10
+     },
+     {
+      "wall": "back",
+      "at": -32.2,
+      "width": 12,
+      "reach": 4,
+      "top": 34.3,
+      "kind": "pair",
+      "foot_reach": 7.5,
+      "foot_top": 10
+     },
+     {
+      "wall": "back",
+      "at": 32.2,
+      "width": 12,
+      "reach": 4,
+      "top": 34.3,
+      "kind": "pair",
+      "foot_reach": 7.5,
+      "foot_top": 10
+     }
+    ],
+    "blocks": []
+   },
+   "evidence": [
+    {
+     "what": "Length between walls",
+     "use": 188,
+     "note": "Just above the floor bevel.",
+     "readings": [
+      {
+       "from": "electronsmith bin",
+       "value": 190
+      },
+      {
+       "from": "pcon bin",
+       "value": 188
+      },
+      {
+       "from": "HumanCrafted insert",
+       "value": 180.9,
+       "min": 1
+      }
+     ]
+    },
+    {
+     "what": "Holder position",
+     "use": 32.2,
+     "note": "Either side of centre. The HumanCrafted set is split where the holders stand.",
+     "readings": [
+      {
+       "from": "HumanCrafted insert",
+       "value": 32.2
+      }
+     ]
+    },
+    {
+     "what": "Floor to rim",
+     "use": 43,
+     "note": "Two replica bins agree. Milwaukee gives 45.7 outside.",
+     "readings": [
+      {
+       "from": "electronsmith bin",
+       "value": 43
+      },
+      {
+       "from": "pcon bin",
+       "value": 43
+      }
+     ]
+    },
+    {
+     "what": "Floor width",
+     "use": 76,
+     "note": "The bevel runs round the whole floor, so a block with square lower edges would sit on it.",
+     "readings": [
+      {
+       "from": "electronsmith bin",
+       "value": 78
+      },
+      {
+       "from": "pcon bin",
+       "value": 76
+      },
+      {
+       "from": "HumanCrafted insert",
+       "value": 75.5,
+       "min": 1
+      }
+     ]
+    },
+    {
+     "what": "Bevel height",
+     "use": 10,
+     "note": "Taller than any source, which keeps the insert off the bevel.",
+     "readings": [
+      {
+       "from": "electronsmith bin",
+       "value": 6
+      },
+      {
+       "from": "pcon bin",
+       "value": 9
+      },
+      {
+       "from": "HumanCrafted insert",
+       "value": 8.3
+      }
+     ]
+    },
+    {
+     "what": "Corner clip",
+     "use": 12,
+     "note": "Leg of the 45 degree corner. Above a small ledge near the rim the clip gets smaller, which does not obstruct an insert.",
+     "readings": [
+      {
+       "from": "electronsmith bin",
+       "value": 7.7
+      },
+      {
+       "from": "pcon bin",
+       "value": 9.5
+      },
+      {
+       "from": "HumanCrafted insert",
+       "value": 11.8
+      }
+     ]
+    },
+    {
+     "what": "Holder reach",
+     "use": 4,
+     "note": "The only estimated size. The catalog photo suggests 2 to 3; the HumanCrafted insert keeps a 6.3 V clear.",
+     "readings": [
+      {
+       "from": "Catalog photo",
+       "value": 2.5
+      },
+      {
+       "from": "HumanCrafted insert",
+       "value": 6.3
+      }
+     ]
+    },
+    {
+     "what": "Holder width",
+     "use": 12,
+     "note": "Two fins with a slot between them, and a foot that runs down the bevel to the floor.",
+     "readings": [
+      {
+       "from": "Catalog photo",
+       "value": 10.5
+      },
+      {
+       "from": "HumanCrafted insert",
+       "value": 12.6
+      }
+     ]
+    },
+    {
+     "what": "Insert height",
+     "use": 34.3,
+     "note": "Known to close under the lid. The real limit is between this and the rim and is unmeasured.",
+     "readings": [
+      {
+       "from": "HumanCrafted insert",
+       "value": 34.3,
+       "min": 1
+      }
+     ]
+    }
+   ],
+   "holders": "Two pairs on each long wall, none on the short walls."
+  },
+  {
+   "id": "organizer-small",
+   "family": "Organizer bins",
+   "name": "Full-height small bin",
+   "skus": [
+    "48-22-8430",
+    "48-22-8435"
+   ],
+   "confidence": "estimated",
+   "outside": [
+    101.6,
+    101.6,
+    99.1
+   ],
+   "tub": {
+    "width": 88,
+    "depth": 88,
+    "height": 96,
+    "corner": 12,
+    "bevel_run": 4,
+    "bevel_rise": 4,
+    "insert_height": 87,
+    "ribs": [],
+    "blocks": []
+   },
+   "evidence": [
+    {
+     "what": "Between walls",
+     "use": 88,
+     "note": "Assumed equal to the low-profile bin, which shares the 4 inch rim. The walls of this bin taper, so its floor may be narrower. Measure at the floor.",
+     "readings": [
+      {
+       "from": "Outside, catalog",
+       "value": 101.6
+      }
+     ]
+    },
+    {
+     "what": "Floor to rim",
+     "use": 96,
+     "note": "Outside height less a 3 mm floor.",
+     "readings": [
+      {
+       "from": "Outside, catalog",
+       "value": 99.1
+      }
+     ]
+    }
+   ],
+   "holders": "None visible in the catalog photo."
+  },
+  {
+   "id": "organizer-large",
+   "family": "Organizer bins",
+   "name": "Full-height large bin",
+   "skus": [
+    "48-22-8430",
+    "48-22-8435"
+   ],
+   "confidence": "estimated",
+   "outside": [
+    203.2,
+    101.6,
+    99.1
+   ],
+   "tub": {
+    "width": 188,
+    "depth": 88,
+    "height": 96,
+    "corner": 12,
+    "bevel_run": 4,
+    "bevel_rise": 4,
+    "insert_height": 87,
+    "ribs": [],
+    "blocks": []
+   },
+   "evidence": [
+    {
+     "what": "Between walls",
+     "use": 88,
+     "note": "Assumed equal to the low-profile bin, which shares the 4 inch rim. The walls of this bin taper, so its floor may be narrower. Measure at the floor.",
+     "readings": [
+      {
+       "from": "Outside, catalog",
+       "value": 101.6
+      }
+     ]
+    },
+    {
+     "what": "Floor to rim",
+     "use": 96,
+     "note": "Outside height less a 3 mm floor.",
+     "readings": [
+      {
+       "from": "Outside, catalog",
+       "value": 99.1
+      }
+     ]
+    }
+   ],
+   "holders": "None visible in the catalog photo."
+  },
+  {
+   "id": "drawer-3",
+   "family": "Drawers",
+   "name": "3-drawer box, one drawer",
+   "skus": [
+    "48-22-8443"
+   ],
+   "confidence": "photo-measured",
+   "tub": {
+    "width": 414,
+    "depth": 317.5,
+    "height": 76.2,
+    "corner": 12,
+    "bevel_run": 2.0,
+    "bevel_rise": 76.2,
+    "insert_height": 76.2,
+    "ribs": [
+     {
+      "wall": "front",
+      "at": -69,
+      "width": 14,
+      "reach": 11,
+      "top": 76.2,
+      "kind": "pair"
+     },
+     {
+      "wall": "front",
+      "at": 69,
+      "width": 14,
+      "reach": 11,
+      "top": 76.2,
+      "kind": "pair"
+     },
+     {
+      "wall": "back",
+      "at": -69,
+      "width": 14,
+      "reach": 11,
+      "top": 76.2,
+      "kind": "pair"
+     },
+     {
+      "wall": "back",
+      "at": 69,
+      "width": 14,
+      "reach": 11,
+      "top": 76.2,
+      "kind": "pair"
+     },
+     {
+      "wall": "left",
+      "at": -53,
+      "width": 14,
+      "reach": 11,
+      "top": 76.2,
+      "kind": "pair"
+     },
+     {
+      "wall": "left",
+      "at": 53,
+      "width": 14,
+      "reach": 11,
+      "top": 76.2,
+      "kind": "pair"
+     },
+     {
+      "wall": "right",
+      "at": -53,
+      "width": 14,
+      "reach": 11,
+      "top": 76.2,
+      "kind": "pair"
+     },
+     {
+      "wall": "right",
+      "at": 53,
+      "width": 14,
+      "reach": 11,
+      "top": 76.2,
+      "kind": "pair"
+     }
+    ],
+    "blocks": [
+     {
+      "x": -124,
+      "y": -44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     },
+     {
+      "x": -124,
+      "y": 44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     },
+     {
+      "x": 0,
+      "y": -44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     },
+     {
+      "x": 0,
+      "y": 44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     },
+     {
+      "x": 124,
+      "y": -44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     },
+     {
+      "x": 124,
+      "y": 44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "what": "Width",
+     "use": 414.0,
+     "note": "Catalog page 12: 16.3 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 414.0
+      }
+     ]
+    },
+    {
+     "what": "Depth",
+     "use": 317.5,
+     "note": "12.5 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 317.5
+      }
+     ]
+    },
+    {
+     "what": "Height",
+     "use": 76.2,
+     "note": "3 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 76.2
+      }
+     ]
+    },
+    {
+     "what": "Wall lean",
+     "use": 2.0,
+     "note": "Published sizes are taken at the rim. The walls come in this much on every side by the time they reach the floor: 1.5 degrees.",
+     "readings": [
+      {
+       "from": "KevinPuklicz planner",
+       "value": 2.0
+      }
+     ]
+    },
+    {
+     "what": "Front and back holders",
+     "use": 69,
+     "note": "Either side of centre: three equal bays. The planner's 95 disagrees with the photo by 26 mm, while its side holders agree within 1 mm.",
+     "readings": [
+      {
+       "from": "Solved from the catalog photo, ±2.6",
+       "value": 69
+      },
+      {
+       "from": "KevinPuklicz planner",
+       "value": 95
+      }
+     ]
+    },
+    {
+     "what": "Side holders",
+     "use": 53,
+     "note": "Either side of centre, on the left and right walls.",
+     "readings": [
+      {
+       "from": "Solved from the catalog photo, ±2.3",
+       "value": 53.9
+      },
+      {
+       "from": "KevinPuklicz planner",
+       "value": 53
+      }
+     ]
+    },
+    {
+     "what": "Holder reach",
+     "use": 11,
+     "note": "The gap that printed drawer baseplates leave at the front and back. The holders themselves look shorter in the photos, about 5 to 8.",
+     "readings": [
+      {
+       "from": "Catalog photo",
+       "value": 6.5
+      },
+      {
+       "from": "KevinPuklicz planner",
+       "value": 11
+      }
+     ]
+    },
+    {
+     "what": "Floor fins",
+     "use": 3,
+     "note": "Height of six short fins on the floor, 4 x 24. One source, hidden by the separators in the photos. An insert cut for them still fits if they are not there.",
+     "readings": [
+      {
+       "from": "KevinPuklicz planner",
+       "value": 3
+      }
+     ]
+    }
+   ],
+   "holders": "Eight pairs: two on each wall, nearly full height, making three by three bays. Six low fins on the floor."
+  },
+  {
+   "id": "drawer-2",
+   "family": "Drawers",
+   "name": "2-drawer box, one drawer",
+   "skus": [
+    "48-22-8442"
+   ],
+   "confidence": "photo-measured",
+   "tub": {
+    "width": 414,
+    "depth": 317.5,
+    "height": 127.0,
+    "corner": 12,
+    "bevel_run": 3.3,
+    "bevel_rise": 127.0,
+    "insert_height": 127.0,
+    "ribs": [
+     {
+      "wall": "front",
+      "at": -69,
+      "width": 14,
+      "reach": 11,
+      "top": 127.0,
+      "kind": "pair"
+     },
+     {
+      "wall": "front",
+      "at": 69,
+      "width": 14,
+      "reach": 11,
+      "top": 127.0,
+      "kind": "pair"
+     },
+     {
+      "wall": "back",
+      "at": -69,
+      "width": 14,
+      "reach": 11,
+      "top": 127.0,
+      "kind": "pair"
+     },
+     {
+      "wall": "back",
+      "at": 69,
+      "width": 14,
+      "reach": 11,
+      "top": 127.0,
+      "kind": "pair"
+     },
+     {
+      "wall": "left",
+      "at": -53,
+      "width": 14,
+      "reach": 11,
+      "top": 127.0,
+      "kind": "pair"
+     },
+     {
+      "wall": "left",
+      "at": 53,
+      "width": 14,
+      "reach": 11,
+      "top": 127.0,
+      "kind": "pair"
+     },
+     {
+      "wall": "right",
+      "at": -53,
+      "width": 14,
+      "reach": 11,
+      "top": 127.0,
+      "kind": "pair"
+     },
+     {
+      "wall": "right",
+      "at": 53,
+      "width": 14,
+      "reach": 11,
+      "top": 127.0,
+      "kind": "pair"
+     }
+    ],
+    "blocks": [
+     {
+      "x": -124,
+      "y": -44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     },
+     {
+      "x": -124,
+      "y": 44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     },
+     {
+      "x": 0,
+      "y": -44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     },
+     {
+      "x": 0,
+      "y": 44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     },
+     {
+      "x": 124,
+      "y": -44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     },
+     {
+      "x": 124,
+      "y": 44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "what": "Width",
+     "use": 414.0,
+     "note": "Catalog page 13: 16.3 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 414.0
+      }
+     ]
+    },
+    {
+     "what": "Depth",
+     "use": 317.5,
+     "note": "12.5 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 317.5
+      }
+     ]
+    },
+    {
+     "what": "Height",
+     "use": 127.0,
+     "note": "5 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 127.0
+      }
+     ]
+    },
+    {
+     "what": "Wall lean",
+     "use": 3.3,
+     "note": "Published sizes are taken at the rim. The walls come in this much on every side by the time they reach the floor: 1.5 degrees.",
+     "readings": [
+      {
+       "from": "KevinPuklicz planner",
+       "value": 3.3
+      }
+     ]
+    },
+    {
+     "what": "Front and back holders",
+     "use": 69,
+     "note": "Either side of centre: three equal bays. The planner's 95 disagrees with the photo by 26 mm, while its side holders agree within 1 mm.",
+     "readings": [
+      {
+       "from": "Solved from the catalog photo, ±2.6",
+       "value": 69
+      },
+      {
+       "from": "KevinPuklicz planner",
+       "value": 95
+      }
+     ]
+    },
+    {
+     "what": "Side holders",
+     "use": 53,
+     "note": "Either side of centre, on the left and right walls.",
+     "readings": [
+      {
+       "from": "Solved from the catalog photo, ±2.3",
+       "value": 53.9
+      },
+      {
+       "from": "KevinPuklicz planner",
+       "value": 53
+      }
+     ]
+    },
+    {
+     "what": "Holder reach",
+     "use": 11,
+     "note": "The gap that printed drawer baseplates leave at the front and back. The holders themselves look shorter in the photos, about 5 to 8.",
+     "readings": [
+      {
+       "from": "Catalog photo",
+       "value": 6.5
+      },
+      {
+       "from": "KevinPuklicz planner",
+       "value": 11
+      }
+     ]
+    },
+    {
+     "what": "Floor fins",
+     "use": 3,
+     "note": "Height of six short fins on the floor, 4 x 24. One source, hidden by the separators in the photos. An insert cut for them still fits if they are not there.",
+     "readings": [
+      {
+       "from": "KevinPuklicz planner",
+       "value": 3
+      }
+     ]
+    }
+   ],
+   "holders": "Eight pairs: two on each wall, nearly full height, making three by three bays. Positions carried over from the 3-drawer box, which has the same bays. Six low fins on the floor."
+  },
+  {
+   "id": "drawer-4",
+   "family": "Drawers",
+   "name": "4-drawer box, one drawer",
+   "skus": [
+    "48-22-8444"
+   ],
+   "confidence": "photo-measured",
+   "tub": {
+    "width": 414,
+    "depth": 317.5,
+    "height": 58.4,
+    "corner": 12,
+    "bevel_run": 1.5,
+    "bevel_rise": 58.4,
+    "insert_height": 58.4,
+    "ribs": [
+     {
+      "wall": "front",
+      "at": -103,
+      "width": 14,
+      "reach": 11,
+      "top": 58.4,
+      "kind": "pair"
+     },
+     {
+      "wall": "front",
+      "at": 0,
+      "width": 14,
+      "reach": 11,
+      "top": 58.4,
+      "kind": "pair"
+     },
+     {
+      "wall": "front",
+      "at": 103,
+      "width": 14,
+      "reach": 11,
+      "top": 58.4,
+      "kind": "pair"
+     },
+     {
+      "wall": "back",
+      "at": -103,
+      "width": 14,
+      "reach": 11,
+      "top": 58.4,
+      "kind": "pair"
+     },
+     {
+      "wall": "back",
+      "at": 0,
+      "width": 14,
+      "reach": 11,
+      "top": 58.4,
+      "kind": "pair"
+     },
+     {
+      "wall": "back",
+      "at": 103,
+      "width": 14,
+      "reach": 11,
+      "top": 58.4,
+      "kind": "pair"
+     },
+     {
+      "wall": "left",
+      "at": -53,
+      "width": 14,
+      "reach": 11,
+      "top": 58.4,
+      "kind": "pair"
+     },
+     {
+      "wall": "left",
+      "at": 53,
+      "width": 14,
+      "reach": 11,
+      "top": 58.4,
+      "kind": "pair"
+     },
+     {
+      "wall": "right",
+      "at": -53,
+      "width": 14,
+      "reach": 11,
+      "top": 58.4,
+      "kind": "pair"
+     },
+     {
+      "wall": "right",
+      "at": 53,
+      "width": 14,
+      "reach": 11,
+      "top": 58.4,
+      "kind": "pair"
+     }
+    ],
+    "blocks": [
+     {
+      "x": -124,
+      "y": -44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     },
+     {
+      "x": -124,
+      "y": 44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     },
+     {
+      "x": 0,
+      "y": -44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     },
+     {
+      "x": 0,
+      "y": 44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     },
+     {
+      "x": 124,
+      "y": -44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     },
+     {
+      "x": 124,
+      "y": 44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "what": "Width",
+     "use": 414.0,
+     "note": "Catalog page 10: 16.3 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 414.0
+      }
+     ]
+    },
+    {
+     "what": "Depth",
+     "use": 317.5,
+     "note": "12.5 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 317.5
+      }
+     ]
+    },
+    {
+     "what": "Height",
+     "use": 58.4,
+     "note": "2.3 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 58.4
+      }
+     ]
+    },
+    {
+     "what": "Wall lean",
+     "use": 1.5,
+     "note": "Published sizes are taken at the rim. The walls come in this much on every side by the time they reach the floor: 1.5 degrees.",
+     "readings": [
+      {
+       "from": "KevinPuklicz planner",
+       "value": 1.5
+      }
+     ]
+    },
+    {
+     "what": "Front and back holders",
+     "use": 103,
+     "note": "Centre, and this far either side: four equal bays. The planner gives this drawer the same holders as the 3-drawer box, which the photo rules out.",
+     "readings": [
+      {
+       "from": "Solved from the catalog photo, ±0.9",
+       "value": 102.9
+      },
+      {
+       "from": "KevinPuklicz planner",
+       "value": 95
+      }
+     ]
+    },
+    {
+     "what": "Side holders",
+     "use": 53,
+     "note": "Either side of centre, on the left and right walls.",
+     "readings": [
+      {
+       "from": "Solved from the catalog photo, ±0.8",
+       "value": 53.3
+      },
+      {
+       "from": "KevinPuklicz planner",
+       "value": 53
+      }
+     ]
+    },
+    {
+     "what": "Holder reach",
+     "use": 11,
+     "note": "The gap that printed drawer baseplates leave at the front and back. The holders themselves look shorter in the photos, about 5 to 8.",
+     "readings": [
+      {
+       "from": "Catalog photo",
+       "value": 6.5
+      },
+      {
+       "from": "KevinPuklicz planner",
+       "value": 11
+      }
+     ]
+    },
+    {
+     "what": "Floor fins",
+     "use": 3,
+     "note": "Height of six short fins on the floor, 4 x 24. One source, hidden by the separators in the photos. An insert cut for them still fits if they are not there.",
+     "readings": [
+      {
+       "from": "KevinPuklicz planner",
+       "value": 3
+      }
+     ]
+    }
+   ],
+   "holders": "Ten pairs: three on the front and back, two on each side, making four by three bays. Six low fins on the floor."
+  },
+  {
+   "id": "drawer-multi-deep",
+   "family": "Drawers",
+   "name": "Multi-depth box, deep drawer",
+   "skus": [
+    "48-22-8447"
+   ],
+   "confidence": "photo-measured",
+   "tub": {
+    "width": 414,
+    "depth": 317.5,
+    "height": 127.0,
+    "corner": 12,
+    "bevel_run": 3.3,
+    "bevel_rise": 127.0,
+    "insert_height": 127.0,
+    "ribs": [
+     {
+      "wall": "front",
+      "at": -69,
+      "width": 14,
+      "reach": 11,
+      "top": 127.0,
+      "kind": "pair"
+     },
+     {
+      "wall": "front",
+      "at": 69,
+      "width": 14,
+      "reach": 11,
+      "top": 127.0,
+      "kind": "pair"
+     },
+     {
+      "wall": "back",
+      "at": -69,
+      "width": 14,
+      "reach": 11,
+      "top": 127.0,
+      "kind": "pair"
+     },
+     {
+      "wall": "back",
+      "at": 69,
+      "width": 14,
+      "reach": 11,
+      "top": 127.0,
+      "kind": "pair"
+     },
+     {
+      "wall": "left",
+      "at": -53,
+      "width": 14,
+      "reach": 11,
+      "top": 127.0,
+      "kind": "pair"
+     },
+     {
+      "wall": "left",
+      "at": 53,
+      "width": 14,
+      "reach": 11,
+      "top": 127.0,
+      "kind": "pair"
+     },
+     {
+      "wall": "right",
+      "at": -53,
+      "width": 14,
+      "reach": 11,
+      "top": 127.0,
+      "kind": "pair"
+     },
+     {
+      "wall": "right",
+      "at": 53,
+      "width": 14,
+      "reach": 11,
+      "top": 127.0,
+      "kind": "pair"
+     }
+    ],
+    "blocks": [
+     {
+      "x": -124,
+      "y": -44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     },
+     {
+      "x": -124,
+      "y": 44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     },
+     {
+      "x": 0,
+      "y": -44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     },
+     {
+      "x": 0,
+      "y": 44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     },
+     {
+      "x": 124,
+      "y": -44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     },
+     {
+      "x": 124,
+      "y": 44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "what": "Width",
+     "use": 414.0,
+     "note": "Catalog page 11: 16.3 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 414.0
+      }
+     ]
+    },
+    {
+     "what": "Depth",
+     "use": 317.5,
+     "note": "12.5 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 317.5
+      }
+     ]
+    },
+    {
+     "what": "Height",
+     "use": 127.0,
+     "note": "5 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 127.0
+      }
+     ]
+    },
+    {
+     "what": "Wall lean",
+     "use": 3.3,
+     "note": "Published sizes are taken at the rim. The walls come in this much on every side by the time they reach the floor: 1.5 degrees.",
+     "readings": [
+      {
+       "from": "KevinPuklicz planner",
+       "value": 3.3
+      }
+     ]
+    },
+    {
+     "what": "Front and back holders",
+     "use": 69,
+     "note": "Either side of centre: three equal bays. The planner's 95 disagrees with the photo by 26 mm, while its side holders agree within 1 mm.",
+     "readings": [
+      {
+       "from": "Solved from the catalog photo, ±2.6",
+       "value": 69
+      },
+      {
+       "from": "KevinPuklicz planner",
+       "value": 95
+      }
+     ]
+    },
+    {
+     "what": "Side holders",
+     "use": 53,
+     "note": "Either side of centre, on the left and right walls.",
+     "readings": [
+      {
+       "from": "Solved from the catalog photo, ±2.3",
+       "value": 53.9
+      },
+      {
+       "from": "KevinPuklicz planner",
+       "value": 53
+      }
+     ]
+    },
+    {
+     "what": "Holder reach",
+     "use": 11,
+     "note": "The gap that printed drawer baseplates leave at the front and back. The holders themselves look shorter in the photos, about 5 to 8.",
+     "readings": [
+      {
+       "from": "Catalog photo",
+       "value": 6.5
+      },
+      {
+       "from": "KevinPuklicz planner",
+       "value": 11
+      }
+     ]
+    },
+    {
+     "what": "Floor fins",
+     "use": 3,
+     "note": "Height of six short fins on the floor, 4 x 24. One source, hidden by the separators in the photos. An insert cut for them still fits if they are not there.",
+     "readings": [
+      {
+       "from": "KevinPuklicz planner",
+       "value": 3
+      }
+     ]
+    }
+   ],
+   "holders": "Eight pairs: two on each wall, nearly full height, making three by three bays. Positions carried over from the 3-drawer box, which has the same bays. Six low fins on the floor."
+  },
+  {
+   "id": "drawer-multi-shallow",
+   "family": "Drawers",
+   "name": "Multi-depth box, shallow drawer",
+   "skus": [
+    "48-22-8447"
+   ],
+   "confidence": "estimated",
+   "tub": {
+    "width": 414,
+    "depth": 317.5,
+    "height": 63.5,
+    "corner": 12,
+    "bevel_run": 1.7,
+    "bevel_rise": 63.5,
+    "insert_height": 63.5,
+    "ribs": [
+     {
+      "wall": "front",
+      "at": -69,
+      "width": 14,
+      "reach": 11,
+      "top": 63.5,
+      "kind": "pair"
+     },
+     {
+      "wall": "front",
+      "at": 69,
+      "width": 14,
+      "reach": 11,
+      "top": 63.5,
+      "kind": "pair"
+     },
+     {
+      "wall": "back",
+      "at": -69,
+      "width": 14,
+      "reach": 11,
+      "top": 63.5,
+      "kind": "pair"
+     },
+     {
+      "wall": "back",
+      "at": 69,
+      "width": 14,
+      "reach": 11,
+      "top": 63.5,
+      "kind": "pair"
+     },
+     {
+      "wall": "left",
+      "at": -53,
+      "width": 14,
+      "reach": 11,
+      "top": 63.5,
+      "kind": "pair"
+     },
+     {
+      "wall": "left",
+      "at": 53,
+      "width": 14,
+      "reach": 11,
+      "top": 63.5,
+      "kind": "pair"
+     },
+     {
+      "wall": "right",
+      "at": -53,
+      "width": 14,
+      "reach": 11,
+      "top": 63.5,
+      "kind": "pair"
+     },
+     {
+      "wall": "right",
+      "at": 53,
+      "width": 14,
+      "reach": 11,
+      "top": 63.5,
+      "kind": "pair"
+     }
+    ],
+    "blocks": [
+     {
+      "x": -124,
+      "y": -44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     },
+     {
+      "x": -124,
+      "y": 44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     },
+     {
+      "x": 0,
+      "y": -44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     },
+     {
+      "x": 0,
+      "y": 44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     },
+     {
+      "x": 124,
+      "y": -44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     },
+     {
+      "x": 124,
+      "y": 44,
+      "w": 4,
+      "d": 24,
+      "top": 3,
+      "kind": "fin"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "what": "Width",
+     "use": 414.0,
+     "note": "Catalog page 11: 16.3 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 414.0
+      }
+     ]
+    },
+    {
+     "what": "Depth",
+     "use": 317.5,
+     "note": "12.5 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 317.5
+      }
+     ]
+    },
+    {
+     "what": "Height",
+     "use": 63.5,
+     "note": "2.5 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 63.5
+      }
+     ]
+    },
+    {
+     "what": "Wall lean",
+     "use": 1.7,
+     "note": "Published sizes are taken at the rim. The walls come in this much on every side by the time they reach the floor: 1.5 degrees.",
+     "readings": [
+      {
+       "from": "KevinPuklicz planner",
+       "value": 1.7
+      }
+     ]
+    },
+    {
+     "what": "Front and back holders",
+     "use": 69,
+     "note": "Either side of centre: three equal bays. The planner's 95 disagrees with the photo by 26 mm, while its side holders agree within 1 mm.",
+     "readings": [
+      {
+       "from": "Solved from the catalog photo, ±2.6",
+       "value": 69
+      },
+      {
+       "from": "KevinPuklicz planner",
+       "value": 95
+      }
+     ]
+    },
+    {
+     "what": "Side holders",
+     "use": 53,
+     "note": "Either side of centre, on the left and right walls.",
+     "readings": [
+      {
+       "from": "Solved from the catalog photo, ±2.3",
+       "value": 53.9
+      },
+      {
+       "from": "KevinPuklicz planner",
+       "value": 53
+      }
+     ]
+    },
+    {
+     "what": "Holder reach",
+     "use": 11,
+     "note": "The gap that printed drawer baseplates leave at the front and back. The holders themselves look shorter in the photos, about 5 to 8.",
+     "readings": [
+      {
+       "from": "Catalog photo",
+       "value": 6.5
+      },
+      {
+       "from": "KevinPuklicz planner",
+       "value": 11
+      }
+     ]
+    },
+    {
+     "what": "Floor fins",
+     "use": 3,
+     "note": "Height of six short fins on the floor, 4 x 24. One source, hidden by the separators in the photos. An insert cut for them still fits if they are not there.",
+     "readings": [
+      {
+       "from": "KevinPuklicz planner",
+       "value": 3
+      }
+     ]
+    }
+   ],
+   "holders": "Not shown open in the catalog. Taken to match the deep drawer below it. Six low fins on the floor."
+  },
+  {
+   "id": "deep-organizer",
+   "family": "Organizers",
+   "name": "Deep organizer",
+   "skus": [
+    "48-22-8432"
+   ],
+   "confidence": "photo-measured",
+   "tub": {
+    "width": 457.2,
+    "depth": 304.8,
+    "height": 139.7,
+    "corner": 20,
+    "bevel_run": 10,
+    "bevel_rise": 139.7,
+    "insert_height": 139.7,
+    "ribs": [
+     {
+      "wall": "front",
+      "at": -124,
+      "width": 14,
+      "reach": 14,
+      "top": 136,
+      "kind": "pair"
+     },
+     {
+      "wall": "front",
+      "at": 0,
+      "width": 14,
+      "reach": 14,
+      "top": 136,
+      "kind": "pair"
+     },
+     {
+      "wall": "front",
+      "at": 124,
+      "width": 14,
+      "reach": 14,
+      "top": 136,
+      "kind": "pair"
+     },
+     {
+      "wall": "back",
+      "at": -124,
+      "width": 14,
+      "reach": 14,
+      "top": 136,
+      "kind": "pair"
+     },
+     {
+      "wall": "back",
+      "at": 0,
+      "width": 14,
+      "reach": 14,
+      "top": 136,
+      "kind": "pair"
+     },
+     {
+      "wall": "back",
+      "at": 124,
+      "width": 14,
+      "reach": 14,
+      "top": 136,
+      "kind": "pair"
+     },
+     {
+      "wall": "left",
+      "at": 49.5,
+      "width": 14,
+      "reach": 14,
+      "top": 136,
+      "kind": "pair"
+     },
+     {
+      "wall": "right",
+      "at": 49.5,
+      "width": 14,
+      "reach": 14,
+      "top": 136,
+      "kind": "pair"
+     }
+    ],
+    "blocks": [
+     {
+      "x": 0,
+      "y": 0,
+      "w": 12,
+      "d": 304.8,
+      "top": 3,
+      "kind": "ridge"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "what": "Width",
+     "use": 457.2,
+     "note": "Catalog page 17: 18 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 457.2
+      }
+     ]
+    },
+    {
+     "what": "Depth",
+     "use": 304.8,
+     "note": "12 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 304.8
+      }
+     ]
+    },
+    {
+     "what": "Height",
+     "use": 139.7,
+     "note": "5.5 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 139.7
+      }
+     ]
+    },
+    {
+     "what": "Wall holders",
+     "use": 124,
+     "note": "Centre, and this far either side, on the back wall. The front wall is hidden and taken to match.",
+     "readings": [
+      {
+       "from": "Solved from the catalog photo, ±1.0",
+       "value": 123.7
+      }
+     ]
+    },
+    {
+     "what": "Long divider",
+     "use": 49.5,
+     "note": "Its seat on the side walls, towards the hinge from centre.",
+     "readings": [
+      {
+       "from": "Solved from the catalog photo, ±1.7",
+       "value": 49.5
+      }
+     ]
+    },
+    {
+     "what": "Wall lean",
+     "use": 10,
+     "note": "Published sizes are taken at the rim. By the floor the walls have come in this much on every side: a slight lean, then a small bevel.",
+     "readings": [
+      {
+       "from": "Solved from the catalog photo, ±2.5",
+       "value": 8
+      },
+      {
+       "from": "KevinPuklicz planner, other organizers",
+       "value": 10.4
+      }
+     ]
+    },
+    {
+     "what": "Holder reach",
+     "use": 14,
+     "note": "Measured from the wall at the rim. The photo gives the reach at the top; the rest allows for the lean below it.",
+     "readings": [
+      {
+       "from": "Solved from the catalog photo, at the top, ±2.4",
+       "value": 9
+      }
+     ]
+    },
+    {
+     "what": "Floor ridge",
+     "use": 12,
+     "note": "Ridge along the centre line of the floor. Width from the photo; its height, 3, is a guess.",
+     "readings": [
+      {
+       "from": "Solved from the catalog photo",
+       "value": 10.7
+      }
+     ]
+    }
+   ],
+   "holders": "Three pairs on each long wall, one on each side wall for the long divider, and a ridge across the floor."
+  },
+  {
+   "id": "organizer-half",
+   "family": "Organizers",
+   "name": "Organizer, half, bins removed",
+   "skus": [
+    "48-22-8430",
+    "48-22-8435"
+   ],
+   "confidence": "published",
+   "tub": {
+    "width": 203.2,
+    "depth": 304.8,
+    "height": 91.4,
+    "corner": 12,
+    "bevel_run": 10,
+    "bevel_rise": 91.4,
+    "insert_height": 91.4,
+    "ribs": [],
+    "blocks": []
+   },
+   "evidence": [
+    {
+     "what": "Width",
+     "use": 203.2,
+     "note": "Catalog page 18, 20: 8 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 203.2
+      }
+     ]
+    },
+    {
+     "what": "Depth",
+     "use": 304.8,
+     "note": "12 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 304.8
+      }
+     ]
+    },
+    {
+     "what": "Height",
+     "use": 91.4,
+     "note": "3.6 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 91.4
+      }
+     ]
+    },
+    {
+     "what": "Wall lean",
+     "use": 10,
+     "note": "Published sizes are taken at the rim. The planner gives a floor of 436.4 x 294.5 for the full organizer, which is 10 less at each end and 5 less at front and back.",
+     "readings": [
+      {
+       "from": "KevinPuklicz planner",
+       "value": 10.4
+      }
+     ]
+    }
+   ],
+   "holders": "The full organizer is 18 in wide with a centre wall. Low fins and raised pads on the floor are visible in the photo and not modelled."
+  },
+  {
+   "id": "low-profile-half",
+   "family": "Organizers",
+   "name": "Low-profile organizer, half, bins removed",
+   "skus": [
+    "48-22-8431",
+    "48-22-8436"
+   ],
+   "confidence": "published",
+   "tub": {
+    "width": 203.2,
+    "depth": 304.8,
+    "height": 38.1,
+    "corner": 12,
+    "bevel_run": 10,
+    "bevel_rise": 38.1,
+    "insert_height": 38.1,
+    "ribs": [],
+    "blocks": []
+   },
+   "evidence": [
+    {
+     "what": "Width",
+     "use": 203.2,
+     "note": "Catalog page 19, 21: 8 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 203.2
+      }
+     ]
+    },
+    {
+     "what": "Depth",
+     "use": 304.8,
+     "note": "12 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 304.8
+      }
+     ]
+    },
+    {
+     "what": "Height",
+     "use": 38.1,
+     "note": "1.5 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 38.1
+      }
+     ]
+    },
+    {
+     "what": "Wall lean",
+     "use": 10,
+     "note": "Published sizes are taken at the rim. The planner gives a floor of 436.4 x 294.5 for the full organizer, which is 10 less at each end and 5 less at front and back.",
+     "readings": [
+      {
+       "from": "KevinPuklicz planner",
+       "value": 10.4
+      }
+     ]
+    }
+   ],
+   "holders": "The full organizer is 18 in wide with a centre wall. Low fins and raised pads on the floor are visible in the photo and not modelled."
+  },
+  {
+   "id": "compact-tool-box",
+   "family": "Tool boxes",
+   "name": "Compact tool box",
+   "skus": [
+    "48-22-8422"
+   ],
+   "confidence": "photo-measured",
+   "tub": {
+    "width": 228.6,
+    "depth": 363.2,
+    "height": 269.2,
+    "corner": 30,
+    "bevel_run": 6,
+    "bevel_rise": 269.2,
+    "insert_height": 269.2,
+    "ribs": [
+     {
+      "wall": "left",
+      "at": -70,
+      "width": 10,
+      "reach": 12,
+      "top": 135,
+      "kind": "pair"
+     },
+     {
+      "wall": "left",
+      "at": 70,
+      "width": 10,
+      "reach": 12,
+      "top": 135,
+      "kind": "pair"
+     },
+     {
+      "wall": "right",
+      "at": -70,
+      "width": 10,
+      "reach": 12,
+      "top": 135,
+      "kind": "pair"
+     },
+     {
+      "wall": "right",
+      "at": 70,
+      "width": 10,
+      "reach": 12,
+      "top": 135,
+      "kind": "pair"
+     },
+     {
+      "wall": "front",
+      "at": 0,
+      "width": 32,
+      "reach": 12,
+      "top": 152,
+      "kind": "ladder"
+     },
+     {
+      "wall": "back",
+      "at": 0,
+      "width": 32,
+      "reach": 12,
+      "top": 152,
+      "kind": "ladder"
+     },
+     {
+      "wall": "left",
+      "at": 0,
+      "width": 110,
+      "reach": 12,
+      "top": 252,
+      "kind": "ledge"
+     },
+     {
+      "wall": "right",
+      "at": 0,
+      "width": 110,
+      "reach": 12,
+      "top": 252,
+      "kind": "ledge"
+     }
+    ],
+    "blocks": []
+   },
+   "evidence": [
+    {
+     "what": "Width",
+     "use": 228.6,
+     "note": "Catalog page 14: 9 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 228.6
+      }
+     ]
+    },
+    {
+     "what": "Depth",
+     "use": 363.2,
+     "note": "14.3 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 363.2
+      }
+     ]
+    },
+    {
+     "what": "Height",
+     "use": 269.2,
+     "note": "10.6 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 269.2
+      }
+     ]
+    },
+    {
+     "what": "Side holders",
+     "use": 70,
+     "note": "Either side of centre, floor to half height.",
+     "readings": [
+      {
+       "from": "Solved from the catalog photo, rear",
+       "value": 71.8
+      },
+      {
+       "from": "Solved from the catalog photo, front",
+       "value": 68.7
+      }
+     ]
+    },
+    {
+     "what": "Tray ledges",
+     "use": 252,
+     "note": "Height above the floor. They sit above everything else, so an insert must clear them on the way down.",
+     "readings": [
+      {
+       "from": "Solved from the catalog photo",
+       "value": 250.7
+      }
+     ]
+    },
+    {
+     "what": "Ladder",
+     "use": 32,
+     "note": "Toothed holder in the middle of the end wall, 43 to 152 above the floor.",
+     "readings": [
+      {
+       "from": "Solved from the catalog photo",
+       "value": 31.8
+      }
+     ]
+    },
+    {
+     "what": "Wall lean",
+     "use": 6,
+     "note": "Published sizes are taken at the rim. The holders meet the floor about this far in from the rim wall. Rough: the floor edge fits only to within 10.",
+     "readings": [
+      {
+       "from": "Solved from the catalog photo",
+       "value": 6
+      }
+     ]
+    },
+    {
+     "what": "Holder reach",
+     "use": 12,
+     "note": "Measured from the wall at the rim: about 6 of holder, judged by eye, on a wall that has leaned in by up to 6.",
+     "readings": [
+      {
+       "from": "Catalog photo",
+       "value": 12
+      }
+     ]
+    }
+   ],
+   "holders": "Two pairs and a tray ledge on each side, a toothed ladder on each end. The photo shows one side and one end; the others are taken to match."
+  },
+  {
+   "id": "tool-box",
+   "family": "Tool boxes",
+   "name": "Tool box",
+   "skus": [
+    "48-22-8424"
+   ],
+   "confidence": "published",
+   "tub": {
+    "width": 500.4,
+    "depth": 335.3,
+    "height": 114.3,
+    "corner": 0,
+    "bevel_run": 0,
+    "bevel_rise": 0,
+    "insert_height": 114.3,
+    "ribs": [],
+    "blocks": []
+   },
+   "evidence": [
+    {
+     "what": "Width",
+     "use": 500.4,
+     "note": "Catalog page 7: 19.7 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 500.4
+      }
+     ]
+    },
+    {
+     "what": "Depth",
+     "use": 335.3,
+     "note": "13.2 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 335.3
+      }
+     ]
+    },
+    {
+     "what": "Height",
+     "use": 114.3,
+     "note": "4.5 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 114.3
+      }
+     ]
+    }
+   ],
+   "holders": "No separator holders visible in the catalog photo. Corner posts and latch recesses are not modelled."
+  },
+  {
+   "id": "large-tool-box",
+   "family": "Tool boxes",
+   "name": "Large tool box",
+   "skus": [
+    "48-22-8425"
+   ],
+   "confidence": "published",
+   "tub": {
+    "width": 500.4,
+    "depth": 335.3,
+    "height": 215.9,
+    "corner": 0,
+    "bevel_run": 0,
+    "bevel_rise": 0,
+    "insert_height": 215.9,
+    "ribs": [],
+    "blocks": []
+   },
+   "evidence": [
+    {
+     "what": "Width",
+     "use": 500.4,
+     "note": "Catalog page 6: 19.7 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 500.4
+      }
+     ]
+    },
+    {
+     "what": "Depth",
+     "use": 335.3,
+     "note": "13.2 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 335.3
+      }
+     ]
+    },
+    {
+     "what": "Height",
+     "use": 215.9,
+     "note": "8.5 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 215.9
+      }
+     ]
+    }
+   ],
+   "holders": "No separator holders visible in the catalog photo. Corner posts and latch recesses are not modelled."
+  },
+  {
+   "id": "xl-tool-box",
+   "family": "Tool boxes",
+   "name": "XL tool box",
+   "skus": [
+    "48-22-8429"
+   ],
+   "confidence": "published",
+   "tub": {
+    "width": 485.1,
+    "depth": 370.8,
+    "height": 353.1,
+    "corner": 0,
+    "bevel_run": 0,
+    "bevel_rise": 0,
+    "insert_height": 353.1,
+    "ribs": [],
+    "blocks": []
+   },
+   "evidence": [
+    {
+     "what": "Width",
+     "use": 485.1,
+     "note": "Catalog page 5: 19.1 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 485.1
+      }
+     ]
+    },
+    {
+     "what": "Depth",
+     "use": 370.8,
+     "note": "14.6 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 370.8
+      }
+     ]
+    },
+    {
+     "what": "Height",
+     "use": 353.1,
+     "note": "13.9 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 353.1
+      }
+     ]
+    }
+   ],
+   "holders": "No separator holders visible in the catalog photo. Corner posts and latch recesses are not modelled."
+  },
+  {
+   "id": "rolling-tool-box",
+   "family": "Tool boxes",
+   "name": "Rolling tool box",
+   "skus": [
+    "48-22-8426"
+   ],
+   "confidence": "published",
+   "tub": {
+    "width": 485.1,
+    "depth": 370.8,
+    "height": 353.1,
+    "corner": 0,
+    "bevel_run": 0,
+    "bevel_rise": 0,
+    "insert_height": 353.1,
+    "ribs": [],
+    "blocks": []
+   },
+   "evidence": [
+    {
+     "what": "Width",
+     "use": 485.1,
+     "note": "Catalog page 2: 19.1 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 485.1
+      }
+     ]
+    },
+    {
+     "what": "Depth",
+     "use": 370.8,
+     "note": "14.6 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 370.8
+      }
+     ]
+    },
+    {
+     "what": "Height",
+     "use": 353.1,
+     "note": "13.9 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 353.1
+      }
+     ]
+    }
+   ],
+   "holders": "No separator holders visible in the catalog photo. Corner posts and latch recesses are not modelled."
+  },
+  {
+   "id": "rolling-tool-chest",
+   "family": "Tool boxes",
+   "name": "Rolling tool chest",
+   "skus": [
+    "48-22-8428"
+   ],
+   "confidence": "published",
+   "tub": {
+    "width": 825.5,
+    "depth": 495.3,
+    "height": 304.8,
+    "corner": 0,
+    "bevel_run": 0,
+    "bevel_rise": 0,
+    "insert_height": 304.8,
+    "ribs": [],
+    "blocks": []
+   },
+   "evidence": [
+    {
+     "what": "Width",
+     "use": 825.5,
+     "note": "Catalog page 1: 32.5 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 825.5
+      }
+     ]
+    },
+    {
+     "what": "Depth",
+     "use": 495.3,
+     "note": "19.5 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 495.3
+      }
+     ]
+    },
+    {
+     "what": "Height",
+     "use": 304.8,
+     "note": "12 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 304.8
+      }
+     ]
+    }
+   ],
+   "holders": "No separator holders visible in the catalog photo. Corner posts and latch recesses are not modelled. Vertical ribs show on the long walls."
+  },
+  {
+   "id": "tool-case",
+   "family": "Tool boxes",
+   "name": "Tool case",
+   "skus": [
+    "48-22-8450"
+   ],
+   "confidence": "published",
+   "tub": {
+    "width": 480.1,
+    "depth": 320.0,
+    "height": 114.3,
+    "corner": 0,
+    "bevel_run": 0,
+    "bevel_rise": 0,
+    "insert_height": 114.3,
+    "ribs": [],
+    "blocks": []
+   },
+   "evidence": [
+    {
+     "what": "Width",
+     "use": 480.1,
+     "note": "Catalog page 8: 18.9 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 480.1
+      }
+     ]
+    },
+    {
+     "what": "Depth",
+     "use": 320.0,
+     "note": "12.6 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 320.0
+      }
+     ]
+    },
+    {
+     "what": "Height",
+     "use": 114.3,
+     "note": "4.5 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 114.3
+      }
+     ]
+    }
+   ],
+   "holders": "No separator holders visible in the catalog photo. Corner posts and latch recesses are not modelled."
+  },
+  {
+   "id": "crate",
+   "family": "Tool boxes",
+   "name": "Crate",
+   "skus": [
+    "48-22-8440"
+   ],
+   "confidence": "published",
+   "tub": {
+    "width": 406.4,
+    "depth": 335.3,
+    "height": 233.7,
+    "corner": 0,
+    "bevel_run": 0,
+    "bevel_rise": 0,
+    "insert_height": 233.7,
+    "ribs": [],
+    "blocks": []
+   },
+   "evidence": [
+    {
+     "what": "Width",
+     "use": 406.4,
+     "note": "Catalog page 15: 16 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 406.4
+      }
+     ]
+    },
+    {
+     "what": "Depth",
+     "use": 335.3,
+     "note": "13.2 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 335.3
+      }
+     ]
+    },
+    {
+     "what": "Height",
+     "use": 233.7,
+     "note": "9.2 in.",
+     "readings": [
+      {
+       "from": "Catalog",
+       "value": 233.7
+      }
+     ]
+    }
+   ],
+   "holders": "Takes divider 48-22-8040, which slots into the ribbed walls. The slots are not modelled."
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+"""Builds the reference catalog: one SolidCraft model per container in bins.json.
+
+    python -m squeaky_cheese.catalog [--solidcraft PATH] [bin ...]
+
+Each model has the tub, drawn as a shell around the interior, and every separator holder as a
+body of its own. The interior is the subject, so the shell is a nominal 2.4 mm and the outside
+of the real container is not shown. Dimensions are named parameters in the .sc file: measure a
+container, change them there or in bins.json, and rebuild.
+
+A model is kept only if its volume matches the one computed from bins.json.
+"""
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import trimesh
+
+from .bins import BINS, octagon_at
+
+OUT = Path(__file__).parent / "catalog"
+SHELL = 2.4
+TUB_COLOUR, HOLDER_COLOUR = "#d9d5cc", "#d6281e"
+
+
+def holder_boxes(tub):
+    """The visible parts of each holder as (name, [x, y, z], [dx, dy, dz]), inside its keep-out box.
+
+    The keep-out sizes are the evidence. Only the split into parts is drawn from the photos: a pair is two
+    fins with the separator's slot between them, a ladder the same but raised, a ledge a shelf.
+    """
+    out = []
+    for n, r in enumerate(tub["ribs"], 1):
+        horizontal = r["wall"] in ("front", "back")
+        half = (tub["depth"] if horizontal else tub["width"]) / 2
+        sign = -1 if r["wall"] in ("front", "left") else 1
+        z0 = {"pair": 0, "ladder": 43, "ledge": r["top"] - 8}[r["kind"]]
+        fin = r["width"] if r["kind"] == "ledge" else r["width"] / 3
+        spans = [(r["at"] - r["width"] / 2, r["reach"], r["top"])]
+        if r["kind"] != "ledge":
+            spans.append((r["at"] + r["width"] / 2 - fin, r["reach"], r["top"]))
+        if "foot_reach" in r:
+            spans += [(u, r["foot_reach"], r["foot_top"]) for u, _, _ in spans[:2]]
+        for m, (u, reach, top) in enumerate(spans, 1):
+            v = min(sign * half, sign * (half - reach))
+            at, size = [u, v], [fin, reach]
+            if not horizontal:
+                at, size = at[::-1], size[::-1]
+            out.append((f"Holder {n}.{m}", [*at, z0], [*size, top - z0]))
+    for n, b in enumerate(tub["blocks"], 1):
+        out.append((f"Floor {n}", [b["x"] - b["w"] / 2, b["y"] - b["d"] / 2, 0], [b["w"], b["d"], b["top"]]))
+    return out
+
+
+def outline(width, depth, corner):
+    """Corner points of the tub outline, as expressions."""
+    if corner == "0":
+        return [[f"{x}({width})/2", f"{y}({depth})/2"] for x, y in (("-", "-"), ("", "-"), ("", ""), ("-", ""))]
+    W, D, w, d = f"({width})/2", f"({depth})/2", f"(({width})/2-{corner})", f"(({depth})/2-{corner})"
+    return [[w, f"-{D}"], [W, f"-{d}"], [W, d], [w, D], [f"-{w}", D], [f"-{W}", d], [f"-{W}", f"-{d}"], [f"-{w}", f"-{D}"]]
+
+
+def script(tub):
+    out = []
+    do = lambda command, **params: out.append({"command": command, "params": params})
+    lean = tub["bevel_run"] > 0
+    for name in ("width", "depth", "height", *(["corner"] if tub["corner"] else []), *(["bevel_run", "bevel_rise"] if lean else [])):
+        do("parameters.add", name=name, expression=f"{tub[name]} mm")
+    do("parameters.add", name="shell", expression=f"{SHELL} mm")
+    corner = "corner" if tub["corner"] else "0"
+
+    def sketch(name, z, *shape):
+        do("sketch.create", plane="XY", name=name, offset=z)
+        do("sketch.line", points=outline(*shape), closed=True)
+        do("sketch.finish")
+    sketch("Outside", "-shell", "width+2*shell", "depth+2*shell", corner)
+    do("solid.extrude", sketch="Outside", distance="height+shell", body_name="Tub", name="Tub")
+    if lean:
+        sketch("Floor", "0 mm", "width-2*bevel_run", "depth-2*bevel_run", corner)
+        sketch("Above bevel", "bevel_rise", "width", "depth", corner)
+        do("solid.loft", sections=[{"sketch": "Floor"}, {"sketch": "Above bevel"}], operation="cut", targets=["Tub"], name="Bevel")
+        if tub["bevel_rise"] < tub["height"]:
+            do("solid.extrude", sketch="Above bevel", distance="height-bevel_rise", operation="cut", targets=["Tub"], name="Walls")
+    else:
+        sketch("Floor", "0 mm", "width", "depth", corner)
+        do("solid.extrude", sketch="Floor", distance="height", operation="cut", targets=["Tub"], name="Walls")
+    names = []
+    for name, at, size in holder_boxes(tub):
+        do("solid.box", corner=at, length=size[0], width=size[1], height=size[2], body_name=name, name=name, operation="new")
+        if name.endswith((".3", ".4")):  # the foot belongs to the fin above it
+            fin = f"{name[:-1]}{int(name[-1]) - 2}"
+            do("solid.combine", target=fin, tools=[name], operation="join")
+        else:
+            names.append(name)
+    for name in names if lean else []:
+        do("solid.combine", target=name, tools=["Tub"], operation="cut", keep_tools=True)
+    do("appearance.assign", bodies=["Tub"], color=TUB_COLOUR)
+    if names:
+        do("appearance.assign", bodies=names, color=HOLDER_COLOUR)
+    return {"commands": out}, names
+
+
+def expected_volume(tub):
+    """Shell volume from the section areas. The bevel's area is quadratic in z, so Simpson's rule is exact."""
+    area = lambda z: octagon_at(tub, z).area
+    rise = tub["bevel_rise"]
+    cavity = area(tub["height"]) * (tub["height"] - rise) + rise / 6 * (area(0) + 4 * area(rise / 2) + area(rise))
+    c = tub["corner"]
+    outside = (tub["width"] + 2 * SHELL) * (tub["depth"] + 2 * SHELL) - 2 * c * c
+    return outside * (tub["height"] + SHELL) - cavity
+
+
+def build(id, cli):
+    tub, d = BINS[id]["tub"], OUT / id
+    commands, names = script(tub)
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        (tmp / "script.json").write_text(json.dumps(commands))
+
+        def run(*args):
+            r = subprocess.run([cli, *map(str, args)], capture_output=True, text=True, timeout=300)
+            if r.returncode:
+                raise RuntimeError(f"{id}: {' '.join(map(str, args))}\n{r.stderr[-2000:]}{r.stdout[-1000:]}")
+            return r.stdout
+        run("run", tmp / "script.json", "--save", tmp / "model.sc", "--out", tmp / "model.step", "--out", tmp / "model.3mf", "--quiet")
+        report = json.loads(run("eval", tmp / "model.sc"))
+        bodies = {b["name"]: b for b in report["bodies"]}
+        volume, want = bodies["Tub"]["volume_mm3"], expected_volume(tub)
+        if abs(volume - want) > 1e-6 * want or len(bodies) != 1 + len(names) or not all(b["closed"] for b in bodies.values()):
+            raise RuntimeError(f"{id}: {len(bodies)} bodies, tub {volume:.1f} mm3, expected {1 + len(names)} and {want:.1f}")
+        meshes = {g.metadata.get("name", n): g for n, g in trimesh.load(tmp / "model.3mf").geometry.items()}
+        shutil.rmtree(d, ignore_errors=True)
+        d.mkdir(parents=True)
+        for ext in ("sc", "step"):
+            shutil.move(tmp / f"model.{ext}", d / f"{id}.{ext}")
+        meshes["Tub"].export(d / "tub.stl")
+        if names:
+            trimesh.util.concatenate([meshes[n] for n in names]).export(d / "holders.stl")
+    return f"{id:22} {len(names):2} holder parts   tub {volume / 1000:8.2f} cm3   (computed {want / 1000:8.2f})"
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    a.add_argument("bins", nargs="*", default=list(BINS))
+    a.add_argument("--solidcraft", default=os.environ.get("SOLIDCRAFT_CLI") or shutil.which("solidcraft-cli"))
+    args = a.parse_args()
+    if not args.solidcraft:
+        a.error("solidcraft-cli not found. Give --solidcraft PATH or set SOLIDCRAFT_CLI.")
+    with ThreadPoolExecutor(4) as pool:
+        for line in pool.map(lambda id: build(id, args.solidcraft), args.bins or list(BINS)):
+            print(line, flush=True)
+
+
+if __name__ == "__main__":
+    main()

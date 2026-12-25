@@ -1,0 +1,71 @@
+# Squeaky Cheese
+
+Designs 3D-printable inserts for Milwaukee Packout bins and drawers from photos of the objects they will hold. A person can work in the web page, and an AI agent can work through MCP tools. Both edit the same projects, and the page shows an agent's changes within about two seconds.
+
+## Run it
+
+```
+uv run squeaky-cheese
+```
+
+Open http://127.0.0.1:8420. Projects are saved in `./projects`; set `SQUEAKY_CHEESE_DATA` to use another folder. To upload photos from a phone on the same network, add `--host` with the LAN address of this computer. The server has no login, so do that only on a network you trust.
+
+The first trace downloads the SAM 2.1 outline model (about 180 MB, Apache-2.0). Tracing then runs on this computer.
+
+## Make an insert
+
+1. Pick a container in the catalog and choose **Design an insert**.
+2. Lay the objects on a sheet of Letter or A4 paper. Photograph them from straight above, from 60 cm or higher, with all four corners of the sheet in view.
+3. Add the photo, drag a box around each object, and enter its thickness. The paper sets the scale, and the thickness corrects for tall objects looking larger. A caliper reading of the length is optional and overrides the photo.
+4. Arrange the pockets. Red marks in **Checks** must be fixed before the insert can be exported.
+5. Print the **fit gauge** first. It is a ring 15 mm tall with the outside shape of the insert, including the notches for the separator holders. If it drops in and sits flat, print the insert.
+
+If the gauge does not fit, measure the container and enter the sizes under **Correct the interior**.
+
+## Connect an AI agent
+
+Start the server, then register its MCP address.
+
+- Claude Code reads `.mcp.json` in this folder and asks once for approval.
+- Antigravity (Gemini): `agy mcp add --type http squeaky-cheese http://127.0.0.1:8420/mcp`
+- Any other program can send JSON to `POST /api/<operation>`, with the same operations and arguments as the MCP tools.
+
+Agents receive a picture with most results, such as the traced outline on the photo or the plan of the insert, so that they can check their own work.
+
+## Accuracy
+
+- **Objects:** in simulated photos of objects 20 to 24 mm tall, taken from 45 to 52 cm, traced sizes were within 0.5 mm of the true size. Traces have not been compared with calipers on real objects. Check the first one. Sharp tips can lose 1 to 2 mm.
+- **Containers:** no dimension here was measured on a real Packout container. [docs/dimensions.md](docs/dimensions.md) explains the sources and how sure each group is.
+- **Prints:** no insert has been printed yet.
+
+## Catalog models
+
+`squeaky_cheese/catalog/<id>/` holds a SolidCraft model, a STEP file and STL meshes for each container. They are built from `squeaky_cheese/bins.json`:
+
+```
+SOLIDCRAFT_CLI=/path/to/solidcraft-cli uv run python -m squeaky_cheese.catalog
+```
+
+Run this after changing `bins.json`. The build stops if the volume of a model differs from the volume computed from its dimensions.
+
+## Tests
+
+```
+uv run pytest
+```
+
+The tests lower an insert into the SolidCraft model of every container and require zero overlap at each height. They also confirm that an insert which ignores the separator holders does collide.
+
+## Code
+
+| File | Purpose |
+|---|---|
+| `squeaky_cheese/bins.json` | Interior dimensions, separator holders and evidence for each container |
+| `squeaky_cheese/bins.py` | Free space in a container at any height |
+| `squeaky_cheese/photo.py` | Paper detection, outline tracing, correction for object height |
+| `squeaky_cheese/insert.py` | Pockets, insert solid, fit gauge, checks |
+| `squeaky_cheese/catalog.py` | SolidCraft model builder |
+| `squeaky_cheese/app.py` | Operations, MCP server, web server |
+| `squeaky_cheese/web/` | Web page. Bundles three.js and ET Book, both MIT licensed |
+
+This project is not made or endorsed by Milwaukee Tool.
