@@ -6,7 +6,7 @@ To design an insert, use the `squeaky-cheese` MCP tools (see README.md). The ser
 - Ask the person for each object's thickness. It sets the correction for camera height and the pocket depth.
 - Ask which printer and nozzle the person has, and set `printer` (a name from `list_printers`) and `nozzle` with `update_project`. For a printer that is not listed, set `bed` to the width, depth and height it can print. The defaults are 0.6 mm for bins, 0.8 mm for drawers, and a 256 × 256 × 250 mm bed.
 - An insert larger than the bed is made in parts that meet at the separator holders. Keep each object inside one part if it fits, or place its pocket squarely across the seam.
-- Export the `gauge` first and suggest printing it. No container dimension here has been measured on the real product. `docs/measure.md` has diagrams of the sizes to ask for.
+- Export the `gauge` first and suggest printing it. No container dimension here has been measured on the real product. `docs/measure.md` has diagrams of the sizes to ask for, and `python -m squeaky_cheese.kit` writes a printable measuring kit for people without calipers.
 
 To change the code:
 

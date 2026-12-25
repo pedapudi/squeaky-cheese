@@ -8,6 +8,31 @@ Send readings as letters with the name of the container, for example "4-drawer b
 
 An insert has a gap of 0.4 mm to the walls and to the holders. Readings taken with calipers should therefore be good to about 0.2 mm. A tape measure is good enough for the sizes too long for calipers, if it is read to the nearest 0.5 mm. Press the hook of the tape against the wall, because it slides by its own thickness.
 
+## Measuring without calipers
+
+A printed kit measures every size here except R. It has three sliding sticks and a card. Print it once with a 0.4 mm or 0.6 mm nozzle, flat on the bed and without supports:
+
+```
+uv run python -m squeaky_cheese.kit measuring-kit.3mf
+```
+
+Each stick is a pair of bars that belong together by length. Lay the two bars side by side with the ridge of one in the groove of the other. Slide them apart until both feet touch, pinch them together, lift the stick out and read it.
+
+![A stick between two holders, set to 88.6 mm](measure-stick.svg)
+
+| Stick | Range | Use it for |
+|---|---|---|
+| Short | 66 to 102 mm | C in the 4-drawer box, D, K, N, P, Q |
+| Middle | 108 to 186 mm | C in the other drawers, J, L, M across |
+| Long | 229 to 428 mm | A, B, F across, G across |
+
+- **F, G and M across.** Instead of how far one holder or housing stands out, measure the gap between two that face each other, near their tops. The difference to the size from wall to wall is twice the projection. Report these as "F across", "G across" and "M across".
+- **E.** Hold the card flat against the wall and push its slot down over a holder until it stops. Read the scale at the top of the holder.
+- **H.** Stand the card on the floor over a strip. The smallest notch that fits over it gives the height. The notches grow by 0.5 mm, and every second one has a number.
+- **Check the kit.** Set the short stick to the length of a bank card, which is 85.6 mm. If it reads something else, report that number with the readings. An insert printed in the same plastic shrinks by the same proportion, so a small difference does not spoil its fit.
+
+Hold a stick square to the walls. A tilted stick reads too much, so take the smallest reading of a few.
+
 ## Drawers
 
 Take the drawer out or open it fully, and remove the separators.
@@ -29,6 +54,12 @@ The 2-drawer box and the multi-depth box have the same layout as the 3-drawer bo
 | G | How far a slide housing stands out from the side wall | Depth rod, near the top of the housing | Room lost at the sides |
 | H | Low strips on the floor, or none | Large jaws or depth rod for the height, and a photo from above | Recesses under the insert |
 
+## 1-drawer box
+
+The box without wheels (48-22-8441) has no model yet. Milwaukee gives its drawer as 16.5 × 13 × 10.25 in, rounded. A model needs A and B, and a photo from above for the holders and the other parts that stand out from the walls. Remove the dividers for the photo and lay a sheet of letter or A4 paper flat on the floor, because the paper gives the scale.
+
+The rolling 1-drawer box (48-22-8420) is not supported.
+
 ## Deep organizer
 
 ![Deep organizer with the sizes J to M](measure-deep-organizer.svg)
@@ -40,9 +71,11 @@ The 2-drawer box and the multi-depth box have the same layout as the 3-drawer bo
 | L | Gap between two holders | Small jaws, near the rim | Position of the notches |
 | M | How far a holder stands out from the wall | Depth rod, near the rim | Depth of the notches |
 
-## Small bin
+## Small bins
 
 ![Small bin with the sizes N to R](measure-small-bin.svg)
+
+The bins of the full-height organizer take the same letters. Their models have no separator holders, because no source shows them, so N, P and Q are needed for both kinds. The half-width organizers use the same bins as the full-width ones.
 
 | | Size | How to take it | What it decides |
 |---|---|---|---|

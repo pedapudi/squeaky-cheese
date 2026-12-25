@@ -22,7 +22,7 @@ The first trace downloads the SAM 2.1 outline model (about 180 MB, Apache-2.0). 
 4. Arrange the pockets. Problems marked red under **Checks** prevent export until they are fixed.
 5. Print the **fit gauge** first. It is a ring 15 mm tall with the outside shape of the insert, including the notches for the separator holders. For an insert in several parts, the gauge has the same parts. If it drops in and sits flat, print the insert.
 
-If the gauge does not fit, [measure the container](docs/measure.md) and enter the sizes under **Correct the interior**.
+If the gauge does not fit, [measure the container](docs/measure.md), with calipers or with a printed measuring kit, and enter the sizes under **Correct the interior**.
 
 ## Print and use the insert
 

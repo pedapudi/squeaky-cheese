@@ -5,6 +5,7 @@ differs from the printed value shows which entry in bins.json to correct.
 """
 from pathlib import Path
 
+from . import kit
 from .bins import BINS, bevel_inset, octagon_at
 
 DOCS = Path(__file__).parent.parent / "docs"
@@ -206,12 +207,42 @@ def methods(title):
     return page(W, H, title, out)
 
 
+def outline(solid, z, at, fill):
+    """The cut through a solid at height z, drawn with its holes open."""
+    path = "".join("M" + "L".join("%.1f %.1f" % at(*p) for p in ring) + "Z" for ring in solid.slice(z).to_polygons())
+    return f'<path d="{path}" fill="{fill}" fill-rule="evenodd" stroke="{INK}" stroke-width="1.2"/>'
+
+
+def reading(title):
+    """A stick between two holders, set to a size that shows how the vernier is read."""
+    s, length, size, W, H = 9.4, 62, 88.6, 1080, 650
+    at = lambda x, y: (125 + s * x, 385 - s * y)
+    out = "".join(rect(x, 136, 60, 275, RED, f'stroke="{INK}" stroke-width="2"') for x in (at(0, 0)[0] - 60, at(size, 0)[0]))
+    lower, upper = kit.bars(length, size)
+    for bar, fill in ((upper, "#fff"), (lower, WALL)):  # the lower bar last, because it covers the ridge of the upper one
+        out += outline(bar, 2, at, INK) + outline(bar, kit.THICK - kit.DEEP / 2, at, fill)
+    lines, marks = dict(kit.lines(length, size)), dict(kit.marks(length))
+    below = max(n for n, x in marks.items() if x <= lines[0])
+    step = min(lines, key=lambda k: min(abs(lines[k] - x) for x in marks.values()))
+    for letter, x, y, foot, way in (("1", marks[below], kit.BAR - 3, 455, -1), ("2", lines[step], kit.BAR + 3.2, 85, 1)):
+        px, py = at(x, y)
+        out += line(px, foot + way * 20, px, py, "e") + tag(letter, px, foot)
+    y = 525
+    for row in (f"1. The mark just left of the 0 on the upper bar: {below}. The marks are 2 mm apart, and every fifth one is long.",
+                f"2. The upper line that meets a mark below it best: line {step} after the 0. Each line counts 0.2 mm, which makes {step * 0.2:.1f}.",
+                f"The sum is the size: {below} + {step * 0.2:.1f} = {below + step * 0.2:.1f} mm."):
+        out += text(60, y, row, 19, "start")
+        y += 40
+    return page(W, H, title, out)
+
+
 def drawings():
     return {"measure-drawer": drawer("drawer-3", "Drawer of the 3-drawer box, from above"),
             "measure-drawer-4": drawer("drawer-4", "Drawer of the 4-drawer box, from above"),
             "measure-deep-organizer": deep("Deep organizer, from above"),
             "measure-small-bin": small("Small bin of the low-profile organizer"),
-            "measure-calipers": methods("How to take the readings")}
+            "measure-calipers": methods("How to take the readings"),
+            "measure-stick": reading("How to read a printed measuring stick")}
 
 
 def main():
