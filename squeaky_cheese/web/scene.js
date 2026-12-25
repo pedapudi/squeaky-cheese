@@ -77,12 +77,12 @@ export class Figure {
   // Width, depth and height, each beside the edge it measures. An edge seen end on gets no label.
   dimensions(g, dpr, at) {
     const [w, d, h] = this.size.map(v => v), num = v => String(+v.toFixed(1)); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.font = '16px "ET Book",Palatino,Georgia,serif'; g.fillStyle = INK; g.textBaseline = 'middle'; g.strokeStyle = PAPER; g.lineWidth = 5; g.lineJoin = 'round';
-    const O = at(0, 0, h / 2), put = (a, b, text) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < 26) return; const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; let n = [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; if ((m[0] - O[0]) * n[0] + (m[1] - O[1]) * n[1] < 0) n = [-n[0], -n[1]];
+    const O = at(0, 0, h / 2), put = (a, b, size) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < .35 * size * this.k) return; const text = num(size); const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; let n = [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; if ((m[0] - O[0]) * n[0] + (m[1] - O[1]) * n[1] < 0) n = [-n[0], -n[1]];
       g.textAlign = n[0] > .35 ? 'left' : n[0] < -.35 ? 'right' : 'center'; const x = m[0] + n[0] * 13, y = m[1] + n[1] * 18; g.strokeText(text, x, y); g.fillText(text, x, y); };
     const low = (p, q) => p[0][1] + p[1][1] > q[0][1] + q[1][1] ? p : q, flat = Math.sin(this.view.el) < .05;
-    put(...low([at(-w / 2, -d / 2, 0), at(w / 2, -d / 2, 0)], [at(-w / 2, d / 2, 0), at(w / 2, d / 2, 0)]), num(w));
-    if (!flat || Math.abs(Math.sin(this.view.az)) > .5) put(...low([at(w / 2, -d / 2, 0), at(w / 2, d / 2, 0)], [at(-w / 2, -d / 2, 0), at(-w / 2, d / 2, 0)]), num(d));
-    const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => [at(x * w / 2, y * d / 2, 0), at(x * w / 2, y * d / 2, h)]); put(...corners.reduce((a, b) => b[0][0] > a[0][0] + .5 ? b : a), num(h));
+    put(...low([at(-w / 2, -d / 2, 0), at(w / 2, -d / 2, 0)], [at(-w / 2, d / 2, 0), at(w / 2, d / 2, 0)]), w);
+    if (!flat || Math.abs(Math.sin(this.view.az)) > .5) put(...low([at(w / 2, -d / 2, 0), at(w / 2, d / 2, 0)], [at(-w / 2, -d / 2, 0), at(-w / 2, d / 2, 0)]), d);
+    const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => [at(x * w / 2, y * d / 2, 0), at(x * w / 2, y * d / 2, h)]); put(...corners.reduce((a, b) => b[0][0] > a[0][0] + .5 ? b : a), h);
   }
   dispose() { this.view.figures.delete(this); }
 }

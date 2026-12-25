@@ -7,10 +7,10 @@ export const el = (tag, attrs, parent) => { const e = document.createElementNS('
 
 // Flat colour fields, one per family. A pocket is drawn in `cut` with contour lines in the field's colour.
 export const FAMILIES = {
-  'Organizer bins': {field:'#f7b500', on:'#111', cut:'#111', scale:1.15, note:'The loose bins that come inside the organizers. The first inserts were designed for these.'},
-  'Drawers': {field:'#1546b0', on:'#fffdf5', cut:'#111', scale:.54, note:'One drawer each. The separators slide between paired fins on all four walls.'},
-  'Organizers': {field:'#00734f', on:'#fffdf5', cut:'#111', scale:.54, note:'The cases themselves, with the loose bins taken out.'},
-  'Tool boxes': {field:'#111', on:'#fffdf5', cut:'#fffdf5', scale:.285, note:'Large interiors. Only rounded sizes are published, so measure before printing.'},
+  'Organizer bins': {field:'#f7b500', on:'#111', cut:'#111', scale:1.15, note:'Removable bins that come with the organizers.'},
+  'Drawers': {field:'#1546b0', on:'#fffdf5', cut:'#111', scale:.54, byHeight:true, note:'One drawer from each drawer box, grouped by the height from floor to rim.'},
+  'Organizers': {field:'#00734f', on:'#fffdf5', cut:'#111', scale:.54, note:'Organizers with the removable bins taken out.'},
+  'Tool boxes': {field:'#111', on:'#fffdf5', cut:'#fffdf5', scale:.285, note:'Tool boxes, the tool case, the rolling chest and the crate.'},
 };
 export const RED = '#dd2a1b', INK = '#111', PAPER = '#fffdf5';
 // A jagged burst with a word in it, centred on 0,0 and about 200 wide.

@@ -140,7 +140,7 @@ def list_bins() -> list:
     """Containers an insert can be made for: interior dimensions, separator holders, and the evidence for each.
 
     confidence, best first: cross-checked (independent sources agree), photo-measured (holder positions solved from
-    a catalog photo, about 3 mm), estimated (partly carried over from a similar container), published (rounded sizes only)."""
+    a catalog photo, about 3 mm), estimated (some sizes assumed equal to a similar container), published (rounded sizes only)."""
     return list(BINS.values())
 
 

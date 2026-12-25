@@ -97,9 +97,9 @@ def to_trimesh(solid):
 
 
 NOTES = {
-    "photo-measured": "The separator holders of this container were measured from a catalog photo, good to about 3 mm. Print the gauge first.",
-    "estimated": "Some dimensions of this container are carried over from a similar one. Measure it, or print the gauge first.",
-    "published": "Only rounded sizes at the rim are published for this container, and the floor is usually narrower. Measure it, or print the gauge first."}
+    "photo-measured": "The positions of the separator holders were measured on a catalog photo and may be off by about 3 mm. Print the fit gauge before the insert.",
+    "estimated": "Some dimensions of this container are assumed to equal those of a similar one. Measure the container, or print the fit gauge before the insert.",
+    "published": "Only rounded sizes are published for this container, and its floor may be narrower than its rim. Measure the container, or print the fit gauge before the insert."}
 
 
 def check(project, tub):
@@ -135,7 +135,7 @@ def check(project, tub):
             elif top > tub["insert_height"] and top > H:
                 say("warning", f"{item['name']}: its top is at {top:.1f} mm. Lid clearance above {tub['insert_height']:.1f} mm is unmeasured.", item)
             if item["depth"] >= item["thickness"] and not item["finger"]:
-                say("warning", f"{item['name']}: sits fully below the surface. Give it a finger slot, or a shallower pocket so it can be gripped.", item)
+                say("warning", f"{item['name']}: is fully below the surface and cannot be gripped. Add a finger slot or make the pocket shallower.", item)
     x0, y0, x1, y1 = octagon_at(tub, H, project["fit"]).bounds
     if max(x1 - x0, y1 - y0) > BED:
         say("warning", f"The insert is {x1 - x0:.0f} x {y1 - y0:.0f} mm, larger than a {BED} mm print bed. Cut it into parts in the slicer.")

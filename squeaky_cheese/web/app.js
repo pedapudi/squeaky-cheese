@@ -51,12 +51,12 @@ function draw() {
   const none = tab === 'photo' && !P.photos.length;
   $('#empty').textContent = 'Add a photo of your objects lying on a sheet of paper.'; $('#empty').hidden = !none;
   $('#plan').toggleAttribute('hidden', tab !== 'plan'); $('#photo').toggleAttribute('hidden', tab !== 'photo' || none); $('#solid').hidden = tab !== 'solid';
-  $('#hint').textContent = none ? '' : {plan:'Drag to move, use the round handle to turn. Each line inside a pocket is 5 mm of depth.', solid:'Drag to turn, scroll to zoom.',
-    photo:{box:'Drag a box around one object to trace it.', yes:'Click parts of the object that the outline missed.', no:'Click places that are not the object.', corners:'Drag the four handles onto the paper corners.'}[mode]}[tab];
+  $('#hint').textContent = none ? '' : {plan:'Drag a pocket to move it. Drag its round handle to turn it. Each line inside a pocket marks 5 mm of depth.', solid:'Drag to turn the model. Scroll to zoom.',
+    photo:{box:'Drag a box around one object to trace it.', yes:'Click a part of the object that the outline leaves out.', no:'Click a part of the outline that is not the object.', corners:'Drag the four handles onto the paper corners.'}[mode]}[tab];
   $('#tools').replaceChildren();
   $('#photos').innerHTML = P.photos.map(p => `<button data-photo="${p.id}" aria-current="${p.id === photoId}"><span>Photo ${p.id.slice(1)}</span><small>${p.calibration ? (p.camera_height ? `camera ${p.camera_height / 10 | 0} cm up` : 'no paper') : 'needs corners'}</small></button>`).join('');
   const k = 84 / Math.max(1, ...P.items.map(i => size(i)[0]));  // silhouettes share one scale, so they compare
-  $('#items').innerHTML = P.items.map(i => { const [l, w] = size(i); return `<button data-item="${i.id}" aria-current="${i.id === sel}"><span>${esc(i.name)}</span><small>${mm(l)} × ${mm(w)}, ${mm(i.depth)} deep</small><svg width="84" height="${Math.min(46, w * k + 2)}" viewBox="-42 ${-w * k / 2 - 1} 84 ${w * k + 2}"><path transform="scale(${k} ${-k})" d="${path([i.outline])}"/></svg></button>`; }).join('') || '<p class="note">Trace a photo, or add by size.</p>';
+  $('#items').innerHTML = P.items.map(i => { const [l, w] = size(i); return `<button data-item="${i.id}" aria-current="${i.id === sel}"><span>${esc(i.name)}</span><small>${mm(l)} × ${mm(w)}, ${mm(i.depth)} deep</small><svg width="84" height="${Math.min(46, w * k + 2)}" viewBox="-42 ${-w * k / 2 - 1} 84 ${w * k + 2}"><path transform="scale(${k} ${-k})" d="${path([i.outline])}"/></svg></button>`; }).join('') || '<p class="note">Trace objects in a photo, or add them by size.</p>';
   const rank = {error:0, warning:1};
   $('#issues').innerHTML = [...P.issues].sort((a, b) => rank[a.level] - rank[b.level]).map(i => `<div class="issue ${i.level}"><span>${esc(i.message)}</span></div>`).join('') || `<div class="issue ok"><span>${P.items.length ? 'Ready to print.' : 'No problems.'}</span></div>`;
   inspector(); bin(); if (!none) ({plan, photo, solid})[tab]();
@@ -70,16 +70,16 @@ function inspector() {
   const t = i.trace || {};
   box.innerHTML = `<h3>Item</h3><label>Name<input data-key="name" value="${esc(i.name)}"></label>${field('Pocket depth', 'depth', i.depth)}${i.thickness ? field('Object thickness', 'thickness', i.thickness) : ''}${field('Clearance', 'clearance', i.clearance, 0.1)}
     <label>Finger slot<input type="checkbox" data-key="finger" ${i.finger ? 'checked' : ''}></label>${field('X', 'x', i.x)}${field('Y', 'y', i.y)}${field('Angle', 'angle', i.angle, 5)}
-    ${t.traced_length ? `<p class="note">Photo measured ${t.traced_length} × ${t.traced_width} mm. Compare with calipers.</p>` : ''}${t.warning ? `<div class="issue warning"><span>${esc(t.warning)}</span></div>` : ''}
+    ${t.traced_length ? `<p class="note">The size from the photo is ${t.traced_length} × ${t.traced_width} mm. Check it with calipers.</p>` : ''}${t.warning ? `<div class="issue warning"><span>${esc(t.warning)}</span></div>` : ''}
     <div class="row">${i.photo ? '<button data-act="retrace">Trace again</button>' : ''}<button data-act="remove">Remove</button></div>`;
 }
 let binOpen = false;
 function bin() {
   const b = binOf(), t = P.tub, held = b.tub.ribs.length + b.tub.blocks.length; if ($('#bin').contains(document.activeElement)) return;
-  $('#bin').innerHTML = `<h3>${esc(b.name)}</h3><p class="note">${{'cross-checked':'Interior cross-checked against several models. Not measured by you.', 'photo-measured':'Holders measured from a catalog photo.', estimated:'Partly carried over from a similar container.', published:'Only rounded sizes are published.', measured:'Uses your measurements.'}[P.confidence]} <a href="#/bin/${b.id}">Dimensions and sources</a></p>` +
+  $('#bin').innerHTML = `<h3>${esc(b.name)}</h3><p class="note">${{'cross-checked':'The main dimensions agree across three published designs.', 'photo-measured':'The separator holders were measured on a catalog photo.', estimated:'Some dimensions are assumed to equal those of a similar container.', published:'Milwaukee publishes the width, depth and height, rounded to 0.1 in.', measured:'The dimensions are your measurements.'}[P.confidence]} <a href="#/bin/${b.id}">Dimensions and sources</a></p>` +
     field('Insert height', 'height', P.height) + field('Gap to bin, per side', 'fit', P.fit, 0.1) +
     `<details ${binOpen ? 'open' : ''}><summary>Correct the interior</summary>${field('Width at the rim', 'width', t.width)}${field('Depth at the rim', 'depth', t.depth)}${field('Floor to rim', 'bin_height', t.height)}${field('Corner clip leg', 'corner', t.corner)}${field('Lean at floor, per side', 'bevel_run', t.bevel_run)}${field('Lean starts at height', 'bevel_rise', t.bevel_rise)}
-    ${held ? `<label>Separator holders<input type="checkbox" data-key="ribs" ${t.ribs.length ? 'checked' : ''}></label>` : ''}<p class="note">Lean: how far the wall comes in between that height and the floor.</p></details>`;
+    ${held ? `<label>Separator holders<input type="checkbox" data-key="ribs" ${t.ribs.length ? 'checked' : ''}></label>` : ''}<p class="note">The walls lean in towards the floor. Enter how much narrower the floor is on each side, and the height at which the lean starts.</p></details>`;
   $('#bin details').ontoggle = e => binOpen = e.target.open;
 }
 const read = e => e.type === 'checkbox' ? e.checked : e.type === 'number' ? (e.value === '' ? undefined : +e.value) : e.value;
@@ -168,7 +168,7 @@ const refine = () => { const i = P.items.find(i => i.id === sel); change('trace'
 async function ask(box, replace) {
   const i = P.items.find(i => i.id === replace), none = P.photos.find(p => p.id === photoId).calibration?.paper === 'none', v = await form(replace ? 'Trace again' : box ? 'Trace this object' : 'Trace everything on the paper', [
     ['name', 'Name', 'text', i?.name ?? ''], ['thickness', 'Thickness, mm', 'number', i?.thickness ?? '', true], ['profile', 'Cross-section', {flat:'Flat sides', round:'Round, lying down'}, i?.profile], ...(box || replace || none ? [['length', 'Length, mm', 'number', i?.measured?.length ?? '', none], ['width', 'Width, mm', 'number', i?.measured?.width ?? '']] : [])],
-    'Thickness is how tall the object stands off the paper. Tall objects look larger in a photo, and this corrects for it. ' + (none ? 'Without paper, length sets the scale.' : box || replace ? 'Length and width are optional caliper readings. They override the photo.' : 'It applies to every object found.'), 'Trace');
+    'Thickness is the height of the object above the paper. It corrects the traced size, because tall objects look larger in a photo. ' + (none ? 'Without paper in the photo, the length sets the scale.' : box || replace ? 'Length and width are optional. Caliper readings entered here replace the sizes from the photo.' : 'The thickness applies to every object found.'), 'Trace');
   if (!v) return; pts = {yes:[], no:[]}; if (!v.name) delete v.name;
   const r = await change('trace', {photo_id:photoId, ...v, ...(box && {box}), ...(replace && {replace})}, 'Tracing… The first trace also downloads the 180 MB outline model.'); if (r) { sel = r.traced[0].id; draw(); }
 }
@@ -189,7 +189,7 @@ function form(title, fields, note, action) {
   d.returnValue = ''; d.showModal();
   return new Promise(done => d.onclose = () => { if (d.returnValue !== 'ok') return done(null); const v = {}; for (const [k,, t] of fields) { const x = d.querySelector(`[name=${k}]`).value; if (t !== 'number') v[k] = x; else if (x !== '') v[k] = +x; } done(v); });
 }
-async function create(bin) { const v = await form('New insert', [['name', 'Name', 'text', '', true], ['bin', 'Goes in', Object.fromEntries(C.bins.map(b => [b.id, b.name])), bin]], 'The low-profile bins are known best. For the others, print the fit gauge first.', 'Create'); if (v) location.hash = (await op('create_project', v)).id; }
+async function create(bin) { const v = await form('New insert', [['name', 'Name', 'text', '', true], ['bin', 'Goes in', Object.fromEntries(C.bins.map(b => [b.id, b.name])), bin]], 'Dimensions are most reliable for the low-profile bins. For other containers, print the fit gauge before the insert.', 'Create'); if (v) location.hash = (await op('create_project', v)).id; }
 $('#new').onclick = () => create();
 $('#projects').onchange = e => location.hash = e.target.value || '/catalog';
 $('#upload').onclick = () => $('#file').click();

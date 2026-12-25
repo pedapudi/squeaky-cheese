@@ -2,7 +2,7 @@
 
 Designs 3D-printable inserts for Milwaukee Packout bins and drawers from photos of the objects they will hold. A person can work in the web page, and an AI agent can work through MCP tools. Both edit the same projects, and the page shows an agent's changes within about two seconds.
 
-The container catalog is online in 3D: https://pedapudi.github.io/squeaky-cheese/. The designer runs on your own computer.
+The [3D catalog](https://pedapudi.github.io/squeaky-cheese/) shows the inside of 20 containers, with dimensions and CAD files. To design an insert, run the program on your own computer.
 
 ## Run it
 
@@ -17,9 +17,9 @@ The first trace downloads the SAM 2.1 outline model (about 180 MB, Apache-2.0). 
 ## Make an insert
 
 1. Pick a container in the catalog and choose **Design an insert**.
-2. Lay the objects on a sheet of Letter or A4 paper. Photograph them from straight above, from 60 cm or higher, with all four corners of the sheet in view.
-3. Add the photo, drag a box around each object, and enter its thickness. The paper sets the scale, and the thickness corrects for tall objects looking larger. A caliper reading of the length is optional and overrides the photo.
-4. Arrange the pockets. Red marks in **Checks** must be fixed before the insert can be exported.
+2. Lay the objects on a sheet of Letter or A4 paper. Photograph them from directly above, at least 60 cm away, with all four corners of the sheet in view.
+3. Add the photo, drag a box around each object, and enter its thickness. The paper sets the scale. The thickness corrects the traced size, because tall objects look larger in a photo. If you also enter a caliper reading of the length, it replaces the size from the photo.
+4. Arrange the pockets. Problems marked red under **Checks** prevent export until they are fixed.
 5. Print the **fit gauge** first. It is a ring 15 mm tall with the outside shape of the insert, including the notches for the separator holders. If it drops in and sits flat, print the insert.
 
 If the gauge does not fit, measure the container and enter the sizes under **Correct the interior**.
@@ -36,8 +36,8 @@ Agents receive a picture with most results, such as the traced outline on the ph
 
 ## Accuracy
 
-- **Objects:** in simulated photos of objects 20 to 24 mm tall, taken from 45 to 52 cm, traced sizes were within 0.5 mm of the true size. Traces have not been compared with calipers on real objects. Check the first one. Sharp tips can lose 1 to 2 mm.
-- **Containers:** no dimension here was measured on a real Packout container. [docs/dimensions.md](docs/dimensions.md) explains the sources and how sure each group is.
+- **Objects:** in simulated photos of objects 20 to 24 mm tall, taken from 45 to 52 cm, traced sizes were within 0.5 mm of the true size. Traces of real objects have not been compared with caliper readings, so measure your first object and compare. A trace can cut 1 to 2 mm off a sharp tip.
+- **Containers:** no dimension here was measured on a real Packout container. [docs/dimensions.md](docs/dimensions.md) lists the sources and the expected error for each group of containers.
 - **Prints:** no insert has been printed yet.
 
 ## Catalog models
@@ -64,7 +64,7 @@ This writes the 3D catalog as a static web site. The insert designer is left out
 uv run pytest
 ```
 
-The tests lower an insert into the SolidCraft model of every container and require zero overlap at each height. They also confirm that an insert which ignores the separator holders does collide.
+The tests lower an insert into the SolidCraft model of every container and require zero overlap at each height. They also check that an insert without notches collides with the separator holders.
 
 ## Code
 
@@ -79,4 +79,4 @@ The tests lower an insert into the SolidCraft model of every container and requi
 | `squeaky_cheese/site.py` | Static copy of the catalog for GitHub Pages |
 | `squeaky_cheese/web/` | Web page. Bundles three.js and ET Book (MIT) and Bangers (OFL) |
 
-This project is not made or endorsed by Milwaukee Tool.
+Squeaky Cheese is not affiliated with Milwaukee Tool.

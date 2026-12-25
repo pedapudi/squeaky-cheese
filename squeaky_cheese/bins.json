@@ -96,16 +96,16 @@
    },
    "evidence": [
     {
-     "what": "Between walls",
+     "what": "Width between walls",
      "use": 88,
-     "note": "Just above the floor bevel.",
+     "note": "Measured just above the bevel at the floor.",
      "readings": [
       {
-       "from": "electronsmith bin",
+       "from": "electronsmith bin model",
        "value": 90
       },
       {
-       "from": "pcon bin",
+       "from": "pcon bin model",
        "value": 88
       },
       {
@@ -116,16 +116,16 @@
      ]
     },
     {
-     "what": "Floor to rim",
+     "what": "Height, floor to rim",
      "use": 43,
-     "note": "Two replica bins agree. Milwaukee gives 45.7 outside.",
+     "note": "Milwaukee gives an outside height of 45.7 mm.",
      "readings": [
       {
-       "from": "electronsmith bin",
+       "from": "electronsmith bin model",
        "value": 43
       },
       {
-       "from": "pcon bin",
+       "from": "pcon bin model",
        "value": 43
       }
      ]
@@ -133,14 +133,14 @@
     {
      "what": "Floor width",
      "use": 76,
-     "note": "The bevel runs round the whole floor, so a block with square lower edges would sit on it.",
+     "note": "A bevel runs around the edge of the floor. An insert wider than the flat part would rest on the bevel.",
      "readings": [
       {
-       "from": "electronsmith bin",
+       "from": "electronsmith bin model",
        "value": 78
       },
       {
-       "from": "pcon bin",
+       "from": "pcon bin model",
        "value": 76
       },
       {
@@ -153,14 +153,14 @@
     {
      "what": "Bevel height",
      "use": 10,
-     "note": "Taller than any source, which keeps the insert off the bevel.",
+     "note": "Set above every source value, so that the insert does not touch the bevel.",
      "readings": [
       {
-       "from": "electronsmith bin",
+       "from": "electronsmith bin model",
        "value": 6
       },
       {
-       "from": "pcon bin",
+       "from": "pcon bin model",
        "value": 9
       },
       {
@@ -170,16 +170,16 @@
      ]
     },
     {
-     "what": "Corner clip",
+     "what": "Corner cut",
      "use": 12,
-     "note": "Leg of the 45 degree corner. Above a small ledge near the rim the clip gets smaller, which does not obstruct an insert.",
+     "note": "Length cut from each wall by the 45 degree corner.",
      "readings": [
       {
-       "from": "electronsmith bin",
+       "from": "electronsmith bin model",
        "value": 7.7
       },
       {
-       "from": "pcon bin",
+       "from": "pcon bin model",
        "value": 9.5
       },
       {
@@ -189,12 +189,12 @@
      ]
     },
     {
-     "what": "Holder reach",
+     "what": "Holder projection",
      "use": 4,
-     "note": "The only estimated size. The catalog photo suggests 2 to 3; the HumanCrafted insert keeps a 6.3 V clear.",
+     "note": "How far the holder stands out from the wall. This is an estimate: the photo suggests 2 to 3 mm, and the HumanCrafted insert has notches 6.3 mm deep.",
      "readings": [
       {
-       "from": "Catalog photo",
+       "from": "Milwaukee catalog photo",
        "value": 2.5
       },
       {
@@ -206,10 +206,10 @@
     {
      "what": "Holder width",
      "use": 12,
-     "note": "Two fins with a slot between them, and a foot that runs down the bevel to the floor.",
+     "note": "A holder is two fins with a slot between them for the separator. Its foot runs down the bevel to the floor.",
      "readings": [
       {
-       "from": "Catalog photo",
+       "from": "Milwaukee catalog photo",
        "value": 10.5
       },
       {
@@ -221,7 +221,7 @@
     {
      "what": "Insert height",
      "use": 34.3,
-     "note": "Known to close under the lid. The real limit is between this and the rim and is unmeasured.",
+     "note": "An insert of this height fits under the closed lid. A taller one may also fit.",
      "readings": [
       {
        "from": "HumanCrafted insert",
@@ -231,7 +231,7 @@
      ]
     }
    ],
-   "holders": "One pair in the middle of each wall. The photo shows two of the four walls; the others are taken to match."
+   "holders": "One separator holder stands in the middle of each wall. The catalog photo shows two of the walls, and the other two are assumed to match."
   },
   {
    "id": "low-profile-large",
@@ -303,14 +303,14 @@
     {
      "what": "Length between walls",
      "use": 188,
-     "note": "Just above the floor bevel.",
+     "note": "Measured just above the bevel at the floor.",
      "readings": [
       {
-       "from": "electronsmith bin",
+       "from": "electronsmith bin model",
        "value": 190
       },
       {
-       "from": "pcon bin",
+       "from": "pcon bin model",
        "value": 188
       },
       {
@@ -321,9 +321,9 @@
      ]
     },
     {
-     "what": "Holder position",
+     "what": "Holder position, long walls",
      "use": 32.2,
-     "note": "Either side of centre. The HumanCrafted set is split where the holders stand.",
+     "note": "Distance from the centre of the wall. The HumanCrafted insert is divided at the holders.",
      "readings": [
       {
        "from": "HumanCrafted insert",
@@ -332,16 +332,16 @@
      ]
     },
     {
-     "what": "Floor to rim",
+     "what": "Height, floor to rim",
      "use": 43,
-     "note": "Two replica bins agree. Milwaukee gives 45.7 outside.",
+     "note": "Milwaukee gives an outside height of 45.7 mm.",
      "readings": [
       {
-       "from": "electronsmith bin",
+       "from": "electronsmith bin model",
        "value": 43
       },
       {
-       "from": "pcon bin",
+       "from": "pcon bin model",
        "value": 43
       }
      ]
@@ -349,14 +349,14 @@
     {
      "what": "Floor width",
      "use": 76,
-     "note": "The bevel runs round the whole floor, so a block with square lower edges would sit on it.",
+     "note": "A bevel runs around the edge of the floor. An insert wider than the flat part would rest on the bevel.",
      "readings": [
       {
-       "from": "electronsmith bin",
+       "from": "electronsmith bin model",
        "value": 78
       },
       {
-       "from": "pcon bin",
+       "from": "pcon bin model",
        "value": 76
       },
       {
@@ -369,14 +369,14 @@
     {
      "what": "Bevel height",
      "use": 10,
-     "note": "Taller than any source, which keeps the insert off the bevel.",
+     "note": "Set above every source value, so that the insert does not touch the bevel.",
      "readings": [
       {
-       "from": "electronsmith bin",
+       "from": "electronsmith bin model",
        "value": 6
       },
       {
-       "from": "pcon bin",
+       "from": "pcon bin model",
        "value": 9
       },
       {
@@ -386,16 +386,16 @@
      ]
     },
     {
-     "what": "Corner clip",
+     "what": "Corner cut",
      "use": 12,
-     "note": "Leg of the 45 degree corner. Above a small ledge near the rim the clip gets smaller, which does not obstruct an insert.",
+     "note": "Length cut from each wall by the 45 degree corner.",
      "readings": [
       {
-       "from": "electronsmith bin",
+       "from": "electronsmith bin model",
        "value": 7.7
       },
       {
-       "from": "pcon bin",
+       "from": "pcon bin model",
        "value": 9.5
       },
       {
@@ -405,12 +405,12 @@
      ]
     },
     {
-     "what": "Holder reach",
+     "what": "Holder projection",
      "use": 4,
-     "note": "The only estimated size. The catalog photo suggests 2 to 3; the HumanCrafted insert keeps a 6.3 V clear.",
+     "note": "How far the holder stands out from the wall. This is an estimate: the photo suggests 2 to 3 mm, and the HumanCrafted insert has notches 6.3 mm deep.",
      "readings": [
       {
-       "from": "Catalog photo",
+       "from": "Milwaukee catalog photo",
        "value": 2.5
       },
       {
@@ -422,10 +422,10 @@
     {
      "what": "Holder width",
      "use": 12,
-     "note": "Two fins with a slot between them, and a foot that runs down the bevel to the floor.",
+     "note": "A holder is two fins with a slot between them for the separator. Its foot runs down the bevel to the floor.",
      "readings": [
       {
-       "from": "Catalog photo",
+       "from": "Milwaukee catalog photo",
        "value": 10.5
       },
       {
@@ -437,7 +437,7 @@
     {
      "what": "Insert height",
      "use": 34.3,
-     "note": "Known to close under the lid. The real limit is between this and the rim and is unmeasured.",
+     "note": "An insert of this height fits under the closed lid. A taller one may also fit.",
      "readings": [
       {
        "from": "HumanCrafted insert",
@@ -447,7 +447,7 @@
      ]
     }
    ],
-   "holders": "Two pairs on each long wall, none on the short walls."
+   "holders": "Two separator holders stand on each long wall. The short walls have none."
   },
   {
    "id": "organizer-small",
@@ -476,29 +476,29 @@
    },
    "evidence": [
     {
-     "what": "Between walls",
+     "what": "Width between walls",
      "use": 88,
-     "note": "Assumed equal to the low-profile bin, which shares the 4 inch rim. The walls of this bin taper, so its floor may be narrower. Measure at the floor.",
+     "note": "Assumed equal to the low-profile bin, which has the same outside width. The walls of this bin taper, so the floor may be narrower.",
      "readings": [
       {
-       "from": "Outside, catalog",
+       "from": "Milwaukee catalog, outside size",
        "value": 101.6
       }
      ]
     },
     {
-     "what": "Floor to rim",
+     "what": "Height, floor to rim",
      "use": 96,
-     "note": "Outside height less a 3 mm floor.",
+     "note": "Outside height minus an assumed floor thickness of 3 mm.",
      "readings": [
       {
-       "from": "Outside, catalog",
+       "from": "Milwaukee catalog, outside size",
        "value": 99.1
       }
      ]
     }
    ],
-   "holders": "None visible in the catalog photo."
+   "holders": "The catalog photo shows no separator holders."
   },
   {
    "id": "organizer-large",
@@ -527,29 +527,29 @@
    },
    "evidence": [
     {
-     "what": "Between walls",
+     "what": "Width between walls",
      "use": 88,
-     "note": "Assumed equal to the low-profile bin, which shares the 4 inch rim. The walls of this bin taper, so its floor may be narrower. Measure at the floor.",
+     "note": "Assumed equal to the low-profile bin, which has the same outside width. The walls of this bin taper, so the floor may be narrower.",
      "readings": [
       {
-       "from": "Outside, catalog",
+       "from": "Milwaukee catalog, outside size",
        "value": 101.6
       }
      ]
     },
     {
-     "what": "Floor to rim",
+     "what": "Height, floor to rim",
      "use": 96,
-     "note": "Outside height less a 3 mm floor.",
+     "note": "Outside height minus an assumed floor thickness of 3 mm.",
      "readings": [
       {
-       "from": "Outside, catalog",
+       "from": "Milwaukee catalog, outside size",
        "value": 99.1
       }
      ]
     }
    ],
-   "holders": "None visible in the catalog photo."
+   "holders": "The catalog photo shows no separator holders."
   },
   {
    "id": "drawer-3",
@@ -688,10 +688,10 @@
     {
      "what": "Width",
      "use": 414.0,
-     "note": "Catalog page 12: 16.3 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "note": "16.3 in, from catalog page 12. Milwaukee rounds to 0.1 in.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 414.0
       }
      ]
@@ -699,10 +699,10 @@
     {
      "what": "Depth",
      "use": 317.5,
-     "note": "12.5 in.",
+     "note": "12.5 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 317.5
       }
      ]
@@ -710,83 +710,83 @@
     {
      "what": "Height",
      "use": 76.2,
-     "note": "3 in.",
+     "note": "3 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 76.2
       }
      ]
     },
     {
-     "what": "Wall lean",
+     "what": "Wall lean, each side",
      "use": 2.0,
-     "note": "Published sizes are taken at the rim. The walls come in this much on every side by the time they reach the floor: 1.5 degrees.",
+     "note": "The published size is taken as the size at the rim. The walls lean in by 1.5 degrees, which makes the floor narrower by this amount on each side.",
      "readings": [
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 2.0
       }
      ]
     },
     {
-     "what": "Front and back holders",
+     "what": "Holder position, front and back",
      "use": 69,
-     "note": "Either side of centre: three equal bays. The planner's 95 disagrees with the photo by 26 mm, while its side holders agree within 1 mm.",
+     "note": "Distance from the centre of the wall. The two sources differ by 26 mm. The photo is used because it shows three compartments of equal width.",
      "readings": [
       {
-       "from": "Solved from the catalog photo, ±2.6",
+       "from": "Milwaukee catalog photo, ±2.6",
        "value": 69
       },
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 95
       }
      ]
     },
     {
-     "what": "Side holders",
+     "what": "Holder position, sides",
      "use": 53,
-     "note": "Either side of centre, on the left and right walls.",
+     "note": "Distance from the centre of the wall.",
      "readings": [
       {
-       "from": "Solved from the catalog photo, ±2.3",
+       "from": "Milwaukee catalog photo, ±2.3",
        "value": 53.9
       },
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 53
       }
      ]
     },
     {
-     "what": "Holder reach",
+     "what": "Holder projection",
      "use": 11,
-     "note": "The gap that printed drawer baseplates leave at the front and back. The holders themselves look shorter in the photos, about 5 to 8.",
+     "note": "How far the holder stands out from the wall. The value is the gap that the drawer planner leaves for the holders. In the photos they stand out 5 to 8 mm.",
      "readings": [
       {
-       "from": "Catalog photo",
+       "from": "Milwaukee catalog photo",
        "value": 6.5
       },
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 11
       }
      ]
     },
     {
-     "what": "Floor fins",
+     "what": "Floor fin height",
      "use": 3,
-     "note": "Height of six short fins on the floor, 4 x 24. One source, hidden by the separators in the photos. An insert cut for them still fits if they are not there.",
+     "note": "Each fin is 4 mm wide and 24 mm long. The separators hide the floor in the photos, so the drawer planner is the only source.",
      "readings": [
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 3
       }
      ]
     }
    ],
-   "holders": "Eight pairs: two on each wall, nearly full height, making three by three bays. Six low fins on the floor."
+   "holders": "Two separator holders stand on each wall and divide the drawer three by three. Six fins 3 mm tall stand on the floor."
   },
   {
    "id": "drawer-2",
@@ -925,10 +925,10 @@
     {
      "what": "Width",
      "use": 414.0,
-     "note": "Catalog page 13: 16.3 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "note": "16.3 in, from catalog page 13. Milwaukee rounds to 0.1 in.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 414.0
       }
      ]
@@ -936,10 +936,10 @@
     {
      "what": "Depth",
      "use": 317.5,
-     "note": "12.5 in.",
+     "note": "12.5 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 317.5
       }
      ]
@@ -947,83 +947,83 @@
     {
      "what": "Height",
      "use": 127.0,
-     "note": "5 in.",
+     "note": "5 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 127.0
       }
      ]
     },
     {
-     "what": "Wall lean",
+     "what": "Wall lean, each side",
      "use": 3.3,
-     "note": "Published sizes are taken at the rim. The walls come in this much on every side by the time they reach the floor: 1.5 degrees.",
+     "note": "The published size is taken as the size at the rim. The walls lean in by 1.5 degrees, which makes the floor narrower by this amount on each side.",
      "readings": [
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 3.3
       }
      ]
     },
     {
-     "what": "Front and back holders",
+     "what": "Holder position, front and back",
      "use": 69,
-     "note": "Either side of centre: three equal bays. The planner's 95 disagrees with the photo by 26 mm, while its side holders agree within 1 mm.",
+     "note": "Distance from the centre of the wall. The two sources differ by 26 mm. The photo is used because it shows three compartments of equal width.",
      "readings": [
       {
-       "from": "Solved from the catalog photo, ±2.6",
+       "from": "Milwaukee catalog photo, ±2.6",
        "value": 69
       },
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 95
       }
      ]
     },
     {
-     "what": "Side holders",
+     "what": "Holder position, sides",
      "use": 53,
-     "note": "Either side of centre, on the left and right walls.",
+     "note": "Distance from the centre of the wall.",
      "readings": [
       {
-       "from": "Solved from the catalog photo, ±2.3",
+       "from": "Milwaukee catalog photo, ±2.3",
        "value": 53.9
       },
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 53
       }
      ]
     },
     {
-     "what": "Holder reach",
+     "what": "Holder projection",
      "use": 11,
-     "note": "The gap that printed drawer baseplates leave at the front and back. The holders themselves look shorter in the photos, about 5 to 8.",
+     "note": "How far the holder stands out from the wall. The value is the gap that the drawer planner leaves for the holders. In the photos they stand out 5 to 8 mm.",
      "readings": [
       {
-       "from": "Catalog photo",
+       "from": "Milwaukee catalog photo",
        "value": 6.5
       },
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 11
       }
      ]
     },
     {
-     "what": "Floor fins",
+     "what": "Floor fin height",
      "use": 3,
-     "note": "Height of six short fins on the floor, 4 x 24. One source, hidden by the separators in the photos. An insert cut for them still fits if they are not there.",
+     "note": "Each fin is 4 mm wide and 24 mm long. The separators hide the floor in the photos, so the drawer planner is the only source.",
      "readings": [
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 3
       }
      ]
     }
    ],
-   "holders": "Eight pairs: two on each wall, nearly full height, making three by three bays. Positions carried over from the 3-drawer box, which has the same bays. Six low fins on the floor."
+   "holders": "Two separator holders stand on each wall and divide the drawer three by three. Their positions are taken from the 3-drawer box, which is divided the same way. Six fins 3 mm tall stand on the floor."
   },
   {
    "id": "drawer-4",
@@ -1178,10 +1178,10 @@
     {
      "what": "Width",
      "use": 414.0,
-     "note": "Catalog page 10: 16.3 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "note": "16.3 in, from catalog page 10. Milwaukee rounds to 0.1 in.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 414.0
       }
      ]
@@ -1189,10 +1189,10 @@
     {
      "what": "Depth",
      "use": 317.5,
-     "note": "12.5 in.",
+     "note": "12.5 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 317.5
       }
      ]
@@ -1200,83 +1200,83 @@
     {
      "what": "Height",
      "use": 58.4,
-     "note": "2.3 in.",
+     "note": "2.3 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 58.4
       }
      ]
     },
     {
-     "what": "Wall lean",
+     "what": "Wall lean, each side",
      "use": 1.5,
-     "note": "Published sizes are taken at the rim. The walls come in this much on every side by the time they reach the floor: 1.5 degrees.",
+     "note": "The published size is taken as the size at the rim. The walls lean in by 1.5 degrees, which makes the floor narrower by this amount on each side.",
      "readings": [
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 1.5
       }
      ]
     },
     {
-     "what": "Front and back holders",
+     "what": "Holder position, front and back",
      "use": 103,
-     "note": "Centre, and this far either side: four equal bays. The planner gives this drawer the same holders as the 3-drawer box, which the photo rules out.",
+     "note": "Distance of the outer holders from the centre of the wall. A third holder stands at the centre. The drawer planner lists only two holders per wall, but the photo shows three.",
      "readings": [
       {
-       "from": "Solved from the catalog photo, ±0.9",
+       "from": "Milwaukee catalog photo, ±0.9",
        "value": 102.9
       },
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 95
       }
      ]
     },
     {
-     "what": "Side holders",
+     "what": "Holder position, sides",
      "use": 53,
-     "note": "Either side of centre, on the left and right walls.",
+     "note": "Distance from the centre of the wall.",
      "readings": [
       {
-       "from": "Solved from the catalog photo, ±0.8",
+       "from": "Milwaukee catalog photo, ±0.8",
        "value": 53.3
       },
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 53
       }
      ]
     },
     {
-     "what": "Holder reach",
+     "what": "Holder projection",
      "use": 11,
-     "note": "The gap that printed drawer baseplates leave at the front and back. The holders themselves look shorter in the photos, about 5 to 8.",
+     "note": "How far the holder stands out from the wall. The value is the gap that the drawer planner leaves for the holders. In the photos they stand out 5 to 8 mm.",
      "readings": [
       {
-       "from": "Catalog photo",
+       "from": "Milwaukee catalog photo",
        "value": 6.5
       },
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 11
       }
      ]
     },
     {
-     "what": "Floor fins",
+     "what": "Floor fin height",
      "use": 3,
-     "note": "Height of six short fins on the floor, 4 x 24. One source, hidden by the separators in the photos. An insert cut for them still fits if they are not there.",
+     "note": "Each fin is 4 mm wide and 24 mm long. The separators hide the floor in the photos, so the drawer planner is the only source.",
      "readings": [
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 3
       }
      ]
     }
    ],
-   "holders": "Ten pairs: three on the front and back, two on each side, making four by three bays. Six low fins on the floor."
+   "holders": "Three separator holders stand on the front and back walls and two on each side wall. They divide the drawer four by three. Six fins 3 mm tall stand on the floor."
   },
   {
    "id": "drawer-multi-deep",
@@ -1415,10 +1415,10 @@
     {
      "what": "Width",
      "use": 414.0,
-     "note": "Catalog page 11: 16.3 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "note": "16.3 in, from catalog page 11. Milwaukee rounds to 0.1 in.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 414.0
       }
      ]
@@ -1426,10 +1426,10 @@
     {
      "what": "Depth",
      "use": 317.5,
-     "note": "12.5 in.",
+     "note": "12.5 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 317.5
       }
      ]
@@ -1437,83 +1437,83 @@
     {
      "what": "Height",
      "use": 127.0,
-     "note": "5 in.",
+     "note": "5 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 127.0
       }
      ]
     },
     {
-     "what": "Wall lean",
+     "what": "Wall lean, each side",
      "use": 3.3,
-     "note": "Published sizes are taken at the rim. The walls come in this much on every side by the time they reach the floor: 1.5 degrees.",
+     "note": "The published size is taken as the size at the rim. The walls lean in by 1.5 degrees, which makes the floor narrower by this amount on each side.",
      "readings": [
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 3.3
       }
      ]
     },
     {
-     "what": "Front and back holders",
+     "what": "Holder position, front and back",
      "use": 69,
-     "note": "Either side of centre: three equal bays. The planner's 95 disagrees with the photo by 26 mm, while its side holders agree within 1 mm.",
+     "note": "Distance from the centre of the wall. The two sources differ by 26 mm. The photo is used because it shows three compartments of equal width.",
      "readings": [
       {
-       "from": "Solved from the catalog photo, ±2.6",
+       "from": "Milwaukee catalog photo, ±2.6",
        "value": 69
       },
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 95
       }
      ]
     },
     {
-     "what": "Side holders",
+     "what": "Holder position, sides",
      "use": 53,
-     "note": "Either side of centre, on the left and right walls.",
+     "note": "Distance from the centre of the wall.",
      "readings": [
       {
-       "from": "Solved from the catalog photo, ±2.3",
+       "from": "Milwaukee catalog photo, ±2.3",
        "value": 53.9
       },
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 53
       }
      ]
     },
     {
-     "what": "Holder reach",
+     "what": "Holder projection",
      "use": 11,
-     "note": "The gap that printed drawer baseplates leave at the front and back. The holders themselves look shorter in the photos, about 5 to 8.",
+     "note": "How far the holder stands out from the wall. The value is the gap that the drawer planner leaves for the holders. In the photos they stand out 5 to 8 mm.",
      "readings": [
       {
-       "from": "Catalog photo",
+       "from": "Milwaukee catalog photo",
        "value": 6.5
       },
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 11
       }
      ]
     },
     {
-     "what": "Floor fins",
+     "what": "Floor fin height",
      "use": 3,
-     "note": "Height of six short fins on the floor, 4 x 24. One source, hidden by the separators in the photos. An insert cut for them still fits if they are not there.",
+     "note": "Each fin is 4 mm wide and 24 mm long. The separators hide the floor in the photos, so the drawer planner is the only source.",
      "readings": [
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 3
       }
      ]
     }
    ],
-   "holders": "Eight pairs: two on each wall, nearly full height, making three by three bays. Positions carried over from the 3-drawer box, which has the same bays. Six low fins on the floor."
+   "holders": "Two separator holders stand on each wall and divide the drawer three by three. Their positions are taken from the 3-drawer box, which is divided the same way. Six fins 3 mm tall stand on the floor."
   },
   {
    "id": "drawer-multi-shallow",
@@ -1652,10 +1652,10 @@
     {
      "what": "Width",
      "use": 414.0,
-     "note": "Catalog page 11: 16.3 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "note": "16.3 in, from catalog page 11. Milwaukee rounds to 0.1 in.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 414.0
       }
      ]
@@ -1663,10 +1663,10 @@
     {
      "what": "Depth",
      "use": 317.5,
-     "note": "12.5 in.",
+     "note": "12.5 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 317.5
       }
      ]
@@ -1674,83 +1674,83 @@
     {
      "what": "Height",
      "use": 63.5,
-     "note": "2.5 in.",
+     "note": "2.5 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 63.5
       }
      ]
     },
     {
-     "what": "Wall lean",
+     "what": "Wall lean, each side",
      "use": 1.7,
-     "note": "Published sizes are taken at the rim. The walls come in this much on every side by the time they reach the floor: 1.5 degrees.",
+     "note": "The published size is taken as the size at the rim. The walls lean in by 1.5 degrees, which makes the floor narrower by this amount on each side.",
      "readings": [
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 1.7
       }
      ]
     },
     {
-     "what": "Front and back holders",
+     "what": "Holder position, front and back",
      "use": 69,
-     "note": "Either side of centre: three equal bays. The planner's 95 disagrees with the photo by 26 mm, while its side holders agree within 1 mm.",
+     "note": "Distance from the centre of the wall. The two sources differ by 26 mm. The photo is used because it shows three compartments of equal width.",
      "readings": [
       {
-       "from": "Solved from the catalog photo, ±2.6",
+       "from": "Milwaukee catalog photo, ±2.6",
        "value": 69
       },
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 95
       }
      ]
     },
     {
-     "what": "Side holders",
+     "what": "Holder position, sides",
      "use": 53,
-     "note": "Either side of centre, on the left and right walls.",
+     "note": "Distance from the centre of the wall.",
      "readings": [
       {
-       "from": "Solved from the catalog photo, ±2.3",
+       "from": "Milwaukee catalog photo, ±2.3",
        "value": 53.9
       },
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 53
       }
      ]
     },
     {
-     "what": "Holder reach",
+     "what": "Holder projection",
      "use": 11,
-     "note": "The gap that printed drawer baseplates leave at the front and back. The holders themselves look shorter in the photos, about 5 to 8.",
+     "note": "How far the holder stands out from the wall. The value is the gap that the drawer planner leaves for the holders. In the photos they stand out 5 to 8 mm.",
      "readings": [
       {
-       "from": "Catalog photo",
+       "from": "Milwaukee catalog photo",
        "value": 6.5
       },
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 11
       }
      ]
     },
     {
-     "what": "Floor fins",
+     "what": "Floor fin height",
      "use": 3,
-     "note": "Height of six short fins on the floor, 4 x 24. One source, hidden by the separators in the photos. An insert cut for them still fits if they are not there.",
+     "note": "Each fin is 4 mm wide and 24 mm long. The separators hide the floor in the photos, so the drawer planner is the only source.",
      "readings": [
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 3
       }
      ]
     }
    ],
-   "holders": "Not shown open in the catalog. Taken to match the deep drawer below it. Six low fins on the floor."
+   "holders": "The catalog does not show this drawer open. Its separator holders are assumed to match the deep drawer of the same box. Six fins 3 mm tall stand on the floor."
   },
   {
    "id": "deep-organizer",
@@ -1849,10 +1849,10 @@
     {
      "what": "Width",
      "use": 457.2,
-     "note": "Catalog page 17: 18 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "note": "18 in, from catalog page 17. Milwaukee rounds to 0.1 in.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 457.2
       }
      ]
@@ -1860,10 +1860,10 @@
     {
      "what": "Depth",
      "use": 304.8,
-     "note": "12 in.",
+     "note": "12 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 304.8
       }
      ]
@@ -1871,75 +1871,75 @@
     {
      "what": "Height",
      "use": 139.7,
-     "note": "5.5 in.",
+     "note": "5.5 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 139.7
       }
      ]
     },
     {
-     "what": "Wall holders",
+     "what": "Holder position, long walls",
      "use": 124,
-     "note": "Centre, and this far either side, on the back wall. The front wall is hidden and taken to match.",
+     "note": "Distance of the outer holders from the centre of the wall. A third holder stands at the centre. The photo shows the back wall, and the front wall is assumed to match.",
      "readings": [
       {
-       "from": "Solved from the catalog photo, ±1.0",
+       "from": "Milwaukee catalog photo, ±1.0",
        "value": 123.7
       }
      ]
     },
     {
-     "what": "Long divider",
+     "what": "Holder position, side walls",
      "use": 49.5,
-     "note": "Its seat on the side walls, towards the hinge from centre.",
+     "note": "Distance from the centre of the wall towards the hinge.",
      "readings": [
       {
-       "from": "Solved from the catalog photo, ±1.7",
+       "from": "Milwaukee catalog photo, ±1.7",
        "value": 49.5
       }
      ]
     },
     {
-     "what": "Wall lean",
+     "what": "Wall lean, each side",
      "use": 10,
-     "note": "Published sizes are taken at the rim. By the floor the walls have come in this much on every side: a slight lean, then a small bevel.",
+     "note": "The published size is taken as the size at the rim. The lean and a small bevel make the floor narrower by this amount on each side.",
      "readings": [
       {
-       "from": "Solved from the catalog photo, ±2.5",
+       "from": "Milwaukee catalog photo, ±2.5",
        "value": 8
       },
       {
-       "from": "KevinPuklicz planner, other organizers",
+       "from": "KevinPuklicz drawer planner, for other organizers",
        "value": 10.4
       }
      ]
     },
     {
-     "what": "Holder reach",
+     "what": "Holder projection",
      "use": 14,
-     "note": "Measured from the wall at the rim. The photo gives the reach at the top; the rest allows for the lean below it.",
+     "note": "Measured from the wall at the rim. It is larger than the photo value because the wall leans in below the rim.",
      "readings": [
       {
-       "from": "Solved from the catalog photo, at the top, ±2.4",
+       "from": "Milwaukee catalog photo, at the top, ±2.4",
        "value": 9
       }
      ]
     },
     {
-     "what": "Floor ridge",
+     "what": "Floor ridge width",
      "use": 12,
-     "note": "Ridge along the centre line of the floor. Width from the photo; its height, 3, is a guess.",
+     "note": "The ridge follows the centre line of the floor. Its height of 3 mm is a guess.",
      "readings": [
       {
-       "from": "Solved from the catalog photo",
+       "from": "Milwaukee catalog photo",
        "value": 10.7
       }
      ]
     }
    ],
-   "holders": "Three pairs on each long wall, one on each side wall for the long divider, and a ridge across the floor."
+   "holders": "Three separator holders stand on each long wall. One on each side wall holds the long divider, and a ridge crosses the floor."
   },
   {
    "id": "organizer-half",
@@ -1965,10 +1965,10 @@
     {
      "what": "Width",
      "use": 203.2,
-     "note": "Catalog page 18, 20: 8 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "note": "8 in, from catalog pages 18 and 20. Milwaukee rounds to 0.1 in.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 203.2
       }
      ]
@@ -1976,10 +1976,10 @@
     {
      "what": "Depth",
      "use": 304.8,
-     "note": "12 in.",
+     "note": "12 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 304.8
       }
      ]
@@ -1987,27 +1987,27 @@
     {
      "what": "Height",
      "use": 91.4,
-     "note": "3.6 in.",
+     "note": "3.6 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 91.4
       }
      ]
     },
     {
-     "what": "Wall lean",
+     "what": "Wall lean, each side",
      "use": 10,
-     "note": "Published sizes are taken at the rim. The planner gives a floor of 436.4 x 294.5 for the full organizer, which is 10 less at each end and 5 less at front and back.",
+     "note": "The published size is taken as the size at the rim. The drawer planner gives a floor of 436.4 x 294.5 mm for the full organizer, against 457.2 x 304.8 mm at the rim.",
      "readings": [
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 10.4
       }
      ]
     }
    ],
-   "holders": "The full organizer is 18 in wide with a centre wall. Low fins and raised pads on the floor are visible in the photo and not modelled."
+   "holders": "This is one side of the organizer, between the outer wall and the centre wall. The model leaves out the low fins and raised pads on the floor."
   },
   {
    "id": "low-profile-half",
@@ -2033,10 +2033,10 @@
     {
      "what": "Width",
      "use": 203.2,
-     "note": "Catalog page 19, 21: 8 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "note": "8 in, from catalog pages 19 and 21. Milwaukee rounds to 0.1 in.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 203.2
       }
      ]
@@ -2044,10 +2044,10 @@
     {
      "what": "Depth",
      "use": 304.8,
-     "note": "12 in.",
+     "note": "12 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 304.8
       }
      ]
@@ -2055,27 +2055,27 @@
     {
      "what": "Height",
      "use": 38.1,
-     "note": "1.5 in.",
+     "note": "1.5 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 38.1
       }
      ]
     },
     {
-     "what": "Wall lean",
+     "what": "Wall lean, each side",
      "use": 10,
-     "note": "Published sizes are taken at the rim. The planner gives a floor of 436.4 x 294.5 for the full organizer, which is 10 less at each end and 5 less at front and back.",
+     "note": "The published size is taken as the size at the rim. The drawer planner gives a floor of 436.4 x 294.5 mm for the full organizer, against 457.2 x 304.8 mm at the rim.",
      "readings": [
       {
-       "from": "KevinPuklicz planner",
+       "from": "KevinPuklicz drawer planner",
        "value": 10.4
       }
      ]
     }
    ],
-   "holders": "The full organizer is 18 in wide with a centre wall. Low fins and raised pads on the floor are visible in the photo and not modelled."
+   "holders": "This is one side of the organizer, between the outer wall and the centre wall. The model leaves out the low fins and raised pads on the floor."
   },
   {
    "id": "compact-tool-box",
@@ -2165,10 +2165,10 @@
     {
      "what": "Width",
      "use": 228.6,
-     "note": "Catalog page 14: 9 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "note": "9 in, from catalog page 14. Milwaukee rounds to 0.1 in.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 228.6
       }
      ]
@@ -2176,10 +2176,10 @@
     {
      "what": "Depth",
      "use": 363.2,
-     "note": "14.3 in.",
+     "note": "14.3 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 363.2
       }
      ]
@@ -2187,75 +2187,75 @@
     {
      "what": "Height",
      "use": 269.2,
-     "note": "10.6 in.",
+     "note": "10.6 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 269.2
       }
      ]
     },
     {
-     "what": "Side holders",
+     "what": "Holder position, sides",
      "use": 70,
-     "note": "Either side of centre, floor to half height.",
+     "note": "Distance from the centre of the wall. The holders reach from the floor to half the height of the box.",
      "readings": [
       {
-       "from": "Solved from the catalog photo, rear",
+       "from": "Milwaukee catalog photo, rear",
        "value": 71.8
       },
       {
-       "from": "Solved from the catalog photo, front",
+       "from": "Milwaukee catalog photo, front",
        "value": 68.7
       }
      ]
     },
     {
-     "what": "Tray ledges",
+     "what": "Tray ledge height",
      "use": 252,
-     "note": "Height above the floor. They sit above everything else, so an insert must clear them on the way down.",
+     "note": "Height above the floor. An insert has to pass the ledges as it is lowered in.",
      "readings": [
       {
-       "from": "Solved from the catalog photo",
+       "from": "Milwaukee catalog photo",
        "value": 250.7
       }
      ]
     },
     {
-     "what": "Ladder",
+     "what": "Toothed holder, width",
      "use": 32,
-     "note": "Toothed holder in the middle of the end wall, 43 to 152 above the floor.",
+     "note": "The holder is in the middle of the end wall, from 43 to 152 mm above the floor.",
      "readings": [
       {
-       "from": "Solved from the catalog photo",
+       "from": "Milwaukee catalog photo",
        "value": 31.8
       }
      ]
     },
     {
-     "what": "Wall lean",
+     "what": "Wall lean, each side",
      "use": 6,
-     "note": "Published sizes are taken at the rim. The holders meet the floor about this far in from the rim wall. Rough: the floor edge fits only to within 10.",
+     "note": "The published size is taken as the size at the rim. The lean makes the floor narrower by this amount on each side. The value may be off by several millimetres.",
      "readings": [
       {
-       "from": "Solved from the catalog photo",
+       "from": "Milwaukee catalog photo",
        "value": 6
       }
      ]
     },
     {
-     "what": "Holder reach",
+     "what": "Holder projection",
      "use": 12,
-     "note": "Measured from the wall at the rim: about 6 of holder, judged by eye, on a wall that has leaned in by up to 6.",
+     "note": "Measured from the wall at the rim. The holder stands out about 6 mm, and the wall leans in by up to 6 mm.",
      "readings": [
       {
-       "from": "Catalog photo",
+       "from": "Milwaukee catalog photo",
        "value": 12
       }
      ]
     }
    ],
-   "holders": "Two pairs and a tray ledge on each side, a toothed ladder on each end. The photo shows one side and one end; the others are taken to match."
+   "holders": "Each side wall has two separator holders and a ledge for the tray. Each end wall has a toothed holder. The catalog photo shows one side and one end, and the opposite walls are assumed to match."
   },
   {
    "id": "tool-box",
@@ -2280,10 +2280,10 @@
     {
      "what": "Width",
      "use": 500.4,
-     "note": "Catalog page 7: 19.7 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "note": "19.7 in, from catalog page 7. Milwaukee rounds to 0.1 in.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 500.4
       }
      ]
@@ -2291,10 +2291,10 @@
     {
      "what": "Depth",
      "use": 335.3,
-     "note": "13.2 in.",
+     "note": "13.2 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 335.3
       }
      ]
@@ -2302,16 +2302,16 @@
     {
      "what": "Height",
      "use": 114.3,
-     "note": "4.5 in.",
+     "note": "4.5 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 114.3
       }
      ]
     }
    ],
-   "holders": "No separator holders visible in the catalog photo. Corner posts and latch recesses are not modelled."
+   "holders": "The catalog photo shows no separator holders. The model leaves out the corner posts and latch recesses."
   },
   {
    "id": "large-tool-box",
@@ -2336,10 +2336,10 @@
     {
      "what": "Width",
      "use": 500.4,
-     "note": "Catalog page 6: 19.7 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "note": "19.7 in, from catalog page 6. Milwaukee rounds to 0.1 in.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 500.4
       }
      ]
@@ -2347,10 +2347,10 @@
     {
      "what": "Depth",
      "use": 335.3,
-     "note": "13.2 in.",
+     "note": "13.2 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 335.3
       }
      ]
@@ -2358,16 +2358,16 @@
     {
      "what": "Height",
      "use": 215.9,
-     "note": "8.5 in.",
+     "note": "8.5 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 215.9
       }
      ]
     }
    ],
-   "holders": "No separator holders visible in the catalog photo. Corner posts and latch recesses are not modelled."
+   "holders": "The catalog photo shows no separator holders. The model leaves out the corner posts and latch recesses."
   },
   {
    "id": "xl-tool-box",
@@ -2392,10 +2392,10 @@
     {
      "what": "Width",
      "use": 485.1,
-     "note": "Catalog page 5: 19.1 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "note": "19.1 in, from catalog page 5. Milwaukee rounds to 0.1 in.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 485.1
       }
      ]
@@ -2403,10 +2403,10 @@
     {
      "what": "Depth",
      "use": 370.8,
-     "note": "14.6 in.",
+     "note": "14.6 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 370.8
       }
      ]
@@ -2414,16 +2414,16 @@
     {
      "what": "Height",
      "use": 353.1,
-     "note": "13.9 in.",
+     "note": "13.9 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 353.1
       }
      ]
     }
    ],
-   "holders": "No separator holders visible in the catalog photo. Corner posts and latch recesses are not modelled."
+   "holders": "The catalog photo shows no separator holders. The model leaves out the corner posts and latch recesses."
   },
   {
    "id": "rolling-tool-box",
@@ -2448,10 +2448,10 @@
     {
      "what": "Width",
      "use": 485.1,
-     "note": "Catalog page 2: 19.1 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "note": "19.1 in, from catalog page 2. Milwaukee rounds to 0.1 in.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 485.1
       }
      ]
@@ -2459,10 +2459,10 @@
     {
      "what": "Depth",
      "use": 370.8,
-     "note": "14.6 in.",
+     "note": "14.6 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 370.8
       }
      ]
@@ -2470,16 +2470,16 @@
     {
      "what": "Height",
      "use": 353.1,
-     "note": "13.9 in.",
+     "note": "13.9 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 353.1
       }
      ]
     }
    ],
-   "holders": "No separator holders visible in the catalog photo. Corner posts and latch recesses are not modelled."
+   "holders": "The catalog photo shows no separator holders. The model leaves out the corner posts and latch recesses."
   },
   {
    "id": "rolling-tool-chest",
@@ -2504,10 +2504,10 @@
     {
      "what": "Width",
      "use": 825.5,
-     "note": "Catalog page 1: 32.5 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "note": "32.5 in, from catalog page 1. Milwaukee rounds to 0.1 in.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 825.5
       }
      ]
@@ -2515,10 +2515,10 @@
     {
      "what": "Depth",
      "use": 495.3,
-     "note": "19.5 in.",
+     "note": "19.5 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 495.3
       }
      ]
@@ -2526,16 +2526,16 @@
     {
      "what": "Height",
      "use": 304.8,
-     "note": "12 in.",
+     "note": "12 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 304.8
       }
      ]
     }
    ],
-   "holders": "No separator holders visible in the catalog photo. Corner posts and latch recesses are not modelled. Vertical ribs show on the long walls."
+   "holders": "The catalog photo shows no separator holders. The model leaves out the ribs on the long walls, the corner posts and the latch recesses."
   },
   {
    "id": "tool-case",
@@ -2560,10 +2560,10 @@
     {
      "what": "Width",
      "use": 480.1,
-     "note": "Catalog page 8: 18.9 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "note": "18.9 in, from catalog page 8. Milwaukee rounds to 0.1 in.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 480.1
       }
      ]
@@ -2571,10 +2571,10 @@
     {
      "what": "Depth",
      "use": 320.0,
-     "note": "12.6 in.",
+     "note": "12.6 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 320.0
       }
      ]
@@ -2582,16 +2582,16 @@
     {
      "what": "Height",
      "use": 114.3,
-     "note": "4.5 in.",
+     "note": "4.5 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 114.3
       }
      ]
     }
    ],
-   "holders": "No separator holders visible in the catalog photo. Corner posts and latch recesses are not modelled."
+   "holders": "The catalog photo shows no separator holders. The model leaves out the corner posts and latch recesses."
   },
   {
    "id": "crate",
@@ -2616,10 +2616,10 @@
     {
      "what": "Width",
      "use": 406.4,
-     "note": "Catalog page 15: 16 in. Rounded to 0.1 in, so good to 1.3 mm.",
+     "note": "16 in, from catalog page 15. Milwaukee rounds to 0.1 in.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 406.4
       }
      ]
@@ -2627,10 +2627,10 @@
     {
      "what": "Depth",
      "use": 335.3,
-     "note": "13.2 in.",
+     "note": "13.2 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 335.3
       }
      ]
@@ -2638,16 +2638,16 @@
     {
      "what": "Height",
      "use": 233.7,
-     "note": "9.2 in.",
+     "note": "9.2 in, from the same page.",
      "readings": [
       {
-       "from": "Catalog",
+       "from": "Milwaukee catalog",
        "value": 233.7
       }
      ]
     }
    ],
-   "holders": "Takes divider 48-22-8040, which slots into the ribbed walls. The slots are not modelled."
+   "holders": "The walls have slots for the crate divider (48-22-8040). The model leaves the slots out."
   }
  ]
 }
