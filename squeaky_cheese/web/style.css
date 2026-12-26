@@ -10,7 +10,7 @@ body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.4 "ET Bo
 [hidden] { display:none !important; } html[data-static] .local, html:not([data-static]) .remote { display:none; }
 h1, h2, h3 { font-weight:400; margin:0; line-height:1.02; } h1 { font:clamp(44px,5.4vw,76px)/.95 var(--comic); letter-spacing:.01em; } h2 { font:34px/1 var(--comic); letter-spacing:.02em; } h3 { font:23px/1.1 var(--comic); letter-spacing:.03em; }
 p { margin:0 0 .6em; } small, .note { font-size:15px; line-height:1.35; color:var(--soft); } a { color:inherit; text-decoration-color:var(--rule); text-underline-offset:3px; } a:hover { text-decoration-color:currentColor; }
-b { font-weight:600; } .red { color:var(--red); }
+b { font-weight:600; }
 
 button, select, input { font:inherit; color:inherit; } :focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
 button { border:0; background:none; padding:4px 0; cursor:pointer; text-decoration:underline; text-decoration-color:var(--rule); text-decoration-thickness:1px; text-underline-offset:4px; }

@@ -2,7 +2,7 @@
 import {$, esc, path, mm, FAMILIES, RED, INK, holderRects, sideView, burst} from './lib.js';
 import {View, Figure, PRESETS, partsOf, tween} from './scene.js';
 
-const CONFIDENCE = {'cross-checked':'The main dimensions come from three published designs, which agree within about 2 mm.', 'photo-measured':'Milwaukee publishes the width, depth and height. The positions of the separator holders were measured on a catalog photo and may be off by about 3 mm.', estimated:'Some dimensions are assumed to equal those of a similar container.', published:'Milwaukee publishes the width, depth and height, rounded to 0.1 in.'};
+const CONFIDENCE = {'cross-checked':'The main dimensions come from three published designs, which agree within about 2 mm.', 'photo-measured':'Milwaukee publishes the width, depth and height. The positions of the separator holders were measured on photos and may be off by about 3 mm.', estimated:'Some dimensions are assumed to equal those of a similar container.', published:'Milwaukee publishes the width, depth and height, rounded to 0.1 in.'};
 
 // Plan above, side view below, both at k pixels per mm. Coloured: what an insert can occupy at the floor. Red: holders.
 function drawing(b, k, ticks) {
@@ -49,12 +49,12 @@ export function showCatalog(C, projects, local) {
   clear(); const {az, el} = PRESETS.round;
   $('#catalog').innerHTML = `<div class="opening"><h1>3D-printed tool inserts for Packout</h1><p>Squeaky Cheese designs inserts for Milwaukee Packout bins and drawers from a photo of your tools. The catalog below shows ${C.bins.length} interiors, with dimensions and CAD files.
     ${local ? (projects.length ? `<br><span class="note">Your inserts: ${projects.map(p => `<a href="#${esc(p.id)}">${esc(p.name)}</a>`).join(', ')}</span>` : '') : '<br><span class="note">To design an insert, <a href="https://github.com/pedapudi/squeaky-cheese#run-it">install Squeaky Cheese</a> on your computer.</span>'}</p></div>${STRIP}
-    <div class="controls"><h2>${C.bins.length} interiors</h2>${presets}<span class="red">Red parts are in the way of an insert</span></div>` +
+    <div class="controls"><h2>${C.bins.length} interiors</h2>${presets}</div>` +
     Object.entries(FAMILIES).map(([name, f]) => { const n = f.scale > 1 ? 100 : 200, plate = b => { const t = b.tub, k = f.scale, wide = (t.width * Math.cos(az) + t.depth * Math.sin(az)) * k + 50;
       return `<a class="plate" href="#/bin/${b.id}" draggable="false"><div class="figure${wide > 310 ? ' wide' : ''}" data-bin="${b.id}" style="width:${wide}px;height:${((t.width * Math.sin(az) + t.depth * Math.cos(az)) * Math.sin(el) + t.height * Math.cos(el)) * k + 34}px"></div><span><b>${esc(b.name)}</b><br><small>${b.skus.join(', ')}</small></span></a>`; };
       const bins = C.bins.filter(b => b.family === name), groups = f.byHeight ? [...new Set(bins.map(b => b.tub.height))].sort((a, b) => a - b).map(h => [h, bins.filter(b => b.tub.height === h)]) : [[0, bins]];
       return `<section class="family panel" style="--field:${f.field};--on:${f.on};--tone:${f.field}"><div><h2>${name}</h2><p class="note">${f.note}</p><div class="bar" style="width:${n * f.scale}px"></div><span class="note">${n} mm</span>${f.byHeight ? `<div class="heights">${groups.map(([h]) => `<span>${mm(h)}<i style="height:${h * f.scale}px"></i></span>`).join('')}</div><span class="note">Drawer heights in mm, same scale</span>` : ''}</div><div class="plates">${groups.map(([h, of]) => f.byHeight ? `<div class="height"><h3>${mm(h)} mm high</h3><div>${of.map(plate).join('')}</div></div>` : of.map(plate).join('')).join('')}</div></section>`; }).join('') +
-    `<p class="note">Dimensions are interior sizes in millimetres, and each group is drawn to one scale. They come from published sizes, photos and other designers\u2019 models, so print the fit gauge (a test ring 15 mm tall) before a full insert. Squeaky Cheese is not affiliated with Milwaukee Tool.</p>`;
+    `<p class="note">Dimensions are interior sizes in millimetres, and each group is drawn to one scale. They come from published sizes, photos and other designers\u2019 models, so print the fit gauge (a low test ring) before a full insert. Squeaky Cheese is not affiliated with Milwaukee Tool.</p>`;
   onPreset($('.controls'), turn); hero(C.bins[0]);
   for (const box of document.querySelectorAll('[data-bin]')) { const b = C.bins.find(b => b.id === box.dataset.bin), f = FAMILIES[b.family], t = b.tub; figures.push(new Figure(box, {view:turn, parts:partsOf(b, f), size:[t.width, t.depth, t.height], k:f.scale})); }
 }
@@ -81,7 +81,7 @@ function strip(e) {
 }
 
 export function showBin(C, id, start) {
-  clear(); const b = C.bins.find(b => b.id === id), t = b.tub, box = $('#detail'), f = FAMILIES[b.family], k = Math.min(Math.min(380, box.clientWidth - 150) / t.width, 330 / t.depth, 4);
+  clear(); const b = C.bins.find(b => b.id === id), t = b.tub, box = $('#detail'), f = FAMILIES[b.family], k = Math.min(Math.min(370, box.clientWidth - 150) / t.width, 330 / t.depth, 4);
   const link = n => { const s = C.sources.find(s => n.startsWith(s.name)); return s ? `<a href="${s.url}" target="_blank" rel="noopener">${esc(n)}</a>` : esc(n); };
   const kinds = {}; for (const r of t.ribs) (kinds[[r.kind, r.width, r.reach, r.top]] ??= []).push(r);
   box.innerHTML = `<div class="top"><div><h1>${esc(b.name)}</h1><p>${b.skus.join(', ')}. ${CONFIDENCE[b.confidence]} ${esc(b.holders_note)}</p></div>

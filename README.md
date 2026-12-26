@@ -20,7 +20,7 @@ The first trace downloads the SAM 2.1 outline model (about 180 MB, Apache-2.0). 
 2. Lay the objects on a sheet of Letter or A4 paper. Photograph them from directly above, at least 60 cm away, with all four corners of the sheet in view.
 3. Add the photo, drag a box around each object, and enter its thickness. The paper sets the scale. The thickness corrects the traced size, because tall objects look larger in a photo. If you also enter a caliper reading of the length, it replaces the size from the photo.
 4. Arrange the pockets. Problems marked red under **Checks** prevent export until they are fixed.
-5. Print the **fit gauge** first. It is a ring 15 mm tall with the outside shape of the insert, including the notches for the separator holders. For an insert in several parts, the gauge has the same parts. If it drops in and sits flat, print the insert.
+5. Print the **fit gauge** first. It is a low ring with the outside shape of the insert, including the notches for the separator holders. For an insert in several parts, the gauge has the same parts. If it drops in and sits flat, print the insert.
 
 If the gauge does not fit, [measure the container](docs/measure.md), with calipers or with a printed measuring kit, and enter the sizes under **Correct the interior**.
 
