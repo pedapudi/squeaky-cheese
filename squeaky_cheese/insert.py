@@ -197,6 +197,12 @@ def cavities(tub, height, inset):
     return out
 
 
+def lowest(project, tub):
+    """The least height that closes above the strips on the floor. A lower insert is cut through by their grooves."""
+    strips = {**tub, "ribs": [], "blocks": [b for b in tub["blocks"] if b["kind"] == "ridge"]}
+    return max((top + rise + wall(tub) for _, top, _, rise in cavities(strips, math.inf, project["fit"])), default=0)
+
+
 def _side(tub, b):
     """The wall that a holder stands on, or None for one on the floor. A ridge across the floor touches two walls."""
     w, d = tub["width"] / 2, tub["depth"] / 2
@@ -412,13 +418,14 @@ def gauge(project, tub):
     It covers the floor edge, the corners and every separator holder on the walls. The walls open upwards,
     so if this part drops in, the rest does too.
     """
-    h = min(project["height"], GAUGE)
+    h = min(project["height"], max(GAUGE, lowest(project, tub)))
     inner = project["fit"] + wall(tub)
     # A holder in the middle of the floor is inside the ring. One that a seam runs along is part of the ring's own edge.
     edge = sharp(tub, 0, project["fit"]).exterior if "cell" in tub else Polygon().exterior
     bare = {**tub, "blocks": [b for b in tub["blocks"] if box(b["x"] - b["w"] / 2, b["y"] - b["d"] / 2, b["x"] + b["w"] / 2, b["y"] + b["d"] / 2).buffer(-1).intersects(edge)]}
-    open_ends = _prism(free(bare, h, 0, inner), -1, 0.01) + _prism(free(bare, h, h, inner), h - 0.01, h + 1)
-    return block(tub, h, project["fit"], bevels=False) - block(bare, h, inner, bevels=False) - open_ends
+    # The inside goes on above the ring, so that the grooves for the strips are closed there and the roof over them is a shell.
+    inside = block(bare, h + LARGE, inner, bevels=False) + _prism(free(bare, h + LARGE, 0, inner), -1, 0.01)
+    return block(tub, h, project["fit"], bevels=False) - inside
 
 
 def to_trimesh(solid):
@@ -432,7 +439,7 @@ def mesh(project, tub, make=build):
 
 
 NOTES = {
-    "photo-measured": "The positions of the separator holders were measured on a catalog photo and may be off by about 3 mm. Print the fit gauge before the insert.",
+    "photo-measured": "The positions of the separator holders were measured on photos and may be off by about 3 mm. Print the fit gauge before the insert.",
     "estimated": "Some dimensions of this container are assumed to equal those of a similar one. Measure the container, or print the fit gauge before the insert.",
     "published": "Only rounded sizes are published for this container, and its floor may be narrower than its rim. Measure the container, or print the fit gauge before the insert."}
 
@@ -448,6 +455,8 @@ def check(project, tub):
         say("warning", f"Inserts up to {tub['insert_height']:.1f} mm are known to close under the lid. {H:.1f} mm is untested.")
     if H > (tallest := project.get("bed", DEFAULT)[2]):
         say("error", f"The insert is {H:.0f} mm tall and the printer builds up to {tallest:.0f} mm.")
+    if H < (least := lowest(project, tub)):
+        say("error", f"The grooves for the strips on the floor cut an insert of {H:.1f} mm into pieces. Make it at least {math.ceil(least)} mm tall.")
     t = wall(tub)
     placed = [(i, pocket(i)) for i in project["items"]]
     for n, (item, p) in enumerate(placed):

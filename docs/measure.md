@@ -2,7 +2,7 @@
 
 The models in this project come from published sizes and photos, so readings from a real container improve them. Each letter below marks one size, and the blue number is the value in the model now. Only the containers you own matter, and a partial list is useful.
 
-Send readings as letters with the name of the container, for example "4-drawer box: A 409, C 88.5". Open an [issue](https://github.com/pedapudi/squeaky-cheese/issues), or give them to the AI agent that works on this project. To correct the walls of one project only, enter them under **Correct the interior**. The width there is the width at the rim, which is A plus twice the lean.
+Send readings as letters with the name of the container, for example "4-drawer box: A 409, C 88.5". Open an [issue](https://github.com/pedapudi/squeaky-cheese/issues), or give them to the AI agent that works on this project. To correct the walls of one project only, enter them under **Correct the interior**. The width there is the width just above the bevel at the floor. In a drawer that is A plus 11 mm.
 
 ![Calipers used on a gap, on a projection, and clay used for the height under the lid](measure-calipers.svg)
 
@@ -39,7 +39,7 @@ Take the drawer out or open it fully, and remove the separators.
 
 ![Drawer of the 3-drawer box with the sizes A to H](measure-drawer.svg)
 
-The 2-drawer box and the multi-depth box have the same layout as the 3-drawer box. Their models differ from it by a few millimetres in A and B, because their walls have other heights.
+The models of the 2-drawer box and of the deep drawer of the multi-depth box have the same layout as the 3-drawer box. The shallow drawers of the multi-depth box are the same as those of the 4-drawer box below.
 
 ![Drawer of the 4-drawer box with the sizes A to H](measure-drawer-4.svg)
 
@@ -52,7 +52,7 @@ The 2-drawer box and the multi-depth box have the same layout as the 3-drawer bo
 | E | Width of a holder | Large jaws | Width of the notches |
 | F | How far a holder stands out from the wall | Depth rod, near the top of the holder | Depth of the notches |
 | G | How far a slide housing stands out from the side wall | Depth rod, near the top of the housing | Room lost at the sides |
-| H | Low strips on the floor, or none | Large jaws or depth rod for the height, and a photo from above | Recesses under the insert |
+| H | Height of a strip on the floor | Depth rod, from the top of the strip to the floor beside it | Grooves under the insert |
 
 ## 1-drawer box
 
@@ -75,7 +75,7 @@ The rolling 1-drawer box (48-22-8420) is not supported.
 
 ![Small bin with the sizes N to R](measure-small-bin.svg)
 
-The bins of the full-height organizer take the same letters. Their models have no separator holders, because no source shows them, so N, P and Q are needed for both kinds. The half-width organizers use the same bins as the full-width ones.
+The bins of the full-height organizer take the same letters. Catalog photos show no separator holders in them, so N, P and Q apply only if your bin has holders. The half-width organizers use the same bins as the full-width ones.
 
 | | Size | How to take it | What it decides |
 |---|---|---|---|

@@ -58,6 +58,17 @@ def test_gauge_is_a_thin_ring():
     assert solid.volume() < 0.15 * insert.block(TUB, 15, 0.4).volume()
 
 
+@pytest.mark.parametrize("nozzle", insert.NOZZLES)
+@pytest.mark.parametrize("bin", BINS)
+def test_gauge_is_one_thin_piece(bin, nozzle):
+    p, tub = project(bin, bed=(325, 320, 320)), {**BINS[bin]["tub"], "nozzle": nozzle}
+    p["height"] = tub["insert_height"]
+    for part in insert.parts(p, tub):
+        ring = insert.gauge(p, part)
+        assert len(ring.decompose()) == 1
+        assert ring.volume() < 0.25 * insert.block(part, ring.bounding_box()[5], 0.4).volume()
+
+
 def test_pocket_has_its_depth_and_size():
     p = project(items=[item()], notches=False, vents=False)
     before, after = insert.build({**p, "items": []}, TUB).volume(), insert.build(p, TUB).volume()
@@ -106,7 +117,7 @@ def test_prints_without_supports(bin, nozzle, height):
             cut = layers(solid, layer)
             for below, above in zip(cut, cut[1:]):
                 assert above.difference(below.buffer(layer + 0.02, join_style="mitre")).area < 0.01
-            assert len(solid.decompose()) == 1
+            assert len(solid.decompose()) == 1 or any("into pieces" in i["message"] for i in insert.check(p, tub))
 
 
 @pytest.mark.parametrize("bed", [(180, 180, 180), (238, 256, 250), (325, 320, 320), (360, 360, 360)])
@@ -121,12 +132,12 @@ def test_parts_fit_the_bed_and_each_other(bin, bed):
 
 
 def test_seams_run_between_the_holders():
-    for bin, x in (("drawer-3", (-69, 69)), ("drawer-4", (0,)), ("deep-organizer-front", (0,))):
+    for bin, x in (("drawer-3", (-69.8, 69.8)), ("drawer-4", (0,)), ("deep-organizer-front", (0,))):
         xs, ys = insert.seams(project(bin), BINS[bin]["tub"])
-        assert xs == x and all(abs(y) == 54 for y in ys)
+        assert xs == x and all(abs(y) in (54, 56) for y in ys)
     # A pocket moves the seam to the other pair of holders on the side walls.
     p = project("drawer-4", [item(60, 30, x=100, y=-54)])
-    assert insert.seams(p, BINS["drawer-4"]["tub"])[1] == (54,)
+    assert insert.seams(p, BINS["drawer-4"]["tub"])[1] == (56,)
 
 
 def test_a_rectangular_bed_takes_a_part_turned_by_90_degrees():

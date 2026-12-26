@@ -38,6 +38,7 @@ def holder_boxes(tub):
 
     The keep-out sizes are the evidence. Only the split into parts is drawn from the photos: a pair is two
     fins with the separator's slot between them, a ladder the same but raised, a ledge a shelf, a housing one box.
+    A gusset block is a pair of thin ribs, one on either side of a strip.
     """
     out = []
     for n, r in enumerate(tub["ribs"], 1):
@@ -59,7 +60,9 @@ def holder_boxes(tub):
                 at, size = at[::-1], size[::-1]
             out.append((f"Holder {n}.{m}", [*at, z0], [*size, top - z0]))
     for n, b in enumerate(tub["blocks"], 1):
-        out.append((f"Floor {n}", [b["x"] - b["w"] / 2, b["y"] - b["d"] / 2, 0], [b["w"], b["d"], b["top"]]))
+        thick = 1.5 if b["kind"] == "gusset" else b["w"]
+        for m, x in enumerate(sorted({b["x"] - b["w"] / 2, b["x"] + b["w"] / 2 - thick}), 1):
+            out.append((f"Floor {n}" + (f" rib {m}" if thick < b["w"] else ""), [x, b["y"] - b["d"] / 2, 0], [thick, b["d"], b["top"]]))
     return out
 
 

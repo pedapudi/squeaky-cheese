@@ -16,7 +16,7 @@ def sizes():
         holders = {w: sorted((r for r in t["ribs"] if r["wall"] == w and r["kind"] == "pair"), key=lambda r: r["at"]) for w in ("front", "left")}
         housing = next(r for r in t["ribs"] if r["kind"] == "housing")
         yield from ((t["width"] - low, 5), (t["depth"] - low, 5), (t["depth"] - 2 * holders["front"][0]["reach"], 5), (t["width"] - 2 * housing["reach"], 5))
-        yield from ((b["at"] - a["at"] - a["width"], 3) for a, b, *_ in holders.values())
+        yield from ((b["at"] - a["at"] - a["width"], 2) for a, b, *_ in holders.values())
     front, back = BINS["deep-organizer-front"]["tub"], BINS["deep-organizer-back"]["tub"]
     yield from ((front["depth"] - 20, 4), (back["depth"] - 20, 4), (124 - 14, 2), (front["depth"] - 28, 4))
     yield from ((88, 3), (80, 3), (73, 3))

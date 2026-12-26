@@ -66,11 +66,12 @@ class Plan:
         for z, fill in ((t["height"], WALL), (0, "#fff")):
             points = " ".join("%.1f,%.1f" % self.at(*p) for p in octagon_at(t, z).exterior.coords)
             out += f'<polygon points="{points}" fill="{fill}" stroke="{INK}" stroke-width="{3 if z else 1.5}"/>'
+        out += "".join(self.box(b["x"] - b["w"] / 2, b["y"] - b["d"] / 2, b["x"] + b["w"] / 2, b["y"] + b["d"] / 2, "#f3aaa4", f'stroke="{INK}"') for b in t["blocks"])
         for r in t["ribs"]:
             for reach, fill in ((r.get("foot_reach", 0), "#f3aaa4"), (r["reach"], "#8d97a1" if r["kind"] == "housing" else RED)):
                 if reach:
                     out += self.box(*self.rib(r, reach), fill, f'stroke="{INK}" stroke-width="1.5"')
-        return out + "".join(self.box(b["x"] - b["w"] / 2, b["y"] - b["d"] / 2, b["x"] + b["w"] / 2, b["y"] + b["d"] / 2, "#f3aaa4", f'stroke="{INK}"') for b in t["blocks"])
+        return out
 
     def rib(self, r, reach):
         across = r["wall"] in ("front", "back")
@@ -121,9 +122,8 @@ def drawer(id, title):
             out += leader(p.at(face, y), p.at(face, r["at"]))
         out += tag(letter, *p.at(face - sign * 32, y), p.projection(r), -sign)
     strips = tub["blocks"]
-    x, y = p.at(-124, 74)
-    out += tag("H", x, y) + text(x, y - 46, "strips on the floor?", 18, colour=BLUE) + text(x, y - 26, f"{strips[0]['top']:g} mm tall in the model" if strips else "none in the model", 18, colour=BLUE)
-    low = f" Pink: low parts, up to {strips[0]['top']:g} mm tall." if strips else ""
+    out += tag("H", *p.at(strips[0]["x"], 74), strips[0]["top"])
+    low = " Pink: strips, fins and gussets on the floor."
     return page(W, H, title, out + text(W / 2, H - 72, "Front of the drawer (handle)", 18) + text(W / 2, H - 30, f"Red: separator holders. Grey: housings of the drawer slides.{low}", 17))
 
 

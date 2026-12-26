@@ -7,6 +7,16 @@
    "url": "https://www.milwaukeetool.com/-/media/PDFs/Sizing-Charts/Summer-2023_PACKOUT-Dimension-Catalog.pdf"
   },
   {
+   "name": "Milwaukee socket tray",
+   "title": "Tray 48-22-0150T for the 4-drawer box, photos and dimensions",
+   "url": "https://www.toolnut.com/products/77-pc-1-4-3-8-1-2-drive-metric-socket-set-with-tray-for-packout-drawers"
+  },
+  {
+   "name": "ToolGuyd",
+   "title": "Article on the 4-drawer and multi-depth boxes",
+   "url": "https://toolguyd.com/milwaukee-packout-drawer-tool-box-expansion-2023/"
+  },
+  {
    "name": "electronsmith",
    "title": "Replica bin, STEP files",
    "url": "https://github.com/electronsmith/Packout-Bin-STEP-Files"
@@ -498,7 +508,7 @@
      ]
     }
    ],
-   "holders": "The catalog photo shows no separator holders."
+   "holders": "The catalog photo shows no separator holders. Small marks 10 to 15 mm below the rim are probably ledges for a removable tray. How far they stand out is not known, and the model leaves them out. An insert up to 80 mm tall stays below them."
   },
   {
    "id": "organizer-large",
@@ -549,7 +559,7 @@
      ]
     }
    ],
-   "holders": "The catalog photo shows no separator holders."
+   "holders": "The catalog photo shows no separator holders. Small marks 10 to 15 mm below the rim are probably ledges for a removable tray. How far they stand out is not known, and the model leaves them out. An insert up to 80 mm tall stays below them."
   },
   {
    "id": "drawer-3",
@@ -560,184 +570,204 @@
    ],
    "confidence": "photo-measured",
    "tub": {
-    "width": 414,
-    "depth": 317.5,
+    "width": 421.6,
+    "depth": 323,
     "height": 76.2,
     "corner": 12,
-    "bevel_run": 2.0,
-    "bevel_rise": 76.2,
+    "bevel_run": 5.5,
+    "bevel_rise": 5.5,
     "insert_height": 76.2,
     "ribs": [
      {
       "wall": "front",
-      "at": -69,
-      "width": 14,
-      "reach": 11,
+      "at": -69.8,
+      "width": 12,
+      "reach": 6.5,
       "top": 76.2,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "kind": "pair"
      },
      {
       "wall": "front",
-      "at": 69,
-      "width": 14,
-      "reach": 11,
+      "at": 69.8,
+      "width": 12,
+      "reach": 6.5,
       "top": 76.2,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "kind": "pair"
      },
      {
       "wall": "back",
-      "at": -69,
-      "width": 14,
-      "reach": 11,
+      "at": -69.8,
+      "width": 12,
+      "reach": 6.5,
       "top": 76.2,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "kind": "pair"
      },
      {
       "wall": "back",
-      "at": 69,
-      "width": 14,
-      "reach": 11,
+      "at": 69.8,
+      "width": 12,
+      "reach": 6.5,
       "top": 76.2,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "kind": "pair"
      },
      {
       "wall": "left",
-      "at": -54,
-      "width": 14,
-      "reach": 11,
+      "at": -56,
+      "width": 12,
+      "reach": 6.5,
       "top": 76.2,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "kind": "pair"
      },
      {
       "wall": "left",
-      "at": 54,
-      "width": 14,
-      "reach": 11,
+      "at": 56,
+      "width": 12,
+      "reach": 6.5,
       "top": 76.2,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "kind": "pair"
      },
      {
       "wall": "right",
-      "at": -54,
-      "width": 14,
-      "reach": 11,
+      "at": -56,
+      "width": 12,
+      "reach": 6.5,
       "top": 76.2,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "kind": "pair"
      },
      {
       "wall": "right",
-      "at": 54,
-      "width": 14,
-      "reach": 11,
+      "at": 56,
+      "width": 12,
+      "reach": 6.5,
       "top": 76.2,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "kind": "pair"
      },
      {
       "wall": "left",
-      "at": -115.5,
-      "width": 61,
-      "reach": 7.5,
-      "top": 50,
+      "at": -112,
+      "width": 52,
+      "reach": 5.5,
+      "top": 54,
       "kind": "housing"
      },
      {
       "wall": "left",
-      "at": 90.5,
-      "width": 87,
-      "reach": 7.5,
-      "top": 50,
+      "at": 112,
+      "width": 52,
+      "reach": 5.5,
+      "top": 54,
       "kind": "housing"
      },
      {
       "wall": "right",
-      "at": -115.5,
-      "width": 61,
-      "reach": 7.5,
-      "top": 50,
+      "at": -112,
+      "width": 52,
+      "reach": 5.5,
+      "top": 54,
       "kind": "housing"
      },
      {
       "wall": "right",
-      "at": 90.5,
-      "width": 87,
-      "reach": 7.5,
-      "top": 50,
+      "at": 112,
+      "width": 52,
+      "reach": 5.5,
+      "top": 54,
       "kind": "housing"
      }
     ],
     "blocks": [
      {
-      "x": -124,
-      "y": -44,
-      "w": 4,
-      "d": 24,
-      "top": 3,
+      "x": -69.8,
+      "y": 0,
+      "w": 20,
+      "d": 323,
+      "top": 7.5,
+      "kind": "ridge"
+     },
+     {
+      "x": 69.8,
+      "y": 0,
+      "w": 20,
+      "d": 323,
+      "top": 7.5,
+      "kind": "ridge"
+     },
+     {
+      "x": -69.8,
+      "y": 151.0,
+      "w": 21.5,
+      "d": 21,
+      "top": 22,
+      "kind": "gusset"
+     },
+     {
+      "x": 69.8,
+      "y": 151.0,
+      "w": 21.5,
+      "d": 21,
+      "top": 22,
+      "kind": "gusset"
+     },
+     {
+      "x": -140,
+      "y": -54.6,
+      "w": 3,
+      "d": 31,
+      "top": 4,
       "kind": "fin"
      },
      {
-      "x": -124,
-      "y": 44,
-      "w": 4,
-      "d": 24,
-      "top": 3,
+      "x": -140,
+      "y": 54.6,
+      "w": 3,
+      "d": 31,
+      "top": 4,
       "kind": "fin"
      },
      {
       "x": 0,
-      "y": -44,
-      "w": 4,
-      "d": 24,
-      "top": 3,
+      "y": -54.6,
+      "w": 3,
+      "d": 31,
+      "top": 4,
       "kind": "fin"
      },
      {
       "x": 0,
-      "y": 44,
-      "w": 4,
-      "d": 24,
-      "top": 3,
+      "y": 54.6,
+      "w": 3,
+      "d": 31,
+      "top": 4,
       "kind": "fin"
      },
      {
-      "x": 124,
-      "y": -44,
-      "w": 4,
-      "d": 24,
-      "top": 3,
+      "x": 140,
+      "y": -54.6,
+      "w": 3,
+      "d": 31,
+      "top": 4,
       "kind": "fin"
      },
      {
-      "x": 124,
-      "y": 44,
-      "w": 4,
-      "d": 24,
-      "top": 3,
+      "x": 140,
+      "y": 54.6,
+      "w": 3,
+      "d": 31,
+      "top": 4,
       "kind": "fin"
      }
     ]
    },
    "evidence": [
     {
-     "what": "Width",
-     "use": 414.0,
-     "note": "16.3 in, from catalog page 12. Milwaukee rounds to 0.1 in.",
+     "what": "Width between walls",
+     "use": 421.6,
+     "note": "Measured just above the bevel at the floor, ±3 mm. The published width is close to the width of the flat floor.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 421.6
+      },
       {
        "from": "Milwaukee catalog",
        "value": 414.0
@@ -745,10 +775,14 @@
      ]
     },
     {
-     "what": "Depth",
-     "use": 317.5,
-     "note": "12.5 in, from the same page.",
+     "what": "Depth between walls",
+     "use": 323,
+     "note": "Measured just above the bevel at the floor, ±3 mm.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 323
+      },
       {
        "from": "Milwaukee catalog",
        "value": 317.5
@@ -767,21 +801,25 @@
      ]
     },
     {
-     "what": "Wall lean, each side",
-     "use": 2.0,
-     "note": "The published size is taken as the size at the rim. The walls lean in by 1.5 degrees, which makes the floor narrower by this amount on each side.",
+     "what": "Bevel at the floor",
+     "use": 5.5,
+     "note": "A 45 degree bevel runs around the edge of the floor. The two photo readings of its height are 4 and 6 mm. Above the bevel the walls lean outwards by about 1.5 degrees. The model has upright walls, so the insert has up to 2 mm more room at the rim of a 3-drawer box.",
      "readings": [
       {
-       "from": "KevinPuklicz drawer planner",
-       "value": 2.0
+       "from": "Photos of a 3-drawer box with a tape measure, width of the bevel",
+       "value": 5.5
       }
      ]
     },
     {
      "what": "Holder position, front and back",
-     "use": 69,
-     "note": "Distance from the centre of the wall. The photos of two boxes agree and show three compartments of equal width. The drawer planner differs by 26 mm and is not used.",
+     "use": 69.8,
+     "note": "Distance from the centre of the wall. The readings from catalog photos assume a drawer 414 mm wide. Scaled to the measured width they become 70 mm.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 69.8
+      },
       {
        "from": "Milwaukee catalog photo, 3-drawer box, ±0.6",
        "value": 68.8
@@ -793,14 +831,22 @@
       {
        "from": "KevinPuklicz drawer planner",
        "value": 95
+      },
+      {
+       "from": "Milwaukee socket tray, inner grooves, ±3",
+       "value": 71
       }
      ]
     },
     {
      "what": "Holder position, sides",
-     "use": 54,
-     "note": "Distance from the centre of the wall.",
+     "use": 56,
+     "note": "Distance from the centre of the wall, ±3 mm.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 56
+      },
       {
        "from": "Milwaukee catalog photo, 3-drawer box, ±0.6",
        "value": 54.0
@@ -821,9 +867,13 @@
     },
     {
      "what": "Holder projection",
-     "use": 11,
-     "note": "How far the holder stands out from the wall. The value is the gap that the drawer planner leaves for the holders. In the photos they stand out 5 to 8 mm.",
+     "use": 6.5,
+     "note": "How far the holder stands out from the wall. The holder is 11 mm wide and the model has 12.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 5.8
+      },
       {
        "from": "Milwaukee catalog photo",
        "value": 6.5
@@ -835,10 +885,40 @@
      ]
     },
     {
-     "what": "Floor fin height",
-     "use": 3,
-     "note": "The drawer planner lists fins 4 mm wide and 24 mm long. The 3-drawer photo shows a low strip on the floor in line with the separator. The model has six fins where the planner puts them, and a strip of the same length at each holder.",
+     "what": "Floor strip height",
+     "use": 7.5,
+     "note": "A strip 20 mm wide at its base runs across the full depth of the floor between each front holder and the one behind it. It narrows to 10 mm at the top. The two solutions of the photos give 6.4 and 8.5 mm.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure, low",
+       "value": 6.4
+      },
+      {
+       "from": "Photos of a 3-drawer box with a tape measure, high",
+       "value": 8.5
+      }
+     ]
+    },
+    {
+     "what": "Gusset height",
+     "use": 22,
+     "note": "Two triangular ribs stand beside each back holder and reach 21 mm from the wall along the floor. The height is an estimate, ±5 mm. The front holders have none in the photos.",
+     "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 22
+      }
+     ]
+    },
+    {
+     "what": "Floor fin height",
+     "use": 4,
+     "note": "Six fins 3 mm wide and 31 mm long stand on the floor, at the centre and 140 mm either side.",
+     "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 4
+      },
       {
        "from": "KevinPuklicz drawer planner",
        "value": 3
@@ -847,9 +927,13 @@
     },
     {
      "what": "Slide housing height",
-     "use": 50,
-     "note": "Two raised housings for the drawer slides stand low on each side wall. The housing is visible in the 3-drawer photo. The other side wall is assumed to match.",
+     "use": 54,
+     "note": "Two raised housings for the drawer slides stand low on each side wall.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 53.5
+      },
       {
        "from": "Milwaukee catalog photo, front",
        "value": 49.7
@@ -863,7 +947,7 @@
     {
      "what": "Slide housing projection",
      "use": 5.5,
-     "note": "How far the housings stand out from the wall. The higher reading is used, because a gap that is too wide is harmless and one that is too narrow stops the insert. The model adds the wall lean.",
+     "note": "How far the housings stand out from the wall. The higher reading is used, because a gap that is too wide is harmless and one that is too narrow stops the insert.",
      "readings": [
       {
        "from": "Milwaukee catalog photo, 4-drawer box, low estimate",
@@ -877,25 +961,21 @@
     },
     {
      "what": "Slide housing position",
-     "use": 85,
-     "note": "The front housing ends 85 mm in front of the centre and is assumed to start at the corner, which the front wall hides. The rear one ends 134 mm behind the centre and is assumed to start at the holder, because the separator hides that end.",
+     "use": 112,
+     "note": "Distance from the centre of the wall to the middle of the housing, which is 48 mm wide. The model has 52.",
      "readings": [
       {
-       "from": "Milwaukee catalog photo, 4-drawer box, end of the front housing",
-       "value": 86
+       "from": "Photos of a 3-drawer box with a tape measure, front",
+       "value": 114
       },
       {
-       "from": "Milwaukee catalog photo, multi-depth box, end of the front housing",
-       "value": 86.8
-      },
-      {
-       "from": "Milwaukee catalog photo, 3-drawer box, end of the front housing",
-       "value": 88.8
+       "from": "Photos of a 3-drawer box with a tape measure, back",
+       "value": 110
       }
      ]
     }
    ],
-   "holders": "Two separator holders stand on each wall and divide the drawer three by three. Each side wall also has two housings for the drawer slides, which stand out 2 to 5 mm. Fins 3 mm tall stand on the floor."
+   "holders": "Two separator holders stand on each wall and divide the drawer three by three. A strip on the floor joins each front holder to the one behind it, with two triangular ribs at its back end. Six small fins stand on the floor. Each side wall also has two housings for the drawer slides."
   },
   {
    "id": "drawer-2",
@@ -904,186 +984,206 @@
    "skus": [
     "48-22-8442"
    ],
-   "confidence": "photo-measured",
+   "confidence": "estimated",
    "tub": {
-    "width": 414,
-    "depth": 317.5,
+    "width": 421.6,
+    "depth": 323,
     "height": 127.0,
     "corner": 12,
-    "bevel_run": 3.3,
-    "bevel_rise": 127.0,
+    "bevel_run": 5.5,
+    "bevel_rise": 5.5,
     "insert_height": 127.0,
     "ribs": [
      {
       "wall": "front",
-      "at": -69,
-      "width": 14,
-      "reach": 11,
+      "at": -69.8,
+      "width": 12,
+      "reach": 6.5,
       "top": 127.0,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "kind": "pair"
      },
      {
       "wall": "front",
-      "at": 69,
-      "width": 14,
-      "reach": 11,
+      "at": 69.8,
+      "width": 12,
+      "reach": 6.5,
       "top": 127.0,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "kind": "pair"
      },
      {
       "wall": "back",
-      "at": -69,
-      "width": 14,
-      "reach": 11,
+      "at": -69.8,
+      "width": 12,
+      "reach": 6.5,
       "top": 127.0,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "kind": "pair"
      },
      {
       "wall": "back",
-      "at": 69,
-      "width": 14,
-      "reach": 11,
+      "at": 69.8,
+      "width": 12,
+      "reach": 6.5,
       "top": 127.0,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "kind": "pair"
      },
      {
       "wall": "left",
-      "at": -54,
-      "width": 14,
-      "reach": 11,
+      "at": -56,
+      "width": 12,
+      "reach": 6.5,
       "top": 127.0,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "kind": "pair"
      },
      {
       "wall": "left",
-      "at": 54,
-      "width": 14,
-      "reach": 11,
+      "at": 56,
+      "width": 12,
+      "reach": 6.5,
       "top": 127.0,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "kind": "pair"
      },
      {
       "wall": "right",
-      "at": -54,
-      "width": 14,
-      "reach": 11,
+      "at": -56,
+      "width": 12,
+      "reach": 6.5,
       "top": 127.0,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "kind": "pair"
      },
      {
       "wall": "right",
-      "at": 54,
-      "width": 14,
-      "reach": 11,
+      "at": 56,
+      "width": 12,
+      "reach": 6.5,
       "top": 127.0,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "kind": "pair"
      },
      {
       "wall": "left",
-      "at": -115.5,
-      "width": 61,
-      "reach": 8.8,
+      "at": -112,
+      "width": 52,
+      "reach": 5.5,
       "top": 90,
       "kind": "housing"
      },
      {
       "wall": "left",
-      "at": 90.5,
-      "width": 87,
-      "reach": 8.8,
+      "at": 112,
+      "width": 52,
+      "reach": 5.5,
       "top": 90,
       "kind": "housing"
      },
      {
       "wall": "right",
-      "at": -115.5,
-      "width": 61,
-      "reach": 8.8,
+      "at": -112,
+      "width": 52,
+      "reach": 5.5,
       "top": 90,
       "kind": "housing"
      },
      {
       "wall": "right",
-      "at": 90.5,
-      "width": 87,
-      "reach": 8.8,
+      "at": 112,
+      "width": 52,
+      "reach": 5.5,
       "top": 90,
       "kind": "housing"
      }
     ],
     "blocks": [
      {
-      "x": -124,
-      "y": -44,
-      "w": 4,
-      "d": 24,
-      "top": 3,
+      "x": -69.8,
+      "y": 0,
+      "w": 20,
+      "d": 323,
+      "top": 7.5,
+      "kind": "ridge"
+     },
+     {
+      "x": 69.8,
+      "y": 0,
+      "w": 20,
+      "d": 323,
+      "top": 7.5,
+      "kind": "ridge"
+     },
+     {
+      "x": -69.8,
+      "y": 151.0,
+      "w": 21.5,
+      "d": 21,
+      "top": 22,
+      "kind": "gusset"
+     },
+     {
+      "x": 69.8,
+      "y": 151.0,
+      "w": 21.5,
+      "d": 21,
+      "top": 22,
+      "kind": "gusset"
+     },
+     {
+      "x": -140,
+      "y": -54.6,
+      "w": 3,
+      "d": 31,
+      "top": 4,
       "kind": "fin"
      },
      {
-      "x": -124,
-      "y": 44,
-      "w": 4,
-      "d": 24,
-      "top": 3,
+      "x": -140,
+      "y": 54.6,
+      "w": 3,
+      "d": 31,
+      "top": 4,
       "kind": "fin"
      },
      {
       "x": 0,
-      "y": -44,
-      "w": 4,
-      "d": 24,
-      "top": 3,
+      "y": -54.6,
+      "w": 3,
+      "d": 31,
+      "top": 4,
       "kind": "fin"
      },
      {
       "x": 0,
-      "y": 44,
-      "w": 4,
-      "d": 24,
-      "top": 3,
+      "y": 54.6,
+      "w": 3,
+      "d": 31,
+      "top": 4,
       "kind": "fin"
      },
      {
-      "x": 124,
-      "y": -44,
-      "w": 4,
-      "d": 24,
-      "top": 3,
+      "x": 140,
+      "y": -54.6,
+      "w": 3,
+      "d": 31,
+      "top": 4,
       "kind": "fin"
      },
      {
-      "x": 124,
-      "y": 44,
-      "w": 4,
-      "d": 24,
-      "top": 3,
+      "x": 140,
+      "y": 54.6,
+      "w": 3,
+      "d": 31,
+      "top": 4,
       "kind": "fin"
      }
     ]
    },
    "evidence": [
     {
-     "what": "Width",
-     "use": 414.0,
-     "note": "16.3 in, from catalog page 13. Milwaukee rounds to 0.1 in.",
+     "what": "Width between walls",
+     "use": 421.6,
+     "note": "Measured just above the bevel at the floor, ±3 mm. The published width is close to the width of the flat floor. Measured in a 3-drawer box and assumed equal here, because Milwaukee publishes the same interior width and depth.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 421.6
+      },
       {
        "from": "Milwaukee catalog",
        "value": 414.0
@@ -1091,10 +1191,14 @@
      ]
     },
     {
-     "what": "Depth",
-     "use": 317.5,
-     "note": "12.5 in, from the same page.",
+     "what": "Depth between walls",
+     "use": 323,
+     "note": "Measured just above the bevel at the floor, ±3 mm. Measured in a 3-drawer box and assumed equal here, because Milwaukee publishes the same interior width and depth.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 323
+      },
       {
        "from": "Milwaukee catalog",
        "value": 317.5
@@ -1104,7 +1208,7 @@
     {
      "what": "Height",
      "use": 127.0,
-     "note": "5 in, from the same page.",
+     "note": "5 in. The 2-drawer box and the multi-depth box have the same deep drawer, and Milwaukee publishes the same height for both.",
      "readings": [
       {
        "from": "Milwaukee catalog",
@@ -1113,21 +1217,25 @@
      ]
     },
     {
-     "what": "Wall lean, each side",
-     "use": 3.3,
-     "note": "The published size is taken as the size at the rim. The walls lean in by 1.5 degrees, which makes the floor narrower by this amount on each side.",
+     "what": "Bevel at the floor",
+     "use": 5.5,
+     "note": "A 45 degree bevel runs around the edge of the floor. The two photo readings of its height are 4 and 6 mm. Above the bevel the walls lean outwards by about 1.5 degrees. The model has upright walls, so the insert has up to 2 mm more room at the rim of a 3-drawer box. Measured in a 3-drawer box and assumed equal here, because Milwaukee publishes the same interior width and depth.",
      "readings": [
       {
-       "from": "KevinPuklicz drawer planner",
-       "value": 3.3
+       "from": "Photos of a 3-drawer box with a tape measure, width of the bevel",
+       "value": 5.5
       }
      ]
     },
     {
      "what": "Holder position, front and back",
-     "use": 69,
-     "note": "Distance from the centre of the wall. The photos of two boxes agree and show three compartments of equal width. The drawer planner differs by 26 mm and is not used.",
+     "use": 69.8,
+     "note": "Distance from the centre of the wall. The readings from catalog photos assume a drawer 414 mm wide. Scaled to the measured width they become 70 mm.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 69.8
+      },
       {
        "from": "Milwaukee catalog photo, 3-drawer box, ±0.6",
        "value": 68.8
@@ -1139,14 +1247,22 @@
       {
        "from": "KevinPuklicz drawer planner",
        "value": 95
+      },
+      {
+       "from": "Milwaukee socket tray, inner grooves, ±3",
+       "value": 71
       }
      ]
     },
     {
      "what": "Holder position, sides",
-     "use": 54,
-     "note": "Distance from the centre of the wall.",
+     "use": 56,
+     "note": "Distance from the centre of the wall, ±3 mm.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 56
+      },
       {
        "from": "Milwaukee catalog photo, 3-drawer box, ±0.6",
        "value": 54.0
@@ -1167,9 +1283,13 @@
     },
     {
      "what": "Holder projection",
-     "use": 11,
-     "note": "How far the holder stands out from the wall. The value is the gap that the drawer planner leaves for the holders. In the photos they stand out 5 to 8 mm.",
+     "use": 6.5,
+     "note": "How far the holder stands out from the wall. The holder is 11 mm wide and the model has 12.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 5.8
+      },
       {
        "from": "Milwaukee catalog photo",
        "value": 6.5
@@ -1181,10 +1301,40 @@
      ]
     },
     {
-     "what": "Floor fin height",
-     "use": 3,
-     "note": "The drawer planner lists fins 4 mm wide and 24 mm long. The 3-drawer photo shows a low strip on the floor in line with the separator. The model has six fins where the planner puts them, and a strip of the same length at each holder.",
+     "what": "Floor strip height",
+     "use": 7.5,
+     "note": "A strip 20 mm wide at its base runs across the full depth of the floor between each front holder and the one behind it. It narrows to 10 mm at the top. The two solutions of the photos give 6.4 and 8.5 mm. Assumed to match the 3-drawer box.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure, low",
+       "value": 6.4
+      },
+      {
+       "from": "Photos of a 3-drawer box with a tape measure, high",
+       "value": 8.5
+      }
+     ]
+    },
+    {
+     "what": "Gusset height",
+     "use": 22,
+     "note": "Two triangular ribs stand beside each back holder and reach 21 mm from the wall along the floor. The height is an estimate, ±5 mm. The front holders have none in the photos. Assumed to match the 3-drawer box.",
+     "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 22
+      }
+     ]
+    },
+    {
+     "what": "Floor fin height",
+     "use": 4,
+     "note": "Six fins 3 mm wide and 31 mm long stand on the floor, at the centre and 140 mm either side. Assumed to match the 3-drawer box.",
+     "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 4
+      },
       {
        "from": "KevinPuklicz drawer planner",
        "value": 3
@@ -1205,7 +1355,7 @@
     {
      "what": "Slide housing projection",
      "use": 5.5,
-     "note": "How far the housings stand out from the wall. The higher reading is used, because a gap that is too wide is harmless and one that is too narrow stops the insert. The model adds the wall lean.",
+     "note": "How far the housings stand out from the wall. The higher reading is used, because a gap that is too wide is harmless and one that is too narrow stops the insert.",
      "readings": [
       {
        "from": "Milwaukee catalog photo, 4-drawer box, low estimate",
@@ -1219,25 +1369,21 @@
     },
     {
      "what": "Slide housing position",
-     "use": 85,
-     "note": "The front housing ends 85 mm in front of the centre and is assumed to start at the corner, which the front wall hides. The rear one ends 134 mm behind the centre and is assumed to start at the holder, because the separator hides that end.",
+     "use": 112,
+     "note": "Distance from the centre of the wall to the middle of the housing, which is 48 mm wide. The model has 52.",
      "readings": [
       {
-       "from": "Milwaukee catalog photo, 4-drawer box, end of the front housing",
-       "value": 86
+       "from": "Photos of a 3-drawer box with a tape measure, front",
+       "value": 114
       },
       {
-       "from": "Milwaukee catalog photo, multi-depth box, end of the front housing",
-       "value": 86.8
-      },
-      {
-       "from": "Milwaukee catalog photo, 3-drawer box, end of the front housing",
-       "value": 88.8
+       "from": "Photos of a 3-drawer box with a tape measure, back",
+       "value": 110
       }
      ]
     }
    ],
-   "holders": "Two separator holders stand on each wall and divide the drawer three by three. Their positions are taken from the 3-drawer box, which is divided the same way. Each side wall also has two housings for the drawer slides, which stand out 2 to 5 mm. Fins 3 mm tall stand on the floor."
+   "holders": "Two separator holders stand on each wall and divide the drawer three by three. A strip on the floor joins each front holder to the one behind it, with two triangular ribs at its back end. Six small fins stand on the floor. Each side wall also has two housings for the drawer slides."
   },
   {
    "id": "drawer-4",
@@ -1248,135 +1394,164 @@
    ],
    "confidence": "photo-measured",
    "tub": {
-    "width": 414,
-    "depth": 317.5,
+    "width": 421.6,
+    "depth": 323,
     "height": 58.4,
     "corner": 12,
-    "bevel_run": 1.5,
-    "bevel_rise": 58.4,
+    "bevel_run": 5.5,
+    "bevel_rise": 5.5,
     "insert_height": 58.4,
     "ribs": [
      {
       "wall": "front",
-      "at": -103,
-      "width": 14,
-      "reach": 11,
-      "top": 45,
+      "at": -106,
+      "width": 12,
+      "reach": 6.5,
+      "top": 58.4,
       "kind": "pair"
      },
      {
       "wall": "front",
       "at": 0,
-      "width": 14,
-      "reach": 11,
-      "top": 45,
+      "width": 12,
+      "reach": 6.5,
+      "top": 58.4,
       "kind": "pair"
      },
      {
       "wall": "front",
-      "at": 103,
-      "width": 14,
-      "reach": 11,
-      "top": 45,
+      "at": 106,
+      "width": 12,
+      "reach": 6.5,
+      "top": 58.4,
       "kind": "pair"
      },
      {
       "wall": "back",
-      "at": -103,
-      "width": 14,
-      "reach": 11,
-      "top": 45,
+      "at": -106,
+      "width": 12,
+      "reach": 6.5,
+      "top": 58.4,
       "kind": "pair"
      },
      {
       "wall": "back",
       "at": 0,
-      "width": 14,
-      "reach": 11,
-      "top": 45,
+      "width": 12,
+      "reach": 6.5,
+      "top": 58.4,
       "kind": "pair"
      },
      {
       "wall": "back",
-      "at": 103,
-      "width": 14,
-      "reach": 11,
-      "top": 45,
+      "at": 106,
+      "width": 12,
+      "reach": 6.5,
+      "top": 58.4,
       "kind": "pair"
      },
      {
       "wall": "left",
-      "at": -54,
-      "width": 14,
-      "reach": 11,
-      "top": 45,
+      "at": -56,
+      "width": 12,
+      "reach": 6.5,
+      "top": 58.4,
       "kind": "pair"
      },
      {
       "wall": "left",
-      "at": 54,
-      "width": 14,
-      "reach": 11,
-      "top": 45,
+      "at": 56,
+      "width": 12,
+      "reach": 6.5,
+      "top": 58.4,
       "kind": "pair"
      },
      {
       "wall": "right",
-      "at": -54,
-      "width": 14,
-      "reach": 11,
-      "top": 45,
+      "at": -56,
+      "width": 12,
+      "reach": 6.5,
+      "top": 58.4,
       "kind": "pair"
      },
      {
       "wall": "right",
-      "at": 54,
-      "width": 14,
-      "reach": 11,
-      "top": 45,
+      "at": 56,
+      "width": 12,
+      "reach": 6.5,
+      "top": 58.4,
       "kind": "pair"
      },
      {
       "wall": "left",
-      "at": -115.5,
-      "width": 61,
-      "reach": 7.0,
-      "top": 31,
+      "at": -112,
+      "width": 52,
+      "reach": 5.5,
+      "top": 48,
       "kind": "housing"
      },
      {
       "wall": "left",
-      "at": 90.5,
-      "width": 87,
-      "reach": 7.0,
-      "top": 45,
+      "at": 112,
+      "width": 52,
+      "reach": 5.5,
+      "top": 48,
       "kind": "housing"
      },
      {
       "wall": "right",
-      "at": -115.5,
-      "width": 61,
-      "reach": 7.0,
-      "top": 31,
+      "at": -112,
+      "width": 52,
+      "reach": 5.5,
+      "top": 48,
       "kind": "housing"
      },
      {
       "wall": "right",
-      "at": 90.5,
-      "width": 87,
-      "reach": 7.0,
-      "top": 45,
+      "at": 112,
+      "width": 52,
+      "reach": 5.5,
+      "top": 48,
       "kind": "housing"
      }
     ],
-    "blocks": []
+    "blocks": [
+     {
+      "x": -106,
+      "y": 0,
+      "w": 17,
+      "d": 323,
+      "top": 5,
+      "kind": "ridge"
+     },
+     {
+      "x": 0,
+      "y": 0,
+      "w": 17,
+      "d": 323,
+      "top": 5,
+      "kind": "ridge"
+     },
+     {
+      "x": 106,
+      "y": 0,
+      "w": 17,
+      "d": 323,
+      "top": 5,
+      "kind": "ridge"
+     }
+    ]
    },
    "evidence": [
     {
-     "what": "Width",
-     "use": 414.0,
-     "note": "16.3 in, from catalog page 10. Milwaukee rounds to 0.1 in.",
+     "what": "Width between walls",
+     "use": 421.6,
+     "note": "Measured just above the bevel at the floor, ±3 mm. The published width is close to the width of the flat floor. Measured in a 3-drawer box and assumed equal here, because Milwaukee publishes the same interior width and depth.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 421.6
+      },
       {
        "from": "Milwaukee catalog",
        "value": 414.0
@@ -1384,10 +1559,14 @@
      ]
     },
     {
-     "what": "Depth",
-     "use": 317.5,
-     "note": "12.5 in, from the same page.",
+     "what": "Depth between walls",
+     "use": 323,
+     "note": "Measured just above the bevel at the floor, ±3 mm. Measured in a 3-drawer box and assumed equal here, because Milwaukee publishes the same interior width and depth.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 323
+      },
       {
        "from": "Milwaukee catalog",
        "value": 317.5
@@ -1397,45 +1576,61 @@
     {
      "what": "Height",
      "use": 58.4,
-     "note": "2.3 in, from the same page.",
+     "note": "The multi-depth box has the same shallow drawers as the 4-drawer box. Milwaukee publishes 2.3 in for one box and 2.5 in for the other. The lower value is used, because an insert of that height fits below the rim under either figure, and it agrees with the photo.",
      "readings": [
       {
-       "from": "Milwaukee catalog",
+       "from": "Milwaukee catalog, 4-drawer box",
        "value": 58.4
+      },
+      {
+       "from": "Milwaukee catalog, multi-depth box",
+       "value": 63.5
+      },
+      {
+       "from": "Photo of the shallow drawer, ±2",
+       "value": 59.2
       }
      ]
     },
     {
-     "what": "Wall lean, each side",
-     "use": 1.5,
-     "note": "The published size is taken as the size at the rim. The walls lean in by 1.5 degrees, which makes the floor narrower by this amount on each side.",
+     "what": "Bevel at the floor",
+     "use": 5.5,
+     "note": "A 45 degree bevel runs around the edge of the floor. The two photo readings of its height are 4 and 6 mm. Above the bevel the walls lean outwards by about 1.5 degrees. The model has upright walls, so the insert has up to 2 mm more room at the rim of a 3-drawer box. Measured in a 3-drawer box and assumed equal here, because Milwaukee publishes the same interior width and depth.",
      "readings": [
       {
-       "from": "KevinPuklicz drawer planner",
-       "value": 1.5
+       "from": "Photos of a 3-drawer box with a tape measure, width of the bevel",
+       "value": 5.5
       }
      ]
     },
     {
      "what": "Holder position, front and back",
-     "use": 103,
-     "note": "Distance of the outer holders from the centre of the wall. A third holder stands at the centre. The drawer planner lists only two holders per wall, but the photo shows three.",
+     "use": 106,
+     "note": "Distance of the outer holders from the centre of the wall, ±2 mm. A third holder stands at the centre. The tray that Milwaukee sells for the 4-drawer box has a groove at the centre and one about 110 mm either side.",
      "readings": [
       {
-       "from": "Milwaukee catalog photo, ±0.9",
-       "value": 102.9
+       "from": "Photo of the shallow drawer",
+       "value": 106
       },
       {
-       "from": "KevinPuklicz drawer planner",
-       "value": 95
+       "from": "Milwaukee catalog photo, 4-drawer box, scaled to the measured width",
+       "value": 105
+      },
+      {
+       "from": "Milwaukee socket tray, outer grooves, ±3",
+       "value": 110
       }
      ]
     },
     {
      "what": "Holder position, sides",
-     "use": 54,
-     "note": "Distance from the centre of the wall.",
+     "use": 56,
+     "note": "Distance from the centre of the wall, ±3 mm.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 56
+      },
       {
        "from": "Milwaukee catalog photo, 3-drawer box, ±0.6",
        "value": 54.0
@@ -1456,9 +1651,13 @@
     },
     {
      "what": "Holder projection",
-     "use": 11,
-     "note": "How far the holder stands out from the wall. The value is the gap that the drawer planner leaves for the holders. In the photos they stand out 5 to 8 mm.",
+     "use": 6.5,
+     "note": "How far the holder stands out from the wall. The holder is 11 mm wide and the model has 12.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 5.8
+      },
       {
        "from": "Milwaukee catalog photo",
        "value": 6.5
@@ -1471,9 +1670,13 @@
     },
     {
      "what": "Holder height",
-     "use": 45,
-     "note": "The holders end below the rim. The higher reading is rounded up, because a cavity that is too tall still fits.",
+     "use": 58.4,
+     "note": "The holders end about 5 mm below the rim. The model extends them to the rim, because a groove that is too tall still fits. Separators hide the upper end in the catalog photo, so its readings are too low.",
      "readings": [
+      {
+       "from": "Photo of the shallow drawer, ±3",
+       "value": 54
+      },
       {
        "from": "Milwaukee catalog photo, front left",
        "value": 37.2
@@ -1485,39 +1688,39 @@
      ]
     },
     {
-     "what": "Floor fins",
-     "use": 0,
-     "note": "The floor of the open compartments is flat in the photo, also where the drawer planner puts a fin. The separators hide the rest.",
+     "what": "Floor strip height",
+     "use": 5,
+     "note": "A strip 17 mm wide runs across the full depth of the floor between each front holder and the one behind it. The height is an estimate, ±2 mm. This drawer has no gussets and no floor fins.",
      "readings": [
       {
-       "from": "Milwaukee catalog photo",
-       "value": 0
-      },
-      {
-       "from": "KevinPuklicz drawer planner",
-       "value": 3
+       "from": "Photo of the shallow drawer",
+       "value": 4
       }
      ]
     },
     {
      "what": "Slide housing height",
-     "use": 31,
-     "note": "Two raised housings for the drawer slides stand low on each side wall. The housing is visible in the 4-drawer photo. The other side wall is assumed to match. A small catch above the rear housing reaches 44 mm, so the space for that housing is 45 mm tall.",
+     "use": 48,
+     "note": "Two raised housings for the drawer slides stand low on each side wall. The value includes a small clip above the housing and is an estimate, ±5 mm.",
      "readings": [
       {
-       "from": "Milwaukee catalog photo, front",
+       "from": "Photo of the shallow drawer, top of the clip",
+       "value": 47
+      },
+      {
+       "from": "Milwaukee catalog photo, 4-drawer box, housing",
        "value": 28.4
       },
       {
-       "from": "Milwaukee catalog photo, back",
-       "value": 27.8
+       "from": "Milwaukee catalog photo, 4-drawer box, catch above the housing",
+       "value": 44
       }
      ]
     },
     {
      "what": "Slide housing projection",
      "use": 5.5,
-     "note": "How far the housings stand out from the wall. The higher reading is used, because a gap that is too wide is harmless and one that is too narrow stops the insert. The model adds the wall lean.",
+     "note": "How far the housings stand out from the wall. The higher reading is used, because a gap that is too wide is harmless and one that is too narrow stops the insert.",
      "readings": [
       {
        "from": "Milwaukee catalog photo, 4-drawer box, low estimate",
@@ -1531,25 +1734,21 @@
     },
     {
      "what": "Slide housing position",
-     "use": 85,
-     "note": "The front housing ends 85 mm in front of the centre and is assumed to start at the corner, which the front wall hides. The rear one ends 134 mm behind the centre and is assumed to start at the holder, because the separator hides that end.",
+     "use": 112,
+     "note": "Distance from the centre of the wall to the middle of the housing, which is 48 mm wide. The model has 52.",
      "readings": [
       {
-       "from": "Milwaukee catalog photo, 4-drawer box, end of the front housing",
-       "value": 86
+       "from": "Photos of a 3-drawer box with a tape measure, front",
+       "value": 114
       },
       {
-       "from": "Milwaukee catalog photo, multi-depth box, end of the front housing",
-       "value": 86.8
-      },
-      {
-       "from": "Milwaukee catalog photo, 3-drawer box, end of the front housing",
-       "value": 88.8
+       "from": "Photos of a 3-drawer box with a tape measure, back",
+       "value": 110
       }
      ]
     }
    ],
-   "holders": "Three separator holders stand on the front and back walls and two on each side wall. They divide the drawer four by three. Each side wall also has two housings for the drawer slides, which stand out 2 to 5 mm."
+   "holders": "Three separator holders stand on the front and back walls and two on each side wall. They divide the drawer into four columns and three rows. A strip on the floor joins each front holder to the one behind it. Each side wall also has two housings for the drawer slides."
   },
   {
    "id": "drawer-multi-deep",
@@ -1558,186 +1757,206 @@
    "skus": [
     "48-22-8447"
    ],
-   "confidence": "photo-measured",
+   "confidence": "estimated",
    "tub": {
-    "width": 414,
-    "depth": 317.5,
+    "width": 421.6,
+    "depth": 323,
     "height": 127.0,
     "corner": 12,
-    "bevel_run": 3.3,
-    "bevel_rise": 127.0,
+    "bevel_run": 5.5,
+    "bevel_rise": 5.5,
     "insert_height": 127.0,
     "ribs": [
      {
       "wall": "front",
-      "at": -69,
-      "width": 14,
-      "reach": 11,
+      "at": -69.8,
+      "width": 12,
+      "reach": 6.5,
       "top": 127.0,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "kind": "pair"
      },
      {
       "wall": "front",
-      "at": 69,
-      "width": 14,
-      "reach": 11,
+      "at": 69.8,
+      "width": 12,
+      "reach": 6.5,
       "top": 127.0,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "kind": "pair"
      },
      {
       "wall": "back",
-      "at": -69,
-      "width": 14,
-      "reach": 11,
+      "at": -69.8,
+      "width": 12,
+      "reach": 6.5,
       "top": 127.0,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "kind": "pair"
      },
      {
       "wall": "back",
-      "at": 69,
-      "width": 14,
-      "reach": 11,
+      "at": 69.8,
+      "width": 12,
+      "reach": 6.5,
       "top": 127.0,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "kind": "pair"
      },
      {
       "wall": "left",
-      "at": -54,
-      "width": 14,
-      "reach": 11,
+      "at": -56,
+      "width": 12,
+      "reach": 6.5,
       "top": 127.0,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "kind": "pair"
      },
      {
       "wall": "left",
-      "at": 54,
-      "width": 14,
-      "reach": 11,
+      "at": 56,
+      "width": 12,
+      "reach": 6.5,
       "top": 127.0,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "kind": "pair"
      },
      {
       "wall": "right",
-      "at": -54,
-      "width": 14,
-      "reach": 11,
+      "at": -56,
+      "width": 12,
+      "reach": 6.5,
       "top": 127.0,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "kind": "pair"
      },
      {
       "wall": "right",
-      "at": 54,
-      "width": 14,
-      "reach": 11,
+      "at": 56,
+      "width": 12,
+      "reach": 6.5,
       "top": 127.0,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "kind": "pair"
      },
      {
       "wall": "left",
-      "at": -115.5,
-      "width": 61,
-      "reach": 8.8,
+      "at": -112,
+      "width": 52,
+      "reach": 5.5,
       "top": 90,
       "kind": "housing"
      },
      {
       "wall": "left",
-      "at": 90.5,
-      "width": 87,
-      "reach": 8.8,
+      "at": 112,
+      "width": 52,
+      "reach": 5.5,
       "top": 90,
       "kind": "housing"
      },
      {
       "wall": "right",
-      "at": -115.5,
-      "width": 61,
-      "reach": 8.8,
+      "at": -112,
+      "width": 52,
+      "reach": 5.5,
       "top": 90,
       "kind": "housing"
      },
      {
       "wall": "right",
-      "at": 90.5,
-      "width": 87,
-      "reach": 8.8,
+      "at": 112,
+      "width": 52,
+      "reach": 5.5,
       "top": 90,
       "kind": "housing"
      }
     ],
     "blocks": [
      {
-      "x": -124,
-      "y": -44,
-      "w": 4,
-      "d": 24,
-      "top": 3,
+      "x": -69.8,
+      "y": 0,
+      "w": 20,
+      "d": 323,
+      "top": 7.5,
+      "kind": "ridge"
+     },
+     {
+      "x": 69.8,
+      "y": 0,
+      "w": 20,
+      "d": 323,
+      "top": 7.5,
+      "kind": "ridge"
+     },
+     {
+      "x": -69.8,
+      "y": 151.0,
+      "w": 21.5,
+      "d": 21,
+      "top": 22,
+      "kind": "gusset"
+     },
+     {
+      "x": 69.8,
+      "y": 151.0,
+      "w": 21.5,
+      "d": 21,
+      "top": 22,
+      "kind": "gusset"
+     },
+     {
+      "x": -140,
+      "y": -54.6,
+      "w": 3,
+      "d": 31,
+      "top": 4,
       "kind": "fin"
      },
      {
-      "x": -124,
-      "y": 44,
-      "w": 4,
-      "d": 24,
-      "top": 3,
+      "x": -140,
+      "y": 54.6,
+      "w": 3,
+      "d": 31,
+      "top": 4,
       "kind": "fin"
      },
      {
       "x": 0,
-      "y": -44,
-      "w": 4,
-      "d": 24,
-      "top": 3,
+      "y": -54.6,
+      "w": 3,
+      "d": 31,
+      "top": 4,
       "kind": "fin"
      },
      {
       "x": 0,
-      "y": 44,
-      "w": 4,
-      "d": 24,
-      "top": 3,
+      "y": 54.6,
+      "w": 3,
+      "d": 31,
+      "top": 4,
       "kind": "fin"
      },
      {
-      "x": 124,
-      "y": -44,
-      "w": 4,
-      "d": 24,
-      "top": 3,
+      "x": 140,
+      "y": -54.6,
+      "w": 3,
+      "d": 31,
+      "top": 4,
       "kind": "fin"
      },
      {
-      "x": 124,
-      "y": 44,
-      "w": 4,
-      "d": 24,
-      "top": 3,
+      "x": 140,
+      "y": 54.6,
+      "w": 3,
+      "d": 31,
+      "top": 4,
       "kind": "fin"
      }
     ]
    },
    "evidence": [
     {
-     "what": "Width",
-     "use": 414.0,
-     "note": "16.3 in, from catalog page 11. Milwaukee rounds to 0.1 in.",
+     "what": "Width between walls",
+     "use": 421.6,
+     "note": "Measured just above the bevel at the floor, ±3 mm. The published width is close to the width of the flat floor. Measured in a 3-drawer box and assumed equal here, because Milwaukee publishes the same interior width and depth.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 421.6
+      },
       {
        "from": "Milwaukee catalog",
        "value": 414.0
@@ -1745,10 +1964,14 @@
      ]
     },
     {
-     "what": "Depth",
-     "use": 317.5,
-     "note": "12.5 in, from the same page.",
+     "what": "Depth between walls",
+     "use": 323,
+     "note": "Measured just above the bevel at the floor, ±3 mm. Measured in a 3-drawer box and assumed equal here, because Milwaukee publishes the same interior width and depth.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 323
+      },
       {
        "from": "Milwaukee catalog",
        "value": 317.5
@@ -1758,7 +1981,7 @@
     {
      "what": "Height",
      "use": 127.0,
-     "note": "5 in, from the same page.",
+     "note": "5 in. The 2-drawer box and the multi-depth box have the same deep drawer, and Milwaukee publishes the same height for both.",
      "readings": [
       {
        "from": "Milwaukee catalog",
@@ -1767,21 +1990,25 @@
      ]
     },
     {
-     "what": "Wall lean, each side",
-     "use": 3.3,
-     "note": "The published size is taken as the size at the rim. The walls lean in by 1.5 degrees, which makes the floor narrower by this amount on each side.",
+     "what": "Bevel at the floor",
+     "use": 5.5,
+     "note": "A 45 degree bevel runs around the edge of the floor. The two photo readings of its height are 4 and 6 mm. Above the bevel the walls lean outwards by about 1.5 degrees. The model has upright walls, so the insert has up to 2 mm more room at the rim of a 3-drawer box. Measured in a 3-drawer box and assumed equal here, because Milwaukee publishes the same interior width and depth.",
      "readings": [
       {
-       "from": "KevinPuklicz drawer planner",
-       "value": 3.3
+       "from": "Photos of a 3-drawer box with a tape measure, width of the bevel",
+       "value": 5.5
       }
      ]
     },
     {
      "what": "Holder position, front and back",
-     "use": 69,
-     "note": "Distance from the centre of the wall. The photos of two boxes agree and show three compartments of equal width. The drawer planner differs by 26 mm and is not used.",
+     "use": 69.8,
+     "note": "Distance from the centre of the wall. The readings from catalog photos assume a drawer 414 mm wide. Scaled to the measured width they become 70 mm.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 69.8
+      },
       {
        "from": "Milwaukee catalog photo, 3-drawer box, ±0.6",
        "value": 68.8
@@ -1793,14 +2020,22 @@
       {
        "from": "KevinPuklicz drawer planner",
        "value": 95
+      },
+      {
+       "from": "Milwaukee socket tray, inner grooves, ±3",
+       "value": 71
       }
      ]
     },
     {
      "what": "Holder position, sides",
-     "use": 54,
-     "note": "Distance from the centre of the wall.",
+     "use": 56,
+     "note": "Distance from the centre of the wall, ±3 mm.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 56
+      },
       {
        "from": "Milwaukee catalog photo, 3-drawer box, ±0.6",
        "value": 54.0
@@ -1821,9 +2056,13 @@
     },
     {
      "what": "Holder projection",
-     "use": 11,
-     "note": "How far the holder stands out from the wall. The value is the gap that the drawer planner leaves for the holders. In the photos they stand out 5 to 8 mm.",
+     "use": 6.5,
+     "note": "How far the holder stands out from the wall. The holder is 11 mm wide and the model has 12.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 5.8
+      },
       {
        "from": "Milwaukee catalog photo",
        "value": 6.5
@@ -1835,10 +2074,40 @@
      ]
     },
     {
-     "what": "Floor fin height",
-     "use": 3,
-     "note": "The drawer planner lists fins 4 mm wide and 24 mm long. The 3-drawer photo shows a low strip on the floor in line with the separator. The model has six fins where the planner puts them, and a strip of the same length at each holder.",
+     "what": "Floor strip height",
+     "use": 7.5,
+     "note": "A strip 20 mm wide at its base runs across the full depth of the floor between each front holder and the one behind it. It narrows to 10 mm at the top. The two solutions of the photos give 6.4 and 8.5 mm. Assumed to match the 3-drawer box.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure, low",
+       "value": 6.4
+      },
+      {
+       "from": "Photos of a 3-drawer box with a tape measure, high",
+       "value": 8.5
+      }
+     ]
+    },
+    {
+     "what": "Gusset height",
+     "use": 22,
+     "note": "Two triangular ribs stand beside each back holder and reach 21 mm from the wall along the floor. The height is an estimate, ±5 mm. The front holders have none in the photos. Assumed to match the 3-drawer box.",
+     "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 22
+      }
+     ]
+    },
+    {
+     "what": "Floor fin height",
+     "use": 4,
+     "note": "Six fins 3 mm wide and 31 mm long stand on the floor, at the centre and 140 mm either side. Assumed to match the 3-drawer box.",
+     "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 4
+      },
       {
        "from": "KevinPuklicz drawer planner",
        "value": 3
@@ -1863,7 +2132,7 @@
     {
      "what": "Slide housing projection",
      "use": 5.5,
-     "note": "How far the housings stand out from the wall. The higher reading is used, because a gap that is too wide is harmless and one that is too narrow stops the insert. The model adds the wall lean.",
+     "note": "How far the housings stand out from the wall. The higher reading is used, because a gap that is too wide is harmless and one that is too narrow stops the insert.",
      "readings": [
       {
        "from": "Milwaukee catalog photo, 4-drawer box, low estimate",
@@ -1877,25 +2146,21 @@
     },
     {
      "what": "Slide housing position",
-     "use": 85,
-     "note": "The front housing ends 85 mm in front of the centre and is assumed to start at the corner, which the front wall hides. The rear one ends 134 mm behind the centre and is assumed to start at the holder, because the separator hides that end.",
+     "use": 112,
+     "note": "Distance from the centre of the wall to the middle of the housing, which is 48 mm wide. The model has 52.",
      "readings": [
       {
-       "from": "Milwaukee catalog photo, 4-drawer box, end of the front housing",
-       "value": 86
+       "from": "Photos of a 3-drawer box with a tape measure, front",
+       "value": 114
       },
       {
-       "from": "Milwaukee catalog photo, multi-depth box, end of the front housing",
-       "value": 86.8
-      },
-      {
-       "from": "Milwaukee catalog photo, 3-drawer box, end of the front housing",
-       "value": 88.8
+       "from": "Photos of a 3-drawer box with a tape measure, back",
+       "value": 110
       }
      ]
     }
    ],
-   "holders": "Two separator holders stand on each wall and divide the drawer three by three. Each side wall also has two housings for the drawer slides, which stand out 2 to 5 mm. Fins 3 mm tall stand on the floor."
+   "holders": "Two separator holders stand on each wall and divide the drawer three by three. A strip on the floor joins each front holder to the one behind it, with two triangular ribs at its back end. Six small fins stand on the floor. Each side wall also has two housings for the drawer slides."
   },
   {
    "id": "drawer-multi-shallow",
@@ -1904,186 +2169,166 @@
    "skus": [
     "48-22-8447"
    ],
-   "confidence": "estimated",
+   "confidence": "photo-measured",
    "tub": {
-    "width": 414,
-    "depth": 317.5,
-    "height": 63.5,
+    "width": 421.6,
+    "depth": 323,
+    "height": 58.4,
     "corner": 12,
-    "bevel_run": 1.7,
-    "bevel_rise": 63.5,
-    "insert_height": 63.5,
+    "bevel_run": 5.5,
+    "bevel_rise": 5.5,
+    "insert_height": 58.4,
     "ribs": [
      {
       "wall": "front",
-      "at": -69,
-      "width": 14,
-      "reach": 11,
-      "top": 63.5,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "at": -106,
+      "width": 12,
+      "reach": 6.5,
+      "top": 58.4,
+      "kind": "pair"
      },
      {
       "wall": "front",
-      "at": 69,
-      "width": 14,
-      "reach": 11,
-      "top": 63.5,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "at": 0,
+      "width": 12,
+      "reach": 6.5,
+      "top": 58.4,
+      "kind": "pair"
+     },
+     {
+      "wall": "front",
+      "at": 106,
+      "width": 12,
+      "reach": 6.5,
+      "top": 58.4,
+      "kind": "pair"
      },
      {
       "wall": "back",
-      "at": -69,
-      "width": 14,
-      "reach": 11,
-      "top": 63.5,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "at": -106,
+      "width": 12,
+      "reach": 6.5,
+      "top": 58.4,
+      "kind": "pair"
      },
      {
       "wall": "back",
-      "at": 69,
-      "width": 14,
-      "reach": 11,
-      "top": 63.5,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "at": 0,
+      "width": 12,
+      "reach": 6.5,
+      "top": 58.4,
+      "kind": "pair"
+     },
+     {
+      "wall": "back",
+      "at": 106,
+      "width": 12,
+      "reach": 6.5,
+      "top": 58.4,
+      "kind": "pair"
      },
      {
       "wall": "left",
-      "at": -54,
-      "width": 14,
-      "reach": 11,
-      "top": 63.5,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "at": -56,
+      "width": 12,
+      "reach": 6.5,
+      "top": 58.4,
+      "kind": "pair"
      },
      {
       "wall": "left",
-      "at": 54,
-      "width": 14,
-      "reach": 11,
-      "top": 63.5,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "at": 56,
+      "width": 12,
+      "reach": 6.5,
+      "top": 58.4,
+      "kind": "pair"
      },
      {
       "wall": "right",
-      "at": -54,
-      "width": 14,
-      "reach": 11,
-      "top": 63.5,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "at": -56,
+      "width": 12,
+      "reach": 6.5,
+      "top": 58.4,
+      "kind": "pair"
      },
      {
       "wall": "right",
-      "at": 54,
-      "width": 14,
-      "reach": 11,
-      "top": 63.5,
-      "kind": "pair",
-      "foot_reach": 24,
-      "foot_top": 3
+      "at": 56,
+      "width": 12,
+      "reach": 6.5,
+      "top": 58.4,
+      "kind": "pair"
      },
      {
       "wall": "left",
-      "at": -115.5,
-      "width": 61,
-      "reach": 7.2,
-      "top": 35,
+      "at": -112,
+      "width": 52,
+      "reach": 5.5,
+      "top": 48,
       "kind": "housing"
      },
      {
       "wall": "left",
-      "at": 90.5,
-      "width": 87,
-      "reach": 7.2,
-      "top": 35,
+      "at": 112,
+      "width": 52,
+      "reach": 5.5,
+      "top": 48,
       "kind": "housing"
      },
      {
       "wall": "right",
-      "at": -115.5,
-      "width": 61,
-      "reach": 7.2,
-      "top": 35,
+      "at": -112,
+      "width": 52,
+      "reach": 5.5,
+      "top": 48,
       "kind": "housing"
      },
      {
       "wall": "right",
-      "at": 90.5,
-      "width": 87,
-      "reach": 7.2,
-      "top": 35,
+      "at": 112,
+      "width": 52,
+      "reach": 5.5,
+      "top": 48,
       "kind": "housing"
      }
     ],
     "blocks": [
      {
-      "x": -124,
-      "y": -44,
-      "w": 4,
-      "d": 24,
-      "top": 3,
-      "kind": "fin"
-     },
-     {
-      "x": -124,
-      "y": 44,
-      "w": 4,
-      "d": 24,
-      "top": 3,
-      "kind": "fin"
+      "x": -106,
+      "y": 0,
+      "w": 17,
+      "d": 323,
+      "top": 5,
+      "kind": "ridge"
      },
      {
       "x": 0,
-      "y": -44,
-      "w": 4,
-      "d": 24,
-      "top": 3,
-      "kind": "fin"
+      "y": 0,
+      "w": 17,
+      "d": 323,
+      "top": 5,
+      "kind": "ridge"
      },
      {
-      "x": 0,
-      "y": 44,
-      "w": 4,
-      "d": 24,
-      "top": 3,
-      "kind": "fin"
-     },
-     {
-      "x": 124,
-      "y": -44,
-      "w": 4,
-      "d": 24,
-      "top": 3,
-      "kind": "fin"
-     },
-     {
-      "x": 124,
-      "y": 44,
-      "w": 4,
-      "d": 24,
-      "top": 3,
-      "kind": "fin"
+      "x": 106,
+      "y": 0,
+      "w": 17,
+      "d": 323,
+      "top": 5,
+      "kind": "ridge"
      }
     ]
    },
    "evidence": [
     {
-     "what": "Width",
-     "use": 414.0,
-     "note": "16.3 in, from catalog page 11. Milwaukee rounds to 0.1 in.",
+     "what": "Width between walls",
+     "use": 421.6,
+     "note": "Measured just above the bevel at the floor, ±3 mm. The published width is close to the width of the flat floor. Measured in a 3-drawer box and assumed equal here, because Milwaukee publishes the same interior width and depth.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 421.6
+      },
       {
        "from": "Milwaukee catalog",
        "value": 414.0
@@ -2091,10 +2336,14 @@
      ]
     },
     {
-     "what": "Depth",
-     "use": 317.5,
-     "note": "12.5 in, from the same page.",
+     "what": "Depth between walls",
+     "use": 323,
+     "note": "Measured just above the bevel at the floor, ±3 mm. Measured in a 3-drawer box and assumed equal here, because Milwaukee publishes the same interior width and depth.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 323
+      },
       {
        "from": "Milwaukee catalog",
        "value": 317.5
@@ -2103,50 +2352,62 @@
     },
     {
      "what": "Height",
-     "use": 63.5,
-     "note": "2.5 in, from the same page.",
+     "use": 58.4,
+     "note": "The multi-depth box has the same shallow drawers as the 4-drawer box. Milwaukee publishes 2.3 in for one box and 2.5 in for the other. The lower value is used, because an insert of that height fits below the rim under either figure, and it agrees with the photo.",
      "readings": [
       {
-       "from": "Milwaukee catalog",
+       "from": "Milwaukee catalog, 4-drawer box",
+       "value": 58.4
+      },
+      {
+       "from": "Milwaukee catalog, multi-depth box",
        "value": 63.5
+      },
+      {
+       "from": "Photo of the shallow drawer, ±2",
+       "value": 59.2
       }
      ]
     },
     {
-     "what": "Wall lean, each side",
-     "use": 1.7,
-     "note": "The published size is taken as the size at the rim. The walls lean in by 1.5 degrees, which makes the floor narrower by this amount on each side.",
+     "what": "Bevel at the floor",
+     "use": 5.5,
+     "note": "A 45 degree bevel runs around the edge of the floor. The two photo readings of its height are 4 and 6 mm. Above the bevel the walls lean outwards by about 1.5 degrees. The model has upright walls, so the insert has up to 2 mm more room at the rim of a 3-drawer box. Measured in a 3-drawer box and assumed equal here, because Milwaukee publishes the same interior width and depth.",
      "readings": [
       {
-       "from": "KevinPuklicz drawer planner",
-       "value": 1.7
+       "from": "Photos of a 3-drawer box with a tape measure, width of the bevel",
+       "value": 5.5
       }
      ]
     },
     {
      "what": "Holder position, front and back",
-     "use": 69,
-     "note": "Distance from the centre of the wall. The photos of two boxes agree and show three compartments of equal width. The drawer planner differs by 26 mm and is not used.",
+     "use": 106,
+     "note": "Distance of the outer holders from the centre of the wall, ±2 mm. A third holder stands at the centre. The tray that Milwaukee sells for the 4-drawer box has a groove at the centre and one about 110 mm either side.",
      "readings": [
       {
-       "from": "Milwaukee catalog photo, 3-drawer box, ±0.6",
-       "value": 68.8
+       "from": "Photo of the shallow drawer",
+       "value": 106
       },
       {
-       "from": "Milwaukee catalog photo, multi-depth box, ±0.5",
-       "value": 68.3
+       "from": "Milwaukee catalog photo, 4-drawer box, scaled to the measured width",
+       "value": 105
       },
       {
-       "from": "KevinPuklicz drawer planner",
-       "value": 95
+       "from": "Milwaukee socket tray, outer grooves, ±3",
+       "value": 110
       }
      ]
     },
     {
      "what": "Holder position, sides",
-     "use": 54,
-     "note": "Distance from the centre of the wall.",
+     "use": 56,
+     "note": "Distance from the centre of the wall, ±3 mm.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 56
+      },
       {
        "from": "Milwaukee catalog photo, 3-drawer box, ±0.6",
        "value": 54.0
@@ -2167,9 +2428,13 @@
     },
     {
      "what": "Holder projection",
-     "use": 11,
-     "note": "How far the holder stands out from the wall. The value is the gap that the drawer planner leaves for the holders. In the photos they stand out 5 to 8 mm.",
+     "use": 6.5,
+     "note": "How far the holder stands out from the wall. The holder is 11 mm wide and the model has 12.",
      "readings": [
+      {
+       "from": "Photos of a 3-drawer box with a tape measure",
+       "value": 5.8
+      },
       {
        "from": "Milwaukee catalog photo",
        "value": 6.5
@@ -2181,31 +2446,58 @@
      ]
     },
     {
-     "what": "Floor fin height",
-     "use": 3,
-     "note": "The drawer planner lists fins 4 mm wide and 24 mm long. The 3-drawer photo shows a low strip on the floor in line with the separator. The model has six fins where the planner puts them, and a strip of the same length at each holder.",
+     "what": "Holder height",
+     "use": 58.4,
+     "note": "The holders end about 5 mm below the rim. The model extends them to the rim, because a groove that is too tall still fits. Separators hide the upper end in the catalog photo, so its readings are too low.",
      "readings": [
       {
-       "from": "KevinPuklicz drawer planner",
-       "value": 3
+       "from": "Photo of the shallow drawer, ±3",
+       "value": 54
+      },
+      {
+       "from": "Milwaukee catalog photo, front left",
+       "value": 37.2
+      },
+      {
+       "from": "Milwaukee catalog photo, back left",
+       "value": 41.4
+      }
+     ]
+    },
+    {
+     "what": "Floor strip height",
+     "use": 5,
+     "note": "A strip 17 mm wide runs across the full depth of the floor between each front holder and the one behind it. The height is an estimate, ±2 mm. This drawer has no gussets and no floor fins.",
+     "readings": [
+      {
+       "from": "Photo of the shallow drawer",
+       "value": 4
       }
      ]
     },
     {
      "what": "Slide housing height",
-     "use": 35,
-     "note": "Two raised housings for the drawer slides stand low on each side wall. The catalog does not show this drawer open. Assumed to end as far below the rim as in the 4-drawer box. The other side wall is assumed to match.",
+     "use": 48,
+     "note": "Two raised housings for the drawer slides stand low on each side wall. The value includes a small clip above the housing and is an estimate, ±5 mm.",
      "readings": [
       {
-       "from": "Milwaukee catalog photo, 4-drawer box, 30 mm below the rim",
-       "value": 33.5
+       "from": "Photo of the shallow drawer, top of the clip",
+       "value": 47
+      },
+      {
+       "from": "Milwaukee catalog photo, 4-drawer box, housing",
+       "value": 28.4
+      },
+      {
+       "from": "Milwaukee catalog photo, 4-drawer box, catch above the housing",
+       "value": 44
       }
      ]
     },
     {
      "what": "Slide housing projection",
      "use": 5.5,
-     "note": "How far the housings stand out from the wall. The higher reading is used, because a gap that is too wide is harmless and one that is too narrow stops the insert. The model adds the wall lean.",
+     "note": "How far the housings stand out from the wall. The higher reading is used, because a gap that is too wide is harmless and one that is too narrow stops the insert.",
      "readings": [
       {
        "from": "Milwaukee catalog photo, 4-drawer box, low estimate",
@@ -2219,25 +2511,21 @@
     },
     {
      "what": "Slide housing position",
-     "use": 85,
-     "note": "The front housing ends 85 mm in front of the centre and is assumed to start at the corner, which the front wall hides. The rear one ends 134 mm behind the centre and is assumed to start at the holder, because the separator hides that end.",
+     "use": 112,
+     "note": "Distance from the centre of the wall to the middle of the housing, which is 48 mm wide. The model has 52.",
      "readings": [
       {
-       "from": "Milwaukee catalog photo, 4-drawer box, end of the front housing",
-       "value": 86
+       "from": "Photos of a 3-drawer box with a tape measure, front",
+       "value": 114
       },
       {
-       "from": "Milwaukee catalog photo, multi-depth box, end of the front housing",
-       "value": 86.8
-      },
-      {
-       "from": "Milwaukee catalog photo, 3-drawer box, end of the front housing",
-       "value": 88.8
+       "from": "Photos of a 3-drawer box with a tape measure, back",
+       "value": 110
       }
      ]
     }
    ],
-   "holders": "The catalog does not show this drawer open. Its separator holders are assumed to match the deep drawer of the same box. Each side wall also has two housings for the drawer slides, which stand out 2 to 5 mm. Fins 3 mm tall stand on the floor."
+   "holders": "Three separator holders stand on the front and back walls and two on each side wall. They divide the drawer into four columns and three rows. A strip on the floor joins each front holder to the one behind it. Each side wall also has two housings for the drawer slides."
   },
   {
    "id": "deep-organizer-front",
