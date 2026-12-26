@@ -68,7 +68,7 @@
       "reach": 4,
       "top": 34.3,
       "kind": "pair",
-      "foot_reach": 7.5,
+      "foot_reach": 9.5,
       "foot_top": 10
      },
      {
@@ -78,7 +78,7 @@
       "reach": 4,
       "top": 34.3,
       "kind": "pair",
-      "foot_reach": 7.5,
+      "foot_reach": 9.5,
       "foot_top": 10
      },
      {
@@ -88,7 +88,7 @@
       "reach": 4,
       "top": 34.3,
       "kind": "pair",
-      "foot_reach": 7.5,
+      "foot_reach": 9.5,
       "foot_top": 10
      },
      {
@@ -98,7 +98,7 @@
       "reach": 4,
       "top": 34.3,
       "kind": "pair",
-      "foot_reach": 7.5,
+      "foot_reach": 9.5,
       "foot_top": 10
      }
     ],
@@ -176,13 +176,17 @@
       {
        "from": "HumanCrafted insert",
        "value": 8.3
+      },
+      {
+       "from": "Photo of a real low-profile small bin, ±2",
+       "value": 8
       }
      ]
     },
     {
      "what": "Corner cut",
      "use": 12,
-     "note": "Length cut from each wall by the 45 degree corner.",
+     "note": "Length cut from each wall by the 45 degree corner. The bevel at the floor continues around the corner. The model uses more than most readings, because a cut that is too large still fits.",
      "readings": [
       {
        "from": "electronsmith bin model",
@@ -195,6 +199,10 @@
       {
        "from": "HumanCrafted insert",
        "value": 11.8
+      },
+      {
+       "from": "Photo of a real low-profile small bin, above the bevel, ±1",
+       "value": 10.8
       }
      ]
     },
@@ -225,6 +233,21 @@
       {
        "from": "HumanCrafted insert",
        "value": 12.6
+      }
+     ]
+    },
+    {
+     "what": "Holder foot",
+     "use": 9.5,
+     "note": "How far the solid block at the foot of a holder reaches from the wall, just above the bevel. In a photo it extends 1.6 to 3.2 mm past the bevel onto the flat floor. The model adds the higher value to the 6 mm width of the bevel and rounds up.",
+     "readings": [
+      {
+       "from": "Photo of a real low-profile small bin, low",
+       "value": 7.6
+      },
+      {
+       "from": "Photo of a real low-profile small bin, high",
+       "value": 9.2
       }
      ]
     },
@@ -273,7 +296,7 @@
       "reach": 4,
       "top": 34.3,
       "kind": "pair",
-      "foot_reach": 7.5,
+      "foot_reach": 9.5,
       "foot_top": 10
      },
      {
@@ -283,7 +306,7 @@
       "reach": 4,
       "top": 34.3,
       "kind": "pair",
-      "foot_reach": 7.5,
+      "foot_reach": 9.5,
       "foot_top": 10
      },
      {
@@ -293,7 +316,7 @@
       "reach": 4,
       "top": 34.3,
       "kind": "pair",
-      "foot_reach": 7.5,
+      "foot_reach": 9.5,
       "foot_top": 10
      },
      {
@@ -303,7 +326,7 @@
       "reach": 4,
       "top": 34.3,
       "kind": "pair",
-      "foot_reach": 7.5,
+      "foot_reach": 9.5,
       "foot_top": 10
      }
     ],
@@ -392,13 +415,17 @@
       {
        "from": "HumanCrafted insert",
        "value": 8.3
+      },
+      {
+       "from": "Photo of a real low-profile small bin, ±2",
+       "value": 8
       }
      ]
     },
     {
      "what": "Corner cut",
      "use": 12,
-     "note": "Length cut from each wall by the 45 degree corner.",
+     "note": "Length cut from each wall by the 45 degree corner. The bevel at the floor continues around the corner. The model uses more than most readings, because a cut that is too large still fits.",
      "readings": [
       {
        "from": "electronsmith bin model",
@@ -411,6 +438,10 @@
       {
        "from": "HumanCrafted insert",
        "value": 11.8
+      },
+      {
+       "from": "Photo of a real low-profile small bin, above the bevel, ±1",
+       "value": 10.8
       }
      ]
     },
@@ -441,6 +472,21 @@
       {
        "from": "HumanCrafted insert",
        "value": 12.6
+      }
+     ]
+    },
+    {
+     "what": "Holder foot",
+     "use": 9.5,
+     "note": "How far the solid block at the foot of a holder reaches from the wall, just above the bevel. In a photo it extends 1.6 to 3.2 mm past the bevel onto the flat floor. The model adds the higher value to the 6 mm width of the bevel and rounds up.",
+     "readings": [
+      {
+       "from": "Photo of a real low-profile small bin, low",
+       "value": 7.6
+      },
+      {
+       "from": "Photo of a real low-profile small bin, high",
+       "value": 9.2
       }
      ]
     },
@@ -489,7 +535,7 @@
       "reach": 4,
       "top": 87.3,
       "kind": "pair",
-      "foot_reach": 7.5,
+      "foot_reach": 9.5,
       "foot_top": 10
      },
      {
@@ -499,7 +545,7 @@
       "reach": 4,
       "top": 87.3,
       "kind": "pair",
-      "foot_reach": 7.5,
+      "foot_reach": 9.5,
       "foot_top": 10
      },
      {
@@ -509,7 +555,7 @@
       "reach": 4,
       "top": 87.3,
       "kind": "pair",
-      "foot_reach": 7.5,
+      "foot_reach": 9.5,
       "foot_top": 10
      },
      {
@@ -519,7 +565,7 @@
       "reach": 4,
       "top": 87.3,
       "kind": "pair",
-      "foot_reach": 7.5,
+      "foot_reach": 9.5,
       "foot_top": 10
      }
     ],
@@ -604,6 +650,17 @@
      ]
     },
     {
+     "what": "Holder foot",
+     "use": 9.5,
+     "note": "How far the solid block at the foot of a holder reaches from the wall, just above the bevel. In a photo it extends 1.6 to 3.2 mm past the bevel onto the flat floor. The model adds the higher value to the 6 mm width of the bevel and rounds up. Assumed equal to the low-profile bin.",
+     "readings": [
+      {
+       "from": "Low-profile bin",
+       "value": 9.5
+      }
+     ]
+    },
+    {
      "what": "Holder height",
      "use": 87.3,
      "note": "Assumed to end as far below the rim as in the low-profile bin.",
@@ -647,7 +704,7 @@
       "reach": 4,
       "top": 87.3,
       "kind": "pair",
-      "foot_reach": 7.5,
+      "foot_reach": 9.5,
       "foot_top": 10
      },
      {
@@ -657,7 +714,7 @@
       "reach": 4,
       "top": 87.3,
       "kind": "pair",
-      "foot_reach": 7.5,
+      "foot_reach": 9.5,
       "foot_top": 10
      },
      {
@@ -667,7 +724,7 @@
       "reach": 4,
       "top": 87.3,
       "kind": "pair",
-      "foot_reach": 7.5,
+      "foot_reach": 9.5,
       "foot_top": 10
      },
      {
@@ -677,7 +734,7 @@
       "reach": 4,
       "top": 87.3,
       "kind": "pair",
-      "foot_reach": 7.5,
+      "foot_reach": 9.5,
       "foot_top": 10
      }
     ],
@@ -769,6 +826,17 @@
       {
        "from": "Low-profile bin",
        "value": 12
+      }
+     ]
+    },
+    {
+     "what": "Holder foot",
+     "use": 9.5,
+     "note": "How far the solid block at the foot of a holder reaches from the wall, just above the bevel. In a photo it extends 1.6 to 3.2 mm past the bevel onto the flat floor. The model adds the higher value to the 6 mm width of the bevel and rounds up. Assumed equal to the low-profile bin.",
+     "readings": [
+      {
+       "from": "Low-profile bin",
+       "value": 9.5
       }
      ]
     },

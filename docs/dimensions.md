@@ -16,7 +16,7 @@ Milwaukee publishes the interior width, depth and height of each container, roun
 - The walls are 88 mm apart and the rim is 43 mm above the floor.
 - A bevel runs around the floor and leaves a flat area 76 mm wide. A block 88 mm wide with square lower edges would rest on the bevel, 10 mm above the floor.
 - The corners are cut at 45 degrees, which takes 12 mm from each wall.
-- A separator holder stands in the middle of each wall. It is 12 mm wide and 34.3 mm tall. It projects 4 mm, and 7.5 mm at its foot. The photo shows two of the walls, and the other two are assumed to match.
+- A separator holder stands in the middle of each wall. It is 12 mm wide and 34.3 mm tall. It projects 4 mm. At its foot, a solid block reaches 9.5 mm from the wall and extends past the bevel onto the flat floor. The photo shows two of the walls, and the other two are assumed to match.
 - An insert 34.3 mm tall fits under the closed lid. The maximum height has not been measured.
 
 The projection of the fins is an estimate. The photo suggests 2 to 3 mm, and the HumanCrafted insert has notches 6.3 mm deep.
@@ -56,7 +56,7 @@ A wall moulded in one piece with the body runs from side to side. In the catalog
 
 The separator holders of these bins have the same dimensions as those of the low-profile bins and are taller, as reported by an owner of both. The models use the interior of the low-profile bins with a height of 96 mm. The holders end 8.7 mm below the rim, the same distance as in the low-profile bins.
 
-Photos also show a small mark on the wall beside a corner, about 87 mm above the floor. Its shape is not known, and the models leave it out. Print the fit gauge before an insert for these bins.
+A small shelf near the rim at each corner supports a bin stacked on top. The models leave it out, because it does not affect an insert.
 
 ## Assumptions
 
