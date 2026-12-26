@@ -40,7 +40,7 @@ In the catalog, the photos of the 3-drawer box and of the deep drawer of the mul
 
 Three photos of a real 3-drawer box, solved together, give the sizes below. The error is about 3 mm for the width and depth, and 1 to 2 mm for the positions of the parts inside. All drawers have the same published width and depth, so the other models use the same walls. Their heights and holder counts are their own.
 
-- **Walls.** The drawer is 421.6 × 323 mm just above the floor bevel. The bevel is about 5.5 mm wide and high, which leaves a flat floor of 410.6 × 312 mm.
+- **Walls.** The drawer is 421.6 × 323 mm just above the floor bevel. The bevel is about 5.5 mm wide and high, which leaves a flat floor of 410.6 × 312 mm. A bevel also runs up each corner between two walls, and the models cut 12 mm from each wall there. The shallow drawer has no bevels, as reported by an owner. Its model keeps them, because an insert with bevelled edges also fits a square corner.
 - **Floor strips.** A raised strip runs across the full depth of the floor between each front holder and the one behind it. In the 3-drawer box it is 20 mm wide at its base and 6.4 to 8.5 mm tall. In the shallow drawer it is about 17 mm wide and 4 mm tall. An insert has a groove for each strip.
 - **Gussets.** In the 3-drawer box, two triangular ribs stand beside each back holder. They reach 21 mm from the wall and are about 22 mm tall.
 - **Floor fins.** The 3-drawer box has six fins, 3 mm wide, 31 mm long and 4 mm tall. The shallow drawer has none.
