@@ -69,3 +69,10 @@ def test_measuring_diagrams_show_the_current_models():
 def test_multi_depth_box_shares_its_drawers():
     assert BINS["drawer-multi-shallow"]["tub"] == BINS["drawer-4"]["tub"]
     assert BINS["drawer-multi-deep"]["tub"] == BINS["drawer-2"]["tub"]
+
+
+@pytest.mark.parametrize("size", ["small", "large"])
+def test_full_height_bins_have_the_holders_of_the_low_profile_bins(size):
+    """The holders differ only in height."""
+    low, tall = ([{**r, "top": 0} for r in BINS[f"{kind}-{size}"]["tub"]["ribs"]] for kind in ("low-profile", "organizer"))
+    assert low and low == tall

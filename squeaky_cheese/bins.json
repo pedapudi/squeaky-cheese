@@ -478,10 +478,51 @@
     "depth": 88,
     "height": 96,
     "corner": 12,
-    "bevel_run": 4,
-    "bevel_rise": 4,
+    "bevel_run": 6,
+    "bevel_rise": 10,
     "insert_height": 87,
-    "ribs": [],
+    "ribs": [
+     {
+      "wall": "front",
+      "at": 0,
+      "width": 12,
+      "reach": 4,
+      "top": 87.3,
+      "kind": "pair",
+      "foot_reach": 7.5,
+      "foot_top": 10
+     },
+     {
+      "wall": "back",
+      "at": 0,
+      "width": 12,
+      "reach": 4,
+      "top": 87.3,
+      "kind": "pair",
+      "foot_reach": 7.5,
+      "foot_top": 10
+     },
+     {
+      "wall": "left",
+      "at": 0,
+      "width": 12,
+      "reach": 4,
+      "top": 87.3,
+      "kind": "pair",
+      "foot_reach": 7.5,
+      "foot_top": 10
+     },
+     {
+      "wall": "right",
+      "at": 0,
+      "width": 12,
+      "reach": 4,
+      "top": 87.3,
+      "kind": "pair",
+      "foot_reach": 7.5,
+      "foot_top": 10
+     }
+    ],
     "blocks": []
    },
    "evidence": [
@@ -506,9 +547,75 @@
        "value": 99.1
       }
      ]
+    },
+    {
+     "what": "Floor width",
+     "use": 76,
+     "note": "Assumed equal to the low-profile bin.",
+     "readings": [
+      {
+       "from": "Low-profile bin",
+       "value": 76
+      }
+     ]
+    },
+    {
+     "what": "Bevel height",
+     "use": 10,
+     "note": "Assumed equal to the low-profile bin.",
+     "readings": [
+      {
+       "from": "Low-profile bin",
+       "value": 10
+      }
+     ]
+    },
+    {
+     "what": "Corner cut",
+     "use": 12,
+     "note": "Assumed equal to the low-profile bin.",
+     "readings": [
+      {
+       "from": "Low-profile bin",
+       "value": 12
+      }
+     ]
+    },
+    {
+     "what": "Holder projection",
+     "use": 4,
+     "note": "An owner of both kinds of bin reports that the holders have the same dimensions. The value for the low-profile bin is itself an estimate.",
+     "readings": [
+      {
+       "from": "Low-profile bin",
+       "value": 4
+      }
+     ]
+    },
+    {
+     "what": "Holder width",
+     "use": 12,
+     "note": "The same as in the low-profile bin, as reported by an owner of both.",
+     "readings": [
+      {
+       "from": "Low-profile bin",
+       "value": 12
+      }
+     ]
+    },
+    {
+     "what": "Holder height",
+     "use": 87.3,
+     "note": "Assumed to end as far below the rim as in the low-profile bin.",
+     "readings": [
+      {
+       "from": "Low-profile bin, distance below the rim",
+       "value": 8.7
+      }
+     ]
     }
    ],
-   "holders": "The catalog photo shows no separator holders. Small marks 10 to 15 mm below the rim are probably ledges for a removable tray. How far they stand out is not known, and the model leaves them out. An insert up to 80 mm tall stays below them."
+   "holders": "One separator holder stands in the middle of each wall. The holders match those of the low-profile bin and are taller."
   },
   {
    "id": "organizer-large",
@@ -529,10 +636,51 @@
     "depth": 88,
     "height": 96,
     "corner": 12,
-    "bevel_run": 4,
-    "bevel_rise": 4,
+    "bevel_run": 6,
+    "bevel_rise": 10,
     "insert_height": 87,
-    "ribs": [],
+    "ribs": [
+     {
+      "wall": "front",
+      "at": -32.2,
+      "width": 12,
+      "reach": 4,
+      "top": 87.3,
+      "kind": "pair",
+      "foot_reach": 7.5,
+      "foot_top": 10
+     },
+     {
+      "wall": "front",
+      "at": 32.2,
+      "width": 12,
+      "reach": 4,
+      "top": 87.3,
+      "kind": "pair",
+      "foot_reach": 7.5,
+      "foot_top": 10
+     },
+     {
+      "wall": "back",
+      "at": -32.2,
+      "width": 12,
+      "reach": 4,
+      "top": 87.3,
+      "kind": "pair",
+      "foot_reach": 7.5,
+      "foot_top": 10
+     },
+     {
+      "wall": "back",
+      "at": 32.2,
+      "width": 12,
+      "reach": 4,
+      "top": 87.3,
+      "kind": "pair",
+      "foot_reach": 7.5,
+      "foot_top": 10
+     }
+    ],
     "blocks": []
    },
    "evidence": [
@@ -557,9 +705,86 @@
        "value": 99.1
       }
      ]
+    },
+    {
+     "what": "Holder position, long walls",
+     "use": 32.2,
+     "note": "Distance from the centre of the wall, the same as in the low-profile bin.",
+     "readings": [
+      {
+       "from": "Low-profile bin",
+       "value": 32.2
+      }
+     ]
+    },
+    {
+     "what": "Floor width",
+     "use": 76,
+     "note": "Assumed equal to the low-profile bin.",
+     "readings": [
+      {
+       "from": "Low-profile bin",
+       "value": 76
+      }
+     ]
+    },
+    {
+     "what": "Bevel height",
+     "use": 10,
+     "note": "Assumed equal to the low-profile bin.",
+     "readings": [
+      {
+       "from": "Low-profile bin",
+       "value": 10
+      }
+     ]
+    },
+    {
+     "what": "Corner cut",
+     "use": 12,
+     "note": "Assumed equal to the low-profile bin.",
+     "readings": [
+      {
+       "from": "Low-profile bin",
+       "value": 12
+      }
+     ]
+    },
+    {
+     "what": "Holder projection",
+     "use": 4,
+     "note": "An owner of both kinds of bin reports that the holders have the same dimensions. The value for the low-profile bin is itself an estimate.",
+     "readings": [
+      {
+       "from": "Low-profile bin",
+       "value": 4
+      }
+     ]
+    },
+    {
+     "what": "Holder width",
+     "use": 12,
+     "note": "The same as in the low-profile bin, as reported by an owner of both.",
+     "readings": [
+      {
+       "from": "Low-profile bin",
+       "value": 12
+      }
+     ]
+    },
+    {
+     "what": "Holder height",
+     "use": 87.3,
+     "note": "Assumed to end as far below the rim as in the low-profile bin.",
+     "readings": [
+      {
+       "from": "Low-profile bin, distance below the rim",
+       "value": 8.7
+      }
+     ]
     }
    ],
-   "holders": "The catalog photo shows no separator holders. Small marks 10 to 15 mm below the rim are probably ledges for a removable tray. How far they stand out is not known, and the model leaves them out. An insert up to 80 mm tall stays below them."
+   "holders": "Two separator holders stand on each long wall. The short walls have none. The holders match those of the low-profile bin and are taller."
   },
   {
    "id": "drawer-3",

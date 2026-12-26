@@ -75,7 +75,7 @@ The rolling 1-drawer box (48-22-8420) is not supported.
 
 ![Small bin with the sizes N to R](measure-small-bin.svg)
 
-The bins of the full-height organizer take the same letters. Catalog photos show no separator holders in them, so N, P and Q apply only if your bin has holders. The half-width organizers use the same bins as the full-width ones.
+The bins of the full-height organizer take the same letters. Their separator holders have the same dimensions and are taller. The half-width organizers use the same bins as the full-width ones.
 
 | | Size | How to take it | What it decides |
 |---|---|---|---|

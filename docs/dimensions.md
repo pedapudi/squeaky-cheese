@@ -54,7 +54,9 @@ A wall moulded in one piece with the body runs from side to side. In the catalog
 
 ## The full-height bins
 
-Catalog photos show the inside of these bins without separator holders. Small marks 10 to 15 mm below the rim are probably ledges for the removable tray that comes with the bins sold separately (48-22-8062 and 48-22-8063). How far they stand out is not known, and the models leave them out. An insert up to 80 mm tall stays below them.
+The separator holders of these bins have the same dimensions as those of the low-profile bins and are taller, as reported by an owner of both. The models use the interior of the low-profile bins with a height of 96 mm. The holders end 8.7 mm below the rim, the same distance as in the low-profile bins.
+
+Photos also show a small mark on the wall beside a corner, about 87 mm above the floor. Its shape is not known, and the models leave it out. Print the fit gauge before an insert for these bins.
 
 ## Assumptions
 
