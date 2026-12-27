@@ -16,7 +16,7 @@ from shapely import affinity
 from shapely.geometry import MultiLineString, Polygon, box
 from shapely.ops import unary_union
 
-from .blank import ARC, FAR, Blank, gaps, pieces, rounded
+from .blank import ARC, FAR, blank_for, gaps, pieces, rounded
 from .limits import FINGER, GRAIN, GRASP, GRIP, HAND, HEAD, HOOK, LIP, PINCH, REACH, SPAN, STEP, TONGUE, WALL
 
 
@@ -428,7 +428,7 @@ def fitted(blank, items, height, auto, label=0):
 # --- tiers --------------------------------------------------------------------------------
 
 def blank_of(project):
-    return Blank(project.container, project.fit, project.nozzle)
+    return blank_for(project.container, project.fit, project.nozzle)
 
 
 def lower_tier(project, height, items):

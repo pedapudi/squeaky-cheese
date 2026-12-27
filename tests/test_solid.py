@@ -107,7 +107,7 @@ def narrow(shape, width):
 @pytest.mark.parametrize("bin", BINS)
 def test_inserts_have_no_narrow_parts(bin, nozzle):
     """Without pockets, nothing is narrower than a TONGUE. Between pockets, nothing is thinner than a wall."""
-    filled_in = arranged(project(bin, [replace(i, auto=False, depth=12) for i in copies(4, 28, 9, 12, finger=True)], nozzle, 60, bed=(325, 320, 320)))
+    filled_in = arranged(project(bin, [replace(i, auto=False, depth=12) for i in copies(4, 26, 9, 12, finger=True)], nozzle, 60, bed=(325, 320, 320)))
     assert not faults(filled_in)
     for found, least in (bare(bin, nozzle, 60), TONGUE), (built(filled_in), max(WALL, 4 * nozzle)):
         for insert, part, body in found:
@@ -215,7 +215,8 @@ def test_brim_and_first_two_layers(bin, nozzle):
         assert first.area > 0 and first.symmetric_difference(second).area < 0.05
         edge = np.concatenate([shapely.line_interpolate_point(g.exterior, np.arange(0, g.exterior.length, 0.2)) for g in pieces(first)])
         gaps = shapely.distance(edge, brim)
-        assert BRIM_GAP - 0.015 < gaps.min() and gaps.max() < BRIM_GAP + 0.015  # curves are printed as short lines
+        assert BRIM_GAP - 0.015 < gaps.min() and np.quantile(gaps, 0.99) < BRIM_GAP + 0.015  # curves are printed as short lines
+        assert gaps.max() < 2 ** 0.5 * BRIM_GAP + 0.001  # in the square inner corners of the hollow over a pad
         assert BRIM - 1 < ring.bounding_box()[3] - first.bounds[2] - BRIM_GAP <= BRIM + 0.05
 
 

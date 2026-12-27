@@ -129,12 +129,12 @@ def smoothed(solid, block, notches=()):
 
     What a disc cannot reach in a section is cut off. The disc is as wide as the narrowest wall, a TONGUE, less the bevels on
     both of its sides. It gets smaller towards the ridge of a roof, by a quarter of the height, so that each layer still
-    rests on the one below.
+    rests on the one below, and is the same all the way up the foot.
     """
     height, most, least = block.height, TONGUE / 2 - PAST, 0.25
     # Each opening as the height of its ridge and its outline
     openings = [(math.inf, n.shape.union(n.undercut or n.shape)) for n in notches]
-    openings += [(math.inf if block.blank.is_open(h, height) else h.apex, box(*h.bounds)) for h in block.blank.hollows if h.rise]
+    openings += [(math.inf if block.blank.is_open(h, height) else h.apex, box(*h.bounds)) for h in block.blank.hollows]
     if not openings:
         return solid
     wider = lambda z: np.interp(z, *zip(*sorted(block.bevels.items())))
@@ -145,7 +145,7 @@ def smoothed(solid, block, notches=()):
         shape, out = unary_union(section(solid, z)).simplify(GRAIN), []
         ridges = [(top, opening) for top, opening in openings if top > z]
         for ridge in {top for top, _ in ridges}:
-            r = min(most - wider(z), (ridge - z) / 4)
+            r = min(most - wider(z), (ridge - max(z, block.foot)) / 4)
             if r < least:
                 continue
             kept = shape.buffer(-r).buffer(r, quad_segs=ARC)

@@ -23,7 +23,7 @@ export const icon = (() => {
       if (k===out) last=side(W-4,-pull,z+.8,pull,t-.8,PAPER)+side(W-4,-pull,z+.8,pull,t-.8,'url(#shade)')+flat(4,-pull,z+t,W-8,pull,PAPER)+hole(6,-pull+2,z+t,W-12,pull-2,t-1.6,true)+f; else s+=f; });
     return s+last; };
   const organizer = (W,D,H,cells,lit,deep) => solid(0,0,0,W,D,H)+[...cells.keys()].sort((a,b)=>cells[b][1]-cells[a][1]).map(k=>hole(...cells[k].slice(0,2),H,...cells[k].slice(2),deep,k===lit)).join('')+(W>30?[W*.2,W*.8-3.4]:[1.6,W-5]).map(x=>latch(x,H*.35,H*.5)).join('')+grip(W/2-4,H*.3,8);
-  const bins=[[2.3,24.4,20.3,10.1],[2.3,14.2,10,10],[12.6,14.2,10,10],[2.3,4,10,10],[12.6,4,10,10]];
+  const bins=[[2.3,24.4,20.3,10.1],[2.3,14.2,10,10],[12.6,14.2,10,10],[2.3,4,10,10],[12.6,4,10,10]], half=[2.3,24.4,10.1,10.1];
   const toolbox = (W,D,H,{lid=true,wheels=0,wall=2.2,deep=H-2,two=true,crate=false,bar=false}={}) => { const up=D*.62; let s='';
     if (lid) s+=face([[0,D,H],[W,D,H],[W,D+3,H+up],[0,D+3,H+up]],INK)+face([[W,D,H],[W+2.4,D+3,H+1],[W+2.4,D+6,H+up],[W,D+3,H+up]],INK)+[.08,.38,.68].map(k=>face([[W*k,D+.6,H+up*.2],[W*(k+.24),D+.6,H+up*.2],[W*(k+.24),D+2.4,H+up*.84],[W*k,D+2.4,H+up*.84]],'none',`stroke="${PAPER}" ${thin}`)).join('');
     if (bar) s+=line([[0,D*.86,H*.75],[-20,D*.86,H*.86],[-20,D*.14,H*.86],[0,D*.14,H*.75]],'stroke-width="3.5"');
@@ -33,8 +33,8 @@ export const icon = (() => {
     if (wheels) s+=wheel(W,D-wheels*.7,wheels);
     return s; };
   const PICTURES = {
-    'low-profile-small':[()=>organizer(24.9,41.1,6.4,bins.map(([x,y,w,d])=>[x,y+1,w,d]),3,4.3)], 'low-profile-large':[()=>organizer(24.9,41.1,6.4,bins.map(([x,y,w,d])=>[x,y+1,w,d]),0,4.3)],
-    'organizer-small':[()=>organizer(24.9,38.6,11.7,bins,3,9.6)], 'organizer-large':[()=>organizer(24.9,38.6,11.7,bins,0,9.6)],
+    'low-profile-small':[()=>organizer(24.9,41.1,6.4,bins.map(([x,y,w,d])=>[x,y+1,w,d]),3,4.3)], 'low-profile-large':[()=>organizer(24.9,41.1,6.4,bins.map(([x,y,w,d])=>[x,y+1,w,d]),0,4.3)], 'low-profile-large-half':[()=>organizer(24.9,41.1,6.4,[...bins,half].map(([x,y,w,d])=>[x,y+1,w,d]),5,4.3)],
+    'organizer-small':[()=>organizer(24.9,38.6,11.7,bins,3,9.6)], 'organizer-large':[()=>organizer(24.9,38.6,11.7,bins,0,9.6)], 'organizer-large-half':[()=>organizer(24.9,38.6,11.7,[...bins,half],5,9.6)],
     'drawer-4':[()=>drawers([5.8,5.8,5.8,5.8],1),()=>drawers([5.8,5.8,12.7],1)], 'drawer-3':[()=>drawers([7.6,7.6,7.6],1)], 'drawer-2':[()=>drawers([12.7,12.7],1),()=>drawers([5.8,5.8,12.7],2)],
     'low-profile-half':[()=>organizer(50,41.4,6.4,[[2.3,5,21.8,30.5],[25.9,5,21.8,30.5]],0,4.3)], 'organizer-half':[()=>organizer(50,38.6,11.7,[[2.3,4,21.8,30.5],[25.9,4,21.8,30.5]],0,9.6)],
     'deep-organizer-front':[()=>organizer(50,38.6,17.8,[[2.2,4,45.7,20.2],[2.2,24.8,45.7,9]],0,15)], 'deep-organizer-back':[()=>organizer(50,38.6,17.8,[[2.2,4,45.7,20.2],[2.2,24.8,45.7,9]],1,15)],

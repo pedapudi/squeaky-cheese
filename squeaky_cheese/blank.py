@@ -315,7 +315,7 @@ class Blank:
         parts are held by the walls and by each other.
         """
         c = self.container
-        if fits(bed, c.width, c.depth):
+        if c.half or fits(bed, c.width, c.depth):  # half a bin is smaller than the bed of any printer here
             return [((), ())]
         room = min(bed[:2]) - 2 * (BRIM + BRIM_GAP)
         held, even = [], []
@@ -335,6 +335,12 @@ class Blank:
         """The widths of the columns and the depths of the rows of parts."""
         c = self.container
         return [np.diff([-size / 2, *cut, size / 2]) for size, cut in zip((c.width, c.depth), way)]
+
+
+def blank_for(container, gap, nozzle):
+    """The blank for a whole container, or for its left half as if the insert had two parts."""
+    blank = Blank(container, gap, nozzle)
+    return replace(blank.parts(((0,), ()))[0], name="") if container.half else blank
 
 
 def fits(bed, width, depth):

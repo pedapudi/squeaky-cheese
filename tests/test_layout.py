@@ -376,3 +376,19 @@ def test_objects_too_tall_for_two_tiers_are_reported():
 def test_tiers_print_without_supports(bin, count, nozzle):
     for *_, body in built(boards(bin, count, nozzle, upper=TIERS)):
         assert not unsupported(body, nozzle / 2)
+
+
+# --- half a bin ---
+
+@pytest.mark.parametrize("bin", ["low-profile-large", "organizer-large"])
+def test_two_halves_stand_side_by_side_in_the_bin(bin):
+    """An insert for half a bin fits the other half when it is turned around, and the bin alone holds it in place."""
+    p = arranged(project(f"{bin}-half", copies(3, 30, 12, 20, finger=True), auto=True, label=9))
+    (insert, _, body), = built(p)
+    assert not issues(p) and insert.labels and insert.notches[0]
+    turned, c = body.rotate((0, 0, 180)), CONTAINERS[bin]
+    assert (body ^ turned).volume() == 0 and 0.4 < turned.bounding_box()[0] - body.bounding_box()[3] < 0.6
+    for z in np.linspace(0.05, insert.height - 0.05, 9):
+        assert c.section(z, 0.4).buffer(1e-3).covers(area(turned, z))
+    slid = body.translate((3, 0, 0))
+    assert any(not c.section(z).covers(area(slid, z)) for z in np.linspace(0.05, insert.height - 0.05, 40))

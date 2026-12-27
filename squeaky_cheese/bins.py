@@ -53,6 +53,7 @@ class Container:
     gap: float | None = None  # to the walls, for a container that was tried with a printed part
     ribs: tuple = ()      # separator holders and slide housings on the walls
     blocks: tuple = ()    # raised parts of the floor
+    half: bool = False    # an insert fills only the left half, so that two stand side by side. The bin is the same from both ends, so one shape fits both halves
     base: float = 0.0     # height of this floor above that of the real container, for the space over a lower insert
 
     def inset(self, z):
@@ -103,11 +104,15 @@ class Container:
         An insert is lowered in from above, so its material at height z passes every height above z on the way down. A
         holder that ends at `top` therefore blocks all heights below it. The walls only open upwards and need no such care.
         """
-        return self.outline(z, inset).difference(unary_union([o.shape(inset) for o in self.obstacles() if z < o.top + inset]))
+        free = self.outline(z, inset).difference(unary_union([o.shape(inset) for o in self.obstacles() if z < o.top + inset]))
+        return free.intersection(box(-self.width, -self.depth, 0, self.depth)) if self.half else free
 
 
 _library = json.loads((Path(__file__).parent / "bins.json").read_text())
-BINS = {b["id"]: b for b in _library["bins"]}  # the entries as they are in the file: names, evidence and dimensions
+BINS = {}  # the entries of the file: names, evidence and dimensions. One that is "of" another differs from it only in what it states
+for _b in _library["bins"]:
+    _of = BINS.get(_b.get("of"), {"tub": {}})
+    BINS[_b["id"]] = {**_of, **_b, "tub": {**_of["tub"], **_b.get("tub", {})}}
 SOURCES = _library["sources"]
 
 

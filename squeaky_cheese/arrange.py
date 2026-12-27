@@ -13,7 +13,7 @@ from shapely.geometry import MultiPoint, Point, box
 from shapely.ops import nearest_points, unary_union
 
 from .bins import CONTAINERS
-from .blank import FAR, Blank, Region, usual_nozzle
+from .blank import FAR, Region, blank_for, usual_nozzle
 from .insert import Insert, blank_of, fitted, form, label_strips, own_depth, settled, tiers
 from .limits import GRAIN, GRIP, PINCH, REACH, WALL
 from .project import Item
@@ -108,7 +108,7 @@ def homes(item, gap):
     """Ids of the containers with a place for the object below the known lid height, those with the least space first."""
     out = []
     for id, c in CONTAINERS.items():
-        blank, lid = Blank(c, gap, usual_nozzle(c)), c.insert_height
+        blank, lid = blank_for(c, gap, usual_nozzle(c)), c.insert_height
         if lid - item.thickness >= WALL and spot(form(item).pocket, blank.region(lid - item.thickness, WALL, lid)):
             out.append((blank.region(lid - GRAIN, 0.0, lid).shape.area * lid, id))
     return [id for _, id in sorted(out, key=lambda o: o[0])]

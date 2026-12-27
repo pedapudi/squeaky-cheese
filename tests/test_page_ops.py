@@ -115,3 +115,13 @@ def test_new_paper_size_corrects_traced_outlines(data):
     traced = ops.trace(project=id, photo_id="p1", thickness=10, replace="i1")["items"][0]
     assert abs(wrong["length"] - right["length"]) > 0.5
     assert np.allclose([right["length"], right["width"]], [traced["length"], traced["width"]], atol=0.6)
+
+
+def test_half_a_bin_is_offered_but_only_a_person_chooses_it():
+    id = ops.create_project(name="Bar")["id"]
+    ops.add_shape(project=id, name="Bar", shape="rectangle", length=84, width=70, thickness=10)
+    offered = ops.choices(project=id)["bins"]
+    assert "low-profile-small" not in offered and offered.index("low-profile-large-half") < offered.index("low-profile-large")
+    assert ops.arrange(project=id)["bin"] == "low-profile-large"
+    p = ops.update_project(project=id, bin="low-profile-large-half")
+    assert not errors(ops.arrange(project=id))

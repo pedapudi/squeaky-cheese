@@ -69,7 +69,10 @@ def unsupported(solid, layer):
         held = below.buffer(layer + 0.02, join_style="mitre")
         for g in pieces(above.difference(held)):
             x0, y0, x1, y1 = g.bounds
-            bridge = min(x1 - x0, y1 - y0) <= BRIDGE + 0.1 and g.exterior.difference(held.buffer(0.06)).length < 0.1 * g.exterior.length
+            free = g.exterior.difference(held.buffer(0.06))
+            # A bridge may have one open end, such as where the hollow over a pad ends at the cut face of half an insert
+            end = free.length <= BRIDGE + 0.1 and free.minimum_rotated_rectangle.area < 2 * free.length
+            bridge = min(x1 - x0, y1 - y0) <= BRIDGE + 0.1 and (free.length < 0.1 * g.exterior.length or end)
             if g.area > 0.01 and not bridge:
                 out.append((float(z), g.area))
     return out

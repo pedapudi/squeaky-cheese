@@ -31,7 +31,7 @@ export const burst = (word, fill, ink) => { const n = 13, p = [...Array(2 * n)].
 const lean = (t, h) => Math.tan((t.lean || 0) * Math.PI / 180) * Math.max(0, h - t.bevel_rise);
 const profile = (t, half = t.width / 2) => { const a = half - t.bevel_run, r = t.bevel_rise, top = half + lean(t, t.height); return `M${-top} ${t.height}L${-half} ${r}L${-a} 0L${a} 0L${half} ${r}L${top} ${t.height}`; };
 // The same outline cut off at height h, closed, moved in by g.
-const filled = (t, h, g = 0) => { const half = t.width / 2 - g, a = half - t.bevel_run, r = Math.min(t.bevel_rise, h), at = t.bevel_rise ? half - t.bevel_run * (1 - r / t.bevel_rise) : half, top = at + lean(t, h); return `M${-top} ${h}L${-at} ${r}L${-a} 0L${a} 0L${at} ${r}L${top} ${h}Z`; };
+const filled = (t, h, g = 0) => { const half = t.width / 2 - g, a = half - t.bevel_run, r = Math.min(t.bevel_rise, h), at = t.bevel_rise ? half - t.bevel_run * (1 - r / t.bevel_rise) : half, top = at + lean(t, h); return `M${-top} ${h}L${-at} ${r}L${-a} 0L${t.half ? `${-g} 0L${-g} ${h}` : `${a} 0L${at} ${r}L${top} ${h}`}Z`; };
 export const holderRects = (holders, side) => holders.map(([, p, s]) => `<rect x="${p[0]}" y="${p[side ? 2 : 1]}" width="${s[0]}" height="${s[side ? 2 : 1]}"/>`).join('');
 
 // Side view: the space for an insert up to height h in colour, holders in red, walls and floor as a line.

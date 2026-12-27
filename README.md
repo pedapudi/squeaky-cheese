@@ -47,6 +47,10 @@ A single object goes in the middle, or turned to an angle at which it fits. If i
 
 Enter a height or a pocket depth to replace the automatic value. Clear the field to return to it.
 
+### Half of a large bin
+
+An insert can fill one half of a large organizer bin and leave the other half open. Choose **Half of a large bin** under **Where it goes**, for the shallow or the deep bin. The insert fits both halves, turned around, so two of them stand side by side. The bin holds a single one in place: the shallow bin by its separator holders, and the deep bin by the raised pads on its floor. The page never chooses this by itself. The catalog has an STL file of the insert without pockets, as a starting point for a design in another program. No insert for half a bin has been printed yet.
+
 ### Two tiers in a deep bin
 
 The full-height organizer bins have room for two inserts, one above the other. Turn on **Two tiers** under **Adjust**. An AI agent sets `tiers` to 2.

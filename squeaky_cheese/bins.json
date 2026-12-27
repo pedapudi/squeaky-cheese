@@ -585,6 +585,15 @@
    "holders": "Two separator holders stand on each long wall. The short walls have none."
   },
   {
+   "id": "low-profile-large-half",
+   "of": "low-profile-large",
+   "name": "Low-profile large bin, half",
+   "holders": "Two separator holders stand on each long wall, one of each pair in either half. An insert for this entry fills one half of the bin. It fits both halves, turned around, so two of them stand side by side.",
+   "tub": {
+    "half": true
+   }
+  },
+  {
    "id": "organizer-small",
    "family": "Organizer bins",
    "name": "Full-height small bin",
@@ -890,6 +899,16 @@
    ],
    "holders": "Photos of a real bin show no separator holders.",
    "tiers": 2
+  },
+  {
+   "id": "organizer-large-half",
+   "of": "organizer-large",
+   "name": "Full-height large bin, half",
+   "holders": "Photos of a real bin show no separator holders. An insert for this entry fills one half of the bin. It fits both halves, turned around, so two of them stand side by side.",
+   "tub": {
+    "half": true
+   },
+   "tiers": null
   },
   {
    "id": "drawer-3",

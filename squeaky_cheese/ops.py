@@ -21,9 +21,9 @@ from shapely.geometry import Polygon
 from . import drawing, objects, photo, printfile, project as store
 from .arrange import arranged, beside, capacity, homes
 from .bins import BINS, CONTAINERS
-from .blank import Blank, usual_gap, usual_nozzle
+from .blank import usual_gap, usual_nozzle
 from .check import NOTES, faults, issues
-from .insert import settled, tiers
+from .insert import blank_of, settled, tiers
 from .limits import LIP
 from .printers import PRINTERS
 from .project import Project, load, new_ids
@@ -500,8 +500,9 @@ def _homes(p):
 
 def _housed(p):
     """The project in the smallest container that holds all of its items, or where it was if none does."""
-    # A container whose dimensions are confirmed comes before one that has to be measured first
-    for id in sorted(_homes(p), key=lambda id: BINS[id]["confidence"] in NOTES):
+    # A container whose dimensions are confirmed comes before one that has to be measured first. An insert that leaves half of
+    # its bin empty is for a person to choose
+    for id in sorted((id for id in _homes(p) if not CONTAINERS[id].half), key=lambda id: BINS[id]["confidence"] in NOTES):
         tried = arranged(_put_in(p, id))
         if not faults(tried) and not any(t.over for t in tiers(tried)):
             return tried
@@ -522,7 +523,7 @@ def ways(project: str) -> list:
 def choices(project: str) -> dict:
     """The containers that can hold every item of a project, smallest first, and the number of parts that each printer would make of the insert."""
     p = load(project)
-    blank = Blank(p.container, p.fit, p.nozzle)
+    blank = blank_of(p)
     return {"bins": _homes(p), "parts": {name: len(blank.parts(blank.divisions(bed)[0])) for name, bed in PRINTERS.items()}}
 
 

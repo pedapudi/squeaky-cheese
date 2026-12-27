@@ -14,8 +14,10 @@ const GROUPS = {
   'Organizer bins':[2.6, {
     'low-profile-small':['Small bin, shallow', 'Low-profile organizers'],
     'low-profile-large':['Large bin, shallow', 'Low-profile organizers'],
+    'low-profile-large-half':['Half of a large bin, shallow', 'Two fit side by side'],
     'organizer-small':['Small bin, deep', 'Full-height organizers'],
     'organizer-large':['Large bin, deep', 'Full-height organizers'],
+    'organizer-large-half':['Half of a large bin, deep', 'Two fit side by side'],
   }],
   'Drawers':[1.75, {
     'drawer-4':['Shallow drawer', '4-drawer box, or a shallow drawer of the multi-depth box'],
