@@ -44,7 +44,8 @@ class Container:
     width: float          # between the walls just above the floor bevel
     depth: float
     height: float         # from the floor to the rim
-    insert_height: float  # the highest point that an insert or an object may reach under the closed lid
+    insert_height: float  # the highest point that a layout gives an insert or an object under the closed lid
+    spare: float = 0.0    # how far above insert_height still fits. The page warns beyond that
     corner: float = 0.0   # leg of the 45 degree corner clip
     bevel_run: float = 0.0   # how far the floor bevel comes in on each side
     bevel_rise: float = 0.0  # and how high it reaches

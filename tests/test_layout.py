@@ -71,12 +71,13 @@ def test_an_object_stays_below_the_highest_point_under_the_lid():
 def test_one_highest_point_for_inserts_and_objects(bin):
     """A higher one gives a warning that names the point and the excess, and does not stop the export."""
     c = CONTAINERS[bin]
-    fits = project(bin, [item(10, 10, thickness=c.insert_height - 12, depth=10, x=0, y=20)], height=22)
+    most = c.insert_height + c.spare
+    fits = project(bin, [item(10, 10, thickness=most - 12, depth=10, x=0, y=20)], height=22)
     assert not any("higher than" in m for m in messages(fits))
-    for p in replace(fits, height=c.insert_height + 2), replace(fits, items=(replace(fits.items[0], thickness=c.insert_height - 10),)):
+    for p in replace(fits, height=most + 2), replace(fits, items=(replace(fits.items[0], thickness=most - 10),)):
         found = [i for i in issues(p) if "higher than" in i["message"]]
         assert [i["level"] for i in found][:1] == ["warning"]
-        assert f"2.0 mm higher than fits in this container, which is {c.insert_height:.1f} mm" in found[0]["message"]
+        assert f"2.0 mm higher than fits in this container, which is {most:.1f} mm" in found[0]["message"]
 
 
 def test_equal_objects_share_one_warning():
@@ -177,7 +178,7 @@ def test_little_finger_room_is_reported():
 
 # --- faults ---
 
-@pytest.mark.parametrize("change, words", [({"x": 30}, "outer wall"), ({"depth": 32.5}, "most this insert allows"), ({"length": 80, "x": 0}, "separator holder")])
+@pytest.mark.parametrize("change, words", [({"x": 30}, "outer wall"), ({"depth": 34}, "most this insert allows"), ({"length": 80, "x": 0}, "separator holder")])
 def test_faults_are_reported(change, words):
     assert any(words in m for m in messages(project(items=[item(**change)]), "error"))
 
@@ -285,7 +286,7 @@ def test_unlike_objects_get_room_for_a_finger_where_there_is_space():
 
 
 def test_an_insert_that_can_be_lifted_out_comes_before_more_space_than_a_finger_needs():
-    p = in_a_bin("low-profile-large", (78, 18, 20), (68, 16, 28), (39, 32, 25), (44, 17, 29))
+    p = in_a_bin("low-profile-large", (20, 8, 16), (56, 20, 22), (56, 36, 22), (54, 31, 14))
     insert = tiers(p)[0]
     assert not faults(p) and all(insert.notches) and not insert.tight(REACH - 0.05)
 

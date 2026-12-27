@@ -48,7 +48,7 @@ def faults(project):
 def _size(insert):
     """Faults of the insert as a whole."""
     H, blank, tallest = insert.height, insert.blank, insert.project.bed[2]
-    if H > blank.container.insert_height + GRAIN:
+    if H > blank.container.insert_height + blank.container.spare + GRAIN:
         yield _issue("warning", f"The insert is {_too_high(blank.container, H)}")
     if H > tallest:
         yield _issue("error", f"The insert is {H:.0f} mm tall and the printer builds up to {tallest:.0f} mm.")
@@ -57,7 +57,7 @@ def _size(insert):
 
 
 def _too_high(container, top):
-    most = container.insert_height
+    most = container.insert_height + container.spare
     return f"{top - most:.1f} mm higher than fits in this container, which is {container.base + most:.1f} mm above the floor."
 
 
@@ -104,7 +104,7 @@ def _pockets(insert):
         if i.assumed:
             continue
         top = z + i.thickness
-        if top > container.insert_height + GRAIN:
+        if top > container.insert_height + container.spare + GRAIN:
             why = (f" The place is over a holder or another raised part, so the pocket starts {z:.1f} mm above the floor of the bin. If there is no other "
                    "place, this set is too large for the container: leave out an object, or choose a larger container.") if i.auto and not i.raised and z > WALL + 0.1 else ""
             doubt(_too_high(container, top) + why, i)

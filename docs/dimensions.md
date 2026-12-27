@@ -7,7 +7,7 @@ Milwaukee publishes the interior width, depth and height of each container, roun
 | Level | Meaning | Containers |
 |---|---|---|
 | cross-checked | Independent models of the interior agree within about 2 mm on the main sizes | Low-profile small and large bins |
-| tried | Printed rings fit and the height is measured. The floor bevel and the lid are assumed to match the low-profile bins | Full-height bins |
+| tried | Printed rings fit and the height is measured. The floor bevel is assumed to match the low-profile bins | Full-height bins |
 | photo-measured | Published height, with holder positions measured on photos | 3- and 4-drawer boxes, shallow drawer of the multi-depth box, both sections of the deep organizer, compact tool box |
 | estimated | Some sizes are assumed to equal those of a similar container | 2-drawer box, deep drawer of the multi-depth box |
 | published | Published width, depth and height only | The remaining organizers, tool boxes and the crate |
@@ -19,24 +19,24 @@ Milwaukee publishes the interior width, depth and height of each container, roun
 - The corners are cut at 45 degrees, which takes 12 mm from each wall.
 - A separator holder stands in the middle of each wall. It is 12 mm wide and 34.3 mm tall. It projects 4 mm. At its foot, a solid block reaches 10 mm from the wall and extends past the bevel onto the flat floor. The photo shows two of the walls, and the other two are assumed to match.
 - A raised dome about 7 mm wide stands within 3 mm of the middle of the floor. The large bin has two, 35 mm either side of the middle. They are 1 mm tall, according to an owner.
-- The lid reaches about 10 mm into the bin, to about 34 mm above the floor. An insert or an object may reach 33 mm. The remaining 1 mm covers the error of that depth, the rounding of a pocket floor to whole layers, and an object that is a little taller than entered.
+- An insert or an object may reach 35 mm above the floor. An owner tried this height, and it fits under the closed lid. Layouts reach at most 34.7 mm. The other 0.3 mm covers the rounding of a pocket floor to whole layers and an object that is a little taller than entered.
 
 The projection of the fins is an estimate. The photo suggests 2 to 3 mm, and the HumanCrafted insert has notches 6.3 mm deep.
 
 ## The highest point in each container
 
-Every container has one highest point, measured from its floor. It holds for the insert and for the objects. The page warns when something reaches higher, and the download still works.
+Every container has one highest point, measured from its floor. It holds for the insert and for the objects. The page warns when something reaches higher, and the download still works. In both organizers, with or without their bins, layouts stay 0.3 mm below this point.
 
 | Container | Highest point | Where it comes from |
 |---|---|---|
-| Low-profile bins | 33 mm | Rim at 44 mm, less about 10 mm for the lid and 1 mm to spare |
-| Full-height bins | 85 mm | Rim at 96 mm, with the same lid assumed. Not tried |
-| Low-profile organizer with the bins removed | 34.7 mm | 33 mm, and 1.7 mm for the floor of the bin that is not there. Not tried |
-| Full-height organizer with the bins removed | 88 mm | 85 mm, and 3 mm for the floor of the bin. Not tried |
+| Low-profile bins | 35 mm | Fits under the closed lid of a real organizer |
+| Full-height bins | 86 mm | Fits under the closed lid of a real organizer. The lid reaches about 10 mm below the rim, which is at 96 mm |
+| Low-profile organizer with the bins removed | 36.7 mm | 35 mm, and 1.7 mm for the floor of the bin that is not there. Not tried |
+| Full-height organizer with the bins removed | 89 mm | 86 mm, and 3 mm for the floor of the bin. Not tried |
 | Drawers | Top edge of the drawer | An object that stands higher can catch on the box when the drawer closes |
 | All others | Published inside height | The room under the lid has not been measured |
 
-The published inside height of both organizers with the bins removed is only 3.4 mm more than the value here. Milwaukee may therefore give the height under the lid rather than the height of the walls. If this also holds for the tool boxes, their published heights can be used in full. No reading confirms it.
+With the bins removed, the published inside height is only 1.4 mm more than the value here for the low-profile organizer, and 2.4 mm more for the full-height one. Milwaukee may therefore give the height under the lid rather than the height of the walls. If this also holds for the tool boxes, their published heights can be used in full. No reading confirms it.
 
 ## Separator holders in the larger containers
 
@@ -77,7 +77,7 @@ The walls of these bins lean outwards, so the bins are narrower at the floor tha
 
 The models are 84 mm wide just above the floor bevel, and each wall leans outwards by 1.5 degrees. With these two values the wider ring would stop 38 mm above the floor. The width at the rim is then 88.5 mm, and a photo gives 89.7 mm with an error of about 1 mm.
 
-An insert follows the walls with a gap of 0.5 mm on each side. It is 83 mm wide just above the bevel and 87 mm at its top, 85 mm above the floor. The model of the large bin is 184 mm long just above the bevel. The proportions of its floor in a photo give 183 mm.
+An insert follows the walls with a gap of 0.5 mm on each side. It is 83 mm wide just above the bevel and 87 mm at the highest point of a layout, 85.7 mm above the floor. The model of the large bin is 184 mm long just above the bevel. The proportions of its floor in a photo give 183 mm.
 
 A raised square pad about 28 mm wide lies in the middle of the floor of the small bin. The large bin has two pads of 38 × 27 mm, 55 mm either side of the middle. The pads are 3 mm tall and the floor between the two is raised by 1 mm, according to an owner. The model joins them to one rectangle, 3 mm tall, so that an insert has one long recess. The thin circles near the edges of both floors are flush.
 
@@ -111,7 +111,7 @@ Published sizes are taken as the size at the rim, and the floor is smaller. The 
 
 Readings from a real container improve the models. Send them in an [issue](https://github.com/pedapudi/squeaky-cheese/issues) with the name of the container. A photo from above with a tape measure in view also helps. The least certain sizes are these:
 
-1. In the low-profile small bin: how far the separator holders project from the wall, near their top and at the floor, and the height under the closed lid. The model has 33 mm, about 1 mm below the lid.
+1. In the low-profile small bin: how far the separator holders project from the wall, near their top and at the floor.
 2. In a drawer: the width at the floor, how far the housings of the drawer slides stand out from the side walls, and the height of the strips on the floor of the 2-drawer box.
 3. In the deep organizer: the depth of the front section and of the back section, at the floor.
 4. The 1-drawer box without wheels (48-22-8441) has no model yet. It needs the width and depth of the floor, and a photo from above with a sheet of letter or A4 paper on the floor for the scale.

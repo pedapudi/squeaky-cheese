@@ -59,7 +59,8 @@
     "corner": 12,
     "bevel_run": 6.5,
     "bevel_rise": 10,
-    "insert_height": 33,
+    "insert_height": 34.7,
+    "spare": 0.3,
     "gap": 0.5,
     "ribs": [
      {
@@ -277,12 +278,12 @@
     },
     {
      "what": "Highest point of an insert or object",
-     "use": 33,
-     "note": "The lid reaches about 10 mm into the bin, whose rim is 44 mm above the floor. The limit is 1 mm below the lid, because that depth is known to about 1 mm, a pocket floor ends on a whole layer of up to 0.4 mm, and the entered height of an object is rarely exact. Boards 22.5 mm long that lean in a printed insert, with a top 34.3 mm above the floor if they stood upright, just clear the lid.",
+     "use": 34.7,
+     "note": "Tried by an owner: 35 mm fits under the closed lid, so the page warns above 35 mm. Layouts stay 0.3 mm below that, because a pocket floor ends on a whole layer and the entered height of an object is rarely exact. The rim is 44 mm above the floor.",
      "readings": [
       {
-       "from": "Rim at 44 mm, less the recess of about 10 mm in the lid of a real organizer",
-       "value": 34
+       "from": "Fits under the closed lid of a real organizer",
+       "value": 35
       }
      ]
     },
@@ -321,7 +322,8 @@
     "corner": 12,
     "bevel_run": 6.5,
     "bevel_rise": 10,
-    "insert_height": 33,
+    "insert_height": 34.7,
+    "spare": 0.3,
     "gap": 0.5,
     "ribs": [
      {
@@ -559,12 +561,12 @@
     },
     {
      "what": "Highest point of an insert or object",
-     "use": 33,
-     "note": "The lid reaches about 10 mm into the bin, whose rim is 44 mm above the floor. The limit is 1 mm below the lid, because that depth is known to about 1 mm, a pocket floor ends on a whole layer of up to 0.4 mm, and the entered height of an object is rarely exact. Boards 22.5 mm long that lean in a printed insert, with a top 34.3 mm above the floor if they stood upright, just clear the lid.",
+     "use": 34.7,
+     "note": "Tried by an owner: 35 mm fits under the closed lid, so the page warns above 35 mm. Layouts stay 0.3 mm below that, because a pocket floor ends on a whole layer and the entered height of an object is rarely exact. The rim is 44 mm above the floor.",
      "readings": [
       {
-       "from": "Rim at 44 mm, less the recess of about 10 mm in the lid of a real organizer",
-       "value": 34
+       "from": "Fits under the closed lid of a real organizer",
+       "value": 35
       }
      ]
     },
@@ -604,7 +606,8 @@
     "bevel_run": 6,
     "bevel_rise": 10,
     "lean": 1.5,
-    "insert_height": 85,
+    "insert_height": 85.7,
+    "spare": 0.3,
     "gap": 0.5,
     "ribs": [],
     "blocks": [
@@ -671,11 +674,11 @@
     },
     {
      "what": "Highest point of an insert or object",
-     "use": 85,
-     "note": "The lid is assumed to be the one of the low-profile organizer, which reaches about 10 mm into the bin. This has not been tried. The limit is 1 mm below the lid, because that depth is known to about 1 mm, a pocket floor ends on a whole layer of up to 0.4 mm, and the entered height of an object is rarely exact.",
+     "use": 85.7,
+     "note": "Tried by an owner: the lid closes over a stack that reaches 86 mm above the floor, so the page warns above 86 mm. Layouts stay 0.3 mm below that, because a pocket floor ends on a whole layer and the entered height of an object is rarely exact. The rim is 96 mm above the floor and the lid reaches about 10 mm into the bin.",
      "readings": [
       {
-       "from": "Rim at 96 mm, less the recess of about 10 mm in the lid of a real organizer",
+       "from": "Fits under the closed lid of a real organizer",
        "value": 86
       }
      ]
@@ -755,7 +758,8 @@
     "bevel_run": 6,
     "bevel_rise": 10,
     "lean": 1.5,
-    "insert_height": 85,
+    "insert_height": 85.7,
+    "spare": 0.3,
     "gap": 0.5,
     "ribs": [],
     "blocks": [
@@ -826,11 +830,11 @@
     },
     {
      "what": "Highest point of an insert or object",
-     "use": 85,
-     "note": "The lid is assumed to be the one of the low-profile organizer, which reaches about 10 mm into the bin. This has not been tried. The limit is 1 mm below the lid, because that depth is known to about 1 mm, a pocket floor ends on a whole layer of up to 0.4 mm, and the entered height of an object is rarely exact.",
+     "use": 85.7,
+     "note": "Tried by an owner: the lid closes over a stack that reaches 86 mm above the floor, so the page warns above 86 mm. Layouts stay 0.3 mm below that, because a pocket floor ends on a whole layer and the entered height of an object is rarely exact. The rim is 96 mm above the floor and the lid reaches about 10 mm into the bin.",
      "readings": [
       {
-       "from": "Rim at 96 mm, less the recess of about 10 mm in the lid of a real organizer",
+       "from": "Fits under the closed lid of a real organizer",
        "value": 86
       }
      ]
@@ -3396,7 +3400,8 @@
     "corner": 12,
     "bevel_run": 10,
     "bevel_rise": 91.4,
-    "insert_height": 88,
+    "insert_height": 88.7,
+    "spare": 0.3,
     "ribs": [],
     "blocks": []
    },
@@ -3436,12 +3441,12 @@
     },
     {
      "what": "Highest point of an insert or object",
-     "use": 88,
-     "note": "Derived and not tried: 85 mm for the full-height bins, and 3 mm for the floor of the bin, which is not there when the bins are removed. The published height is only 3.4 mm more, so Milwaukee may give the height under the lid.",
+     "use": 88.7,
+     "note": "Derived and not tried: 85.7 mm for the full-height bins, and 3 mm for the floor of the bin, which is not there when the bins are removed. The published height is only 2.7 mm more, so Milwaukee may give the height under the lid.",
      "readings": [
       {
        "from": "Highest point in the full-height bins, and the thickness of their floor",
-       "value": 88
+       "value": 88.7
       }
      ]
     },
@@ -3475,7 +3480,8 @@
     "corner": 12,
     "bevel_run": 10,
     "bevel_rise": 38.1,
-    "insert_height": 34.7,
+    "insert_height": 36.4,
+    "spare": 0.3,
     "ribs": [],
     "blocks": []
    },
@@ -3515,12 +3521,12 @@
     },
     {
      "what": "Highest point of an insert or object",
-     "use": 34.7,
-     "note": "Derived and not tried: 33 mm for the low-profile bins, and 1.7 mm for the floor of the bin, which is not there when the bins are removed. The published height is only 3.4 mm more, so Milwaukee may give the height under the lid.",
+     "use": 36.4,
+     "note": "Derived and not tried: 34.7 mm for the low-profile bins, and 1.7 mm for the floor of the bin, which is not there when the bins are removed. The published height is only 1.7 mm more, so Milwaukee may give the height under the lid.",
      "readings": [
       {
        "from": "Highest point in the low-profile bins, and the thickness of their floor",
-       "value": 34.7
+       "value": 36.4
       }
      ]
     },
