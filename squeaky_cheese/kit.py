@@ -16,7 +16,7 @@ from shapely.geometry import Polygon, box
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 
-from .insert import to_trimesh
+from .solid import to_trimesh
 
 BAR, THICK, FOOT = 12, 5, 3  # width and thickness of a bar, and length of its foot
 PLAY = 0.25    # between the two bars, so that they slide but stay where they are set

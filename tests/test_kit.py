@@ -1,18 +1,17 @@
 """The measuring kit must reach every size it is meant for, show the right number, and print without supports."""
 import numpy as np
 import pytest
-from shapely.ops import unary_union
 
+from helpers import unsupported
 from squeaky_cheese import kit
-from squeaky_cheese.bins import BINS, bevel_inset
-from test_insert import layers
+from squeaky_cheese.bins import BINS, CONTAINERS
 
 
 def sizes():
     """Every size the kit is used for, by letter in docs/measure.md, with the room left for an error in the model."""
     for id in ("drawer-2", "drawer-3", "drawer-4", "drawer-multi-deep", "drawer-multi-shallow"):
         t = BINS[id]["tub"]
-        low = 2 * bevel_inset(t, 0)
+        low = 2 * CONTAINERS[id].inset(0)
         holders = {w: sorted((r for r in t["ribs"] if r["wall"] == w and r["kind"] == "pair"), key=lambda r: r["at"]) for w in ("front", "left")}
         housing = next(r for r in t["ribs"] if r["kind"] == "housing")
         yield from ((t["width"] - low, 5), (t["depth"] - low, 5), (t["depth"] - 2 * holders["front"][0]["reach"], 5), (t["width"] - 2 * housing["reach"], 5))
@@ -55,8 +54,6 @@ def test_the_slot_of_the_card_narrows_as_marked():
 
 
 def test_kit_prints_without_supports():
-    layer = 0.2
     for solid in kit.kit().values():
-        cut = layers(solid, layer)
-        assert all(above.difference(below.buffer(layer + 0.02, join_style="mitre")).area < 0.01 for below, above in zip(cut, cut[1:]))
+        assert not unsupported(solid, 0.2)
         assert len(solid.decompose()) == 1

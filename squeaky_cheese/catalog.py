@@ -25,56 +25,16 @@ import numpy as np
 import trimesh
 from manifold3d import Manifold, Mesh
 
-from . import insert, measure
-from .bins import BINS, SOURCES, octagon_at, section
+from . import measure, solid
+from .bins import BINS, CLIP, CONTAINERS
+from .blank import usual_gap, usual_nozzle
+from .insert import Insert, blank_of
+from .page import holder_boxes
+from .project import Item, Project
 
 OUT = Path(__file__).parent / "catalog"
 SHELL = 2.4
 TUB_COLOUR, HOLDER_COLOUR = "#d9d5cc", "#d6281e"
-
-
-def holder_boxes(tub):
-    """The visible parts of each holder as (name, [x, y, z], [dx, dy, dz]), inside its keep-out box.
-
-    The keep-out sizes are the evidence. Only the split into parts is drawn from the photos: a pair is two
-    fins with the separator's slot between them, a ladder the same but raised, a ledge a shelf, a housing one box.
-    A gusset block is a pair of thin ribs, one on either side of a strip.
-    """
-    out = []
-    for n, r in enumerate(tub["ribs"], 1):
-        horizontal = r["wall"] in ("front", "back")
-        half = (tub["depth"] if horizontal else tub["width"]) / 2
-        sign = -1 if r["wall"] in ("front", "left") else 1
-        z0 = {"pair": 0, "ladder": 43, "ledge": r["top"] - 8, "housing": 0}[r["kind"]]
-        single = r["kind"] in ("ledge", "housing")
-        fin = r["width"] if single else r["width"] / 3
-        spans = [(r["at"] - r["width"] / 2, r["reach"], r["top"])]
-        if not single:
-            spans.append((r["at"] + r["width"] / 2 - fin, r["reach"], r["top"]))
-        if "foot_reach" in r:
-            spans += [(u, r["foot_reach"], r["foot_top"]) for u, _, _ in spans[:2]]
-        for m, (u, reach, top) in enumerate(spans, 1):
-            v = min(sign * half, sign * (half - reach))
-            at, size = [u, v], [fin, reach]
-            if not horizontal:
-                at, size = at[::-1], size[::-1]
-            out.append((f"Holder {n}.{m}", [*at, z0], [*size, top - z0]))
-    for n, b in enumerate(tub["blocks"], 1):
-        thick = 1.5 if b["kind"] == "gusset" else b["w"]
-        for m, x in enumerate(sorted({b["x"] - b["w"] / 2, b["x"] + b["w"] / 2 - thick}), 1):
-            out.append((f"Floor {n}" + (f" rib {m}" if thick < b["w"] else ""), [x, b["y"] - b["d"] / 2, 0], [thick, b["d"], b["top"]]))
-    return out
-
-
-def rings(shape):
-    return [list(g.exterior.coords) for g in getattr(shape, "geoms", [shape]) if g.area > 0]
-
-
-def page_data():
-    """The container library with what the web page draws: the rim, the free floor and the holders."""
-    return {"sources": SOURCES, "bins": [
-        {**b, "rim": rings(octagon_at(b["tub"], b["tub"]["height"])), "floor": rings(section(b["tub"], 0)),
-         "holders": holder_boxes(b["tub"]), "holders_note": b["holders"]} for b in BINS.values()]}
 
 
 def outline(width, depth, corner):
@@ -85,39 +45,47 @@ def outline(width, depth, corner):
     return [[w, f"-{D}"], [W, f"-{d}"], [W, d], [w, D], [f"-{w}", D], [f"-{W}", d], [f"-{W}", f"-{d}"], [f"-{w}", f"-{D}"]]
 
 
-def script(tub):
-    out = []
+def script(container):
+    """The SolidCraft commands for the model of a container, and the names of its holder bodies."""
+    c, out = container, []
     do = lambda command, **params: out.append({"command": command, "params": params})
-    lean = tub["bevel_run"] > 0
-    for name in ("width", "depth", "height", *(["corner"] if tub["corner"] else []), *(["bevel_run", "bevel_rise"] if lean else [])):
-        do("parameters.add", name=name, expression=f"{tub[name]} mm")
+    out_at_rim = -c.inset(c.height)
+    for name in ("width", "depth", "height", *(["corner"] if c.corner else []), *(["bevel_run", "bevel_rise"] if c.bevel_run else [])):
+        do("parameters.add", name=name, expression=f"{getattr(c, name)} mm")
     do("parameters.add", name="shell", expression=f"{SHELL} mm")
-    corner = "corner" if tub["corner"] else "0"
+    corner = "corner" if c.corner else "0"
+    rim = ("width", "depth", corner)
+    if out_at_rim:
+        do("parameters.add", name="out_at_rim", expression=f"{out_at_rim:.6f} mm")  # how far the walls lean out from the bevel to the rim
+        rim = ("width+2*out_at_rim", "depth+2*out_at_rim", f"(corner+out_at_rim*{CLIP:.6f})")
 
     def sketch(name, z, *shape):
         do("sketch.create", plane="XY", name=name, offset=z)
         do("sketch.line", points=outline(*shape), closed=True)
         do("sketch.finish")
-    sketch("Outside", "-shell", "width+2*shell", "depth+2*shell", corner)
+    sketch("Outside", "-shell", f"{rim[0]}+2*shell", f"{rim[1]}+2*shell", rim[2])
     do("solid.extrude", sketch="Outside", distance="height+shell", body_name="Tub", name="Tub")
-    if lean:
+    if c.bevel_run:
         sketch("Floor", "0 mm", "width-2*bevel_run", "depth-2*bevel_run", corner)
         sketch("Above bevel", "bevel_rise", "width", "depth", corner)
         do("solid.loft", sections=[{"sketch": "Floor"}, {"sketch": "Above bevel"}], operation="cut", targets=["Tub"], name="Bevel")
-        if tub["bevel_rise"] < tub["height"]:
+        if out_at_rim:
+            sketch("Rim", "height", *rim)
+            do("solid.loft", sections=[{"sketch": "Above bevel"}, {"sketch": "Rim"}], operation="cut", targets=["Tub"], name="Walls")
+        elif c.bevel_rise < c.height:
             do("solid.extrude", sketch="Above bevel", distance="height-bevel_rise", operation="cut", targets=["Tub"], name="Walls")
     else:
         sketch("Floor", "0 mm", "width", "depth", corner)
         do("solid.extrude", sketch="Floor", distance="height", operation="cut", targets=["Tub"], name="Walls")
     names = []
-    for name, at, size in holder_boxes(tub):
+    for name, at, size in holder_boxes(c):
         do("solid.box", corner=at, length=size[0], width=size[1], height=size[2], body_name=name, name=name, operation="new")
         if name.endswith((".3", ".4")):  # the foot belongs to the fin above it
             fin = f"{name[:-1]}{int(name[-1]) - 2}"
             do("solid.combine", target=fin, tools=[name], operation="join")
         else:
             names.append(name)
-    for name in names if lean else []:
+    for name in names if c.bevel_run else []:
         do("solid.combine", target=name, tools=["Tub"], operation="cut", keep_tools=True)
     do("appearance.assign", bodies=["Tub"], color=TUB_COLOUR)
     if names:
@@ -125,39 +93,43 @@ def script(tub):
     return {"commands": out}, names
 
 
-def expected_volume(tub):
-    """Shell volume from the section areas. The bevel's area is quadratic in z, so Simpson's rule is exact."""
-    area = lambda z: octagon_at(tub, z).area
-    rise = tub["bevel_rise"]
-    cavity = area(tub["height"]) * (tub["height"] - rise) + rise / 6 * (area(0) + 4 * area(rise / 2) + area(rise))
-    c = tub["corner"]
-    outside = (tub["width"] + 2 * SHELL) * (tub["depth"] + 2 * SHELL) - 2 * c * c
-    return outside * (tub["height"] + SHELL) - cavity
+def expected_volume(container):
+    """Shell volume from the section areas. Those of the bevel and the walls are quadratic in z, so Simpson's rule is exact."""
+    c, area = container, lambda z: container.outline(z).area
+    between = lambda a, b: (b - a) / 6 * (area(a) + 4 * area((a + b) / 2) + area(b))
+    cavity = between(0, c.bevel_rise) + between(c.bevel_rise, c.height)
+    out = -c.inset(c.height)
+    leg = c.corner and c.corner + out * CLIP
+    outside = (c.width + 2 * (out + SHELL)) * (c.depth + 2 * (out + SHELL)) - 2 * leg * leg
+    return outside * (c.height + SHELL) - cavity
 
 
 def light(mesh):
     """The same solid with coplanar triangles merged. CAD exports flat faces as thousands of them."""
-    solid = Manifold(Mesh(np.asarray(mesh.vertices, np.float32), np.asarray(mesh.faces, np.uint32)))
-    return insert.to_trimesh(solid.simplify(1e-3))
+    return solid.to_trimesh(Manifold(Mesh(np.asarray(mesh.vertices, np.float32), np.asarray(mesh.faces, np.uint32))))
 
 
-def blank(tub):
+def empty(id):
     """An insert with no pockets yet, in the parts it would be printed in, as the container's page shows it."""
-    return insert.mesh({"items": [], "height": tub["insert_height"], "fit": 0.4}, tub)
+    c = CONTAINERS[id]
+    p = Project(id, id, id, height=c.insert_height, fit=usual_gap(c), nozzle=usual_nozzle(c))
+    return solid.mesh([Insert(blank_of(p), (), p.height, p)])
 
 
 def example():
     """The insert in the opening picture of the web page: a line level and two sockets in the small bin."""
-    ring = lambda r: [[r * np.cos(a), r * np.sin(a)] for a in np.linspace(0, 2 * np.pi, 40, endpoint=False)]
-    item = {"clearance": 0.5, "finger": False, "angle": 0, "thickness": 20}
-    items = [{**item, "outline": [[-40, -6.5], [40, -6.5], [40, 6.5], [-40, 6.5]], "x": 0, "y": 0, "angle": 45, "depth": 13, "finger": True},
-             {**item, "outline": ring(10), "x": -20, "y": 20, "depth": 20}, {**item, "outline": ring(8.5), "x": 20, "y": -20, "depth": 20}]
-    return insert.build({"items": items, "height": 34.3, "fit": 0.4}, BINS["low-profile-small"]["tub"])
+    ring = lambda r: tuple((r * np.cos(a), r * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 40, endpoint=False))
+    bar = ((-40, -6.5), (40, -6.5), (40, 6.5), (-40, 6.5))
+    items = (Item("i1", "Line level", bar, thickness=20, depth=13, finger=True, angle=45),
+             Item("i2", "Socket", ring(10), thickness=20, depth=20, x=-20, y=20), Item("i3", "Socket", ring(8.5), thickness=20, depth=20, x=20, y=-20))
+    c = CONTAINERS["low-profile-small"]
+    p = Project("example", "Example", "low-profile-small", height=34.3, fit=usual_gap(c), nozzle=usual_nozzle(c), items=items)
+    return solid.mesh([Insert(blank_of(p), items, p.height, p)])
 
 
 def build(id, cli):
-    tub, d = BINS[id]["tub"], OUT / id
-    commands, names = script(tub)
+    container, d = CONTAINERS[id], OUT / id
+    commands, names = script(container)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         (tmp / "script.json").write_text(json.dumps(commands))
@@ -170,7 +142,7 @@ def build(id, cli):
         run("run", tmp / "script.json", "--save", tmp / "model.sc", "--out", tmp / "model.step", "--out", tmp / "model.3mf", "--quiet")
         report = json.loads(run("eval", tmp / "model.sc"))
         bodies = {b["name"]: b for b in report["bodies"]}
-        volume, want = bodies["Tub"]["volume_mm3"], expected_volume(tub)
+        volume, want = bodies["Tub"]["volume_mm3"], expected_volume(container)
         if abs(volume - want) > 1e-6 * want or len(bodies) != 1 + len(names) or not all(b["closed"] for b in bodies.values()):
             raise RuntimeError(f"{id}: {len(bodies)} bodies, tub {volume:.1f} mm3, expected {1 + len(names)} and {want:.1f}")
         meshes = {g.metadata.get("name", n): g for n, g in trimesh.load(tmp / "model.3mf").geometry.items()}
@@ -181,7 +153,7 @@ def build(id, cli):
         light(meshes["Tub"]).export(d / "tub.stl")
         if names:
             trimesh.util.concatenate([light(meshes[n]) for n in names]).export(d / "holders.stl")
-        blank(tub).export(d / "block.stl")
+        empty(id).export(d / "block.stl")
     return f"{id:22} {len(names):2} holder parts   tub {volume / 1000:8.2f} cm3   (computed {want / 1000:8.2f})"
 
 
@@ -195,7 +167,7 @@ def main():
     with ThreadPoolExecutor(4) as pool:
         for line in pool.map(lambda id: build(id, args.solidcraft), args.bins or list(BINS)):
             print(line, flush=True)
-    insert.to_trimesh(example()).export(OUT / "example.stl")
+    example().export(OUT / "example.stl")
     measure.main()
 
 

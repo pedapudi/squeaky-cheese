@@ -1707,7 +1707,7 @@ requires-dist = [
     { name = "onnxruntime" },
     { name = "opencv-python-headless", specifier = ">=4.9" },
     { name = "pillow", specifier = ">=10" },
-    { name = "shapely", specifier = ">=2.0" },
+    { name = "shapely", specifier = ">=2.1" },
     { name = "trimesh", specifier = ">=4.4" },
     { name = "uvicorn" },
 ]

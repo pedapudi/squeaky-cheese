@@ -2,7 +2,7 @@
 import {$, esc, path, mm, FAMILIES, RED, INK, holderRects, sideView, burst} from './lib.js';
 import {View, Figure, PRESETS, partsOf, tween} from './scene.js';
 
-const CONFIDENCE = {'cross-checked':'The main dimensions come from three published designs, which agree within about 2 mm.', 'photo-measured':'Milwaukee publishes the width, depth and height. The positions of the separator holders were measured on photos and may be off by about 3 mm.', estimated:'Some dimensions are assumed to equal those of a similar container.', published:'Milwaukee publishes the width, depth and height, rounded to 0.1 in.'};
+const CONFIDENCE = {'cross-checked':'The main dimensions come from three published designs, which agree within about 2 mm.', tried:'Printed rings fit, and the height was measured in a real bin. The bevel at the floor and the lid are assumed to match those of the low-profile bins.', 'photo-measured':'Milwaukee publishes the width, depth and height. The positions of the separator holders were measured on photos and may be off by about 3 mm.', estimated:'Some dimensions are assumed to equal those of a similar container.', published:'Milwaukee publishes the width, depth and height, rounded to 0.1 in.'};
 
 // Plan above, side view below, both at k pixels per mm. Coloured: what an insert can occupy at the floor. Red: holders.
 function drawing(b, k, ticks) {

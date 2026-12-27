@@ -7,19 +7,36 @@ Milwaukee publishes the interior width, depth and height of each container, roun
 | Level | Meaning | Containers |
 |---|---|---|
 | cross-checked | Independent models of the interior agree within about 2 mm on the main sizes | Low-profile small and large bins |
+| tried | Printed rings fit and the height is measured. The floor bevel and the lid are assumed to match the low-profile bins | Full-height bins |
 | photo-measured | Published height, with holder positions measured on photos | 3- and 4-drawer boxes, shallow drawer of the multi-depth box, both sections of the deep organizer, compact tool box |
-| estimated | Some sizes are assumed to equal those of a similar container | Full-height bins, 2-drawer box, deep drawer of the multi-depth box |
+| estimated | Some sizes are assumed to equal those of a similar container | 2-drawer box, deep drawer of the multi-depth box |
 | published | Published width, depth and height only | The remaining organizers, tool boxes and the crate |
 
 ## The low-profile small bin
 
-- The walls are 88 mm apart and the rim is 43 mm above the floor.
-- A bevel runs around the floor and leaves a flat area 76 mm wide. A block 88 mm wide with square lower edges would rest on the bevel, 10 mm above the floor.
+- The walls are 89 mm apart. A printed ring 86 mm wide lies loosely on the floor of a real bin. In a photo it touches one wall and lies 2.4 mm off centre, so the bin is about 90 mm wide, with an error of about 1 mm. The model uses the lower end of that range. The photos show no lean of the walls. The rim is 44 mm above the floor, measured with a caliper.
+- A bevel runs around the floor and leaves a flat area 76 mm wide. A block 89 mm wide with square lower edges would rest on the bevel, 10 mm above the floor.
 - The corners are cut at 45 degrees, which takes 12 mm from each wall.
-- A separator holder stands in the middle of each wall. It is 12 mm wide and 34.3 mm tall. It projects 4 mm. At its foot, a solid block reaches 9.5 mm from the wall and extends past the bevel onto the flat floor. The photo shows two of the walls, and the other two are assumed to match.
-- An insert 34.3 mm tall fits under the closed lid. The maximum height has not been measured.
+- A separator holder stands in the middle of each wall. It is 12 mm wide and 34.3 mm tall. It projects 4 mm. At its foot, a solid block reaches 10 mm from the wall and extends past the bevel onto the flat floor. The photo shows two of the walls, and the other two are assumed to match.
+- A raised dome about 7 mm wide stands within 3 mm of the middle of the floor. The large bin has two, 35 mm either side of the middle. They are 1 mm tall, according to an owner.
+- The lid reaches about 10 mm into the bin, to about 34 mm above the floor. An insert or an object may reach 33 mm. The remaining 1 mm covers the error of that depth, the rounding of a pocket floor to whole layers, and an object that is a little taller than entered.
 
 The projection of the fins is an estimate. The photo suggests 2 to 3 mm, and the HumanCrafted insert has notches 6.3 mm deep.
+
+## The highest point in each container
+
+Every container has one highest point, measured from its floor. It holds for the insert and for the objects. The page warns when something reaches higher, and the download still works.
+
+| Container | Highest point | Where it comes from |
+|---|---|---|
+| Low-profile bins | 33 mm | Rim at 44 mm, less about 10 mm for the lid and 1 mm to spare |
+| Full-height bins | 85 mm | Rim at 96 mm, with the same lid assumed. Not tried |
+| Low-profile organizer with the bins removed | 34.7 mm | 33 mm, and 1.7 mm for the floor of the bin that is not there. Not tried |
+| Full-height organizer with the bins removed | 88 mm | 85 mm, and 3 mm for the floor of the bin. Not tried |
+| Drawers | Top edge of the drawer | An object that stands higher can catch on the box when the drawer closes |
+| All others | Published inside height | The room under the lid has not been measured |
+
+The published inside height of both organizers with the bins removed is only 3.4 mm more than the value here. Milwaukee may therefore give the height under the lid rather than the height of the walls. If this also holds for the tool boxes, their published heights can be used in full. No reading confirms it.
 
 ## Separator holders in the larger containers
 
@@ -38,15 +55,17 @@ In the catalog, the photos of the 3-drawer box and of the deep drawer of the mul
 
 ## Drawer walls and floors
 
-Three photos of a real 3-drawer box, solved together, give the sizes below. The error is about 3 mm for the width and depth, and 1 to 2 mm for the positions of the parts inside. All drawers have the same published width and depth, so the other models use the same walls. Their heights and holder counts are their own.
+Three photos of a real 3-drawer box, solved together, give the sizes below. The error is about 1 mm for the width, 2 mm for the depth, and 1 to 2 mm for the positions of the parts inside. As a check, a printed corner piece was placed in the front left and back right corners of a real drawer and photographed. It cleared the strips, holders, housings, fins and gussets. Measured from that piece, the drawer width and depth and the positions of the fins agreed with the model to about 2 mm. All drawers have the same published width and depth, so the other models use the same walls. Their heights and holder counts are their own.
 
-- **Walls.** The drawer is 421.6 × 323 mm just above the floor bevel. The bevel is about 5.5 mm wide and high, which leaves a flat floor of 410.6 × 312 mm. A bevel also runs up each corner between two walls, and the models cut 12 mm from each wall there. The shallow drawer has no bevels, as reported by an owner. Its model keeps them, because an insert with bevelled edges also fits a square corner.
-- **Floor strips.** A raised strip runs across the full depth of the floor between each front holder and the one behind it. In the 3-drawer box it is 20 mm wide at its base and 6.4 to 8.5 mm tall. In the shallow drawer it is about 17 mm wide and 4 mm tall. An insert has a groove for each strip.
-- **Gussets.** In the 3-drawer box, two triangular ribs stand beside each back holder. They reach 21 mm from the wall and are about 22 mm tall.
+- **Walls.** The readings of the width just above the floor bevel are 420, 421 and 421.6 mm, and those of the depth are 322 and 323 mm. The models use the smallest, 420 × 322 mm. The bevel is about 5.5 mm wide and high, which leaves a flat floor of 409 × 311 mm. Above the bevel the walls of the 3-drawer box lean outwards by 1.5 degrees. A bevel also runs up each corner between two walls, and the models cut 12 mm from each wall there. The shallow drawer has no bevels, as reported by an owner. Its model keeps them, because an insert with bevelled edges also fits a square corner.
+- **Separator holders.** They stand out 7.1 mm from the wall and are 11.2 mm wide, measured with calipers. The models use 7 and 12 mm.
+- **Floor strips.** A raised strip runs across the full depth of the floor between each front holder and the one behind it. In the 3-drawer box it is 19 mm wide at its base and 9.8 mm tall, measured with calipers. In the shallow drawer it is about 17 mm wide and 6.2 mm tall. The models use 10 and 6.5 mm. An insert has a groove for each strip.
+- **Gussets.** In the 3-drawer box, two triangular ribs stand beside each back holder. They reach 21 mm from the wall and are 15 to 18 mm tall in three photos. An owner estimates 30 mm by eye, and the model uses 32 mm.
 - **Floor fins.** The 3-drawer box has six fins, 3 mm wide, 31 mm long and 4 mm tall. The shallow drawer has none.
-- **Slide housings.** The drawer slides are attached through two raised boxes low on each side wall, 112 mm in front of and behind the centre and 48 mm wide. They stand out 2 to 5.5 mm, and the models use 5.5 mm. Their tops, including a small clip, are about 47 mm above the floor in the shallow drawer. The housings reach 54 mm in the 3-drawer box and 90 mm in the deep drawer of the multi-depth box.
+- **Floor nub.** The 3-drawer box has one raised nub about 5 mm wide on the centre line, 97 mm behind the middle. The photos of the shallow drawer show none.
+- **Slide housings.** The drawer slides are attached through two raised boxes low on each side wall, 112 mm in front of and behind the centre and 48 mm wide. They stand out 2 to 5.5 mm, and the models use 5.5 mm. The recess for them in an insert is open at the top. Their tops, including a small clip, are about 47 mm above the floor in the shallow drawer. The housings reach 54 mm in the 3-drawer box and 90 mm in the deep drawer of the multi-depth box.
 
-The strips, gussets and fins of the deep drawer in the 2-drawer and multi-depth boxes are assumed to match the 3-drawer box.
+The strips, gussets, fins and nub of the deep drawer in the 2-drawer and multi-depth boxes are assumed to match the 3-drawer box.
 
 ## The two sections of the deep organizer
 
@@ -54,7 +73,17 @@ A wall moulded in one piece with the body runs from side to side. In the catalog
 
 ## The full-height bins
 
-The separator holders of these bins have the same dimensions as those of the low-profile bins and are taller, as reported by an owner of both. The models use the interior of the low-profile bins with a height of 96 mm. The holders end 8.7 mm below the rim, the same distance as in the low-profile bins.
+The walls of these bins lean outwards, so the bins are narrower at the floor than at the rim. In a real small bin, a printed ring 84 mm wide fits at the bottom. One 86 mm wide stops with its lower edge about 37 mm above the floor. The ring 84 mm wide also fits at the bottom of a real large bin.
+
+The models are 84 mm wide just above the floor bevel, and each wall leans outwards by 1.5 degrees. With these two values the wider ring would stop 38 mm above the floor. The width at the rim is then 88.5 mm, and a photo gives 89.7 mm with an error of about 1 mm.
+
+An insert follows the walls with a gap of 0.5 mm on each side. It is 83 mm wide just above the bevel and 87 mm at its top, 85 mm above the floor. The model of the large bin is 184 mm long just above the bevel. The proportions of its floor in a photo give 183 mm.
+
+A raised square pad about 28 mm wide lies in the middle of the floor of the small bin. The large bin has two pads of 38 × 27 mm, 55 mm either side of the middle. The pads are 3 mm tall and the floor between the two is raised by 1 mm, according to an owner. The model joins them to one rectangle, 3 mm tall, so that an insert has one long recess. The thin circles near the edges of both floors are flush.
+
+Photos of real small and large bins show no separator holders.
+
+The rim is 96 mm above the floor, measured with a caliper.
 
 A small shelf near the rim at each corner supports a bin stacked on top. The models leave it out, because it does not affect an insert.
 
@@ -76,13 +105,13 @@ The parametric drawer planner listed below puts the front and back holders 25 mm
 
 ## Wall lean
 
-Published sizes are taken as the size at the rim, and the floor is smaller. The drawer planner gives the drawer walls a lean of 1.5 degrees, and gives an organizer floor that is 10 mm shorter at each end than the published width. In the photo of the deep organizer, the floor starts 8 mm in from the rim. The drawer models have upright walls above the bevel, so an insert has a little more room at the rim than at the floor. Where the lean is unknown, the model has upright walls and the real floor may be narrower. Print the fit gauge before an insert for these containers.
+Published sizes are taken as the size at the rim, and the floor is smaller. The drawer planner gives the drawer walls a lean of 1.5 degrees, and gives an organizer floor that is 10 mm shorter at each end than the published width. In the photo of the deep organizer, the floor starts 8 mm in from the rim. The models of the full-height bins and the 3-drawer box have this lean. The photos of the low-profile bins show none. The lean of the other drawers has not been measured, so their models have upright walls above the bevel, and an insert has more room at the rim than at the floor. Where the lean is unknown, the model has upright walls and the real floor may be narrower. Print the fit gauge before an insert for these containers.
 
 ## Measurements needed
 
 [Measuring a container](measure.md) shows each size on a diagram, with the value the model uses now and how to take the reading. The least certain sizes are these:
 
-1. In the low-profile small bin: how far the holders project, at the top (P) and at the foot (Q), and the height under the closed lid (R).
+1. In the low-profile small bin: how far the holders project, at the top (P) and at the foot (Q), and the height under the closed lid (R). The model has 33 mm, about 1 mm below the lid.
 2. In a drawer: the width at the floor (A), how far the slide housings stand out (G), and the strips on the floor of the 2-drawer box (H).
 3. In the deep organizer: the depth of the front section (J) and of the back section (K), at the floor.
 

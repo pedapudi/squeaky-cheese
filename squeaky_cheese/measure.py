@@ -6,7 +6,7 @@ differs from the printed value shows which entry in bins.json to correct.
 from pathlib import Path
 
 from . import kit
-from .bins import BINS, bevel_inset, octagon_at
+from .bins import CONTAINERS
 
 DOCS = Path(__file__).parent.parent / "docs"
 INK, PAPER, RED, BLUE, YELLOW, WALL = "#111", "#fffdf5", "#e0281c", "#1546b0", "#f7b500", "#cfd6dd"
@@ -54,20 +54,20 @@ def page(width, height, title, body):
 class Plan:
     """A container seen from above, front at the bottom, at `s` pixels per mm with its centre at (cx, cy)."""
 
-    def __init__(self, tub, cx, cy, s):
-        self.tub, self.at, self.s = tub, (lambda x, y: (cx + s * x, cy - s * y)), s
+    def __init__(self, inside, cx, cy, s):
+        self.inside, self.at, self.s = inside, (lambda x, y: (cx + s * x, cy - s * y)), s
 
     def box(self, x0, y0, x1, y1, fill, extra=""):
         (a, b), s = self.at(min(x0, x1), max(y0, y1)), self.s
         return rect(a, b, s * abs(x1 - x0), s * abs(y1 - y0), fill, extra)
 
     def draw(self):
-        t, out = self.tub, ""
-        for z, fill in ((t["height"], WALL), (0, "#fff")):
-            points = " ".join("%.1f,%.1f" % self.at(*p) for p in octagon_at(t, z).exterior.coords)
+        t, out = self.inside, ""
+        for z, fill in ((t.height, WALL), (0, "#fff")):
+            points = " ".join("%.1f,%.1f" % self.at(*p) for p in t.outline(z).exterior.coords)
             out += f'<polygon points="{points}" fill="{fill}" stroke="{INK}" stroke-width="{3 if z else 1.5}"/>'
-        out += "".join(self.box(b["x"] - b["w"] / 2, b["y"] - b["d"] / 2, b["x"] + b["w"] / 2, b["y"] + b["d"] / 2, "#f3aaa4", f'stroke="{INK}"') for b in t["blocks"])
-        for r in t["ribs"]:
+        out += "".join(self.box(b["x"] - b["w"] / 2, b["y"] - b["d"] / 2, b["x"] + b["w"] / 2, b["y"] + b["d"] / 2, "#f3aaa4", f'stroke="{INK}"') for b in t.blocks)
+        for r in t.ribs:
             for reach, fill in ((r.get("foot_reach", 0), "#f3aaa4"), (r["reach"], "#8d97a1" if r["kind"] == "housing" else RED)):
                 if reach:
                     out += self.box(*self.rib(r, reach), fill, f'stroke="{INK}" stroke-width="1.5"')
@@ -75,19 +75,19 @@ class Plan:
 
     def rib(self, r, reach):
         across = r["wall"] in ("front", "back")
-        half, sign = self.tub["depth" if across else "width"] / 2, -1 if r["wall"] in ("front", "left") else 1
+        half, sign = (self.inside.depth if across else self.inside.width) / 2, -1 if r["wall"] in ("front", "left") else 1
         u, v = (r["at"] - r["width"] / 2, r["at"] + r["width"] / 2), (sign * half, sign * (half - reach))
         return (u[0], v[0], u[1], v[1]) if across else (v[0], u[0], v[1], u[1])
 
     def floor(self, side):
-        return self.tub[side] - 2 * bevel_inset(self.tub, 0)
+        return getattr(self.inside, side) - 2 * self.inside.inset(0)
 
     def holders(self, wall, kind="pair"):
-        return sorted((r for r in self.tub["ribs"] if r["wall"] == wall and r["kind"] == kind), key=lambda r: r["at"])
+        return sorted((r for r in self.inside.ribs if r["wall"] == wall and r["kind"] == kind), key=lambda r: r["at"])
 
     def projection(self, r):
         """How far a holder stands out from the wall beside its top. The model counts from the rim, and the wall leans in below it."""
-        return round(r["reach"] - bevel_inset(self.tub, r["top"]), 1)
+        return round(r["reach"] - self.inside.inset(r["top"]), 1)
 
     def gap(self, wall):
         """The first gap between two holders on a wall: its ends and its size."""
@@ -98,30 +98,30 @@ class Plan:
 
 def drawer(id, title):
     s = 1.75
-    tub = BINS[id]["tub"]
-    W, H = s * tub["width"] + 2 * MARGIN, s * tub["depth"] + 180
-    p = Plan(tub, W / 2, 70 + s * tub["depth"] / 2, s)
+    inside = CONTAINERS[id]
+    W, H = s * inside.width + 2 * MARGIN, s * inside.depth + 180
+    p = Plan(inside, W / 2, 70 + s * inside.depth / 2, s)
     out, w, d = p.draw(), p.floor("width"), p.floor("depth")
     out += span(*p.at(-w / 2, 0), *p.at(w / 2, 0)) + tag("A", *p.at(-60, 0), w)
     x = 85  # clear of the holders and strips in every drawer
     out += span(*p.at(x, -d / 2), *p.at(x, d / 2)) + tag("B", *p.at(x, 90), d)
     a, b, gap = p.gap("front")
-    y = -tub["depth"] / 2 + 6
+    y = -inside.depth / 2 + 6
     out += span(*p.at(a, y), *p.at(b, y)) + tag("C", *p.at((a + b) / 2 - 16, y + 16), gap)
     a, b, gap = p.gap("right")
-    x = tub["width"] / 2 - 6
+    x = inside.width / 2 - 6
     out += span(*p.at(x, a), *p.at(x, b)) + tag("D", *p.at(x - 14, 24), gap, -1)
     r = p.holders("back")[0]
-    y = tub["depth"] / 2 - 6
+    y = inside.depth / 2 - 6
     out += span(*p.at(r["at"] - r["width"] / 2, y), *p.at(r["at"] + r["width"] / 2, y), inside=True) + tag("E", *p.at(r["at"] - 32, y - 2), r["width"], -1)
     for letter, r, sign in (("F", p.holders("right")[0], 1), ("G", p.holders("left", "housing")[0], -1)):
-        x, y = sign * tub["width"] / 2, r["at"] - (r["width"] / 2 + 6 if letter == "F" else 8)
+        x, y = sign * inside.width / 2, r["at"] - (r["width"] / 2 + 6 if letter == "F" else 8)
         face = x - sign * r["reach"]
         out += span(*p.at(min(x, face), y), *p.at(max(x, face), y), inside=True) + leader(p.at(face, y), p.at(face - sign * 30, y))
         if letter == "F":
             out += leader(p.at(face, y), p.at(face, r["at"]))
         out += tag(letter, *p.at(face - sign * 32, y), p.projection(r), -sign)
-    strips = tub["blocks"]
+    strips = inside.blocks
     out += tag("H", *p.at(strips[0]["x"], 74), strips[0]["top"])
     low = " Pink: strips, fins and gussets on the floor."
     return page(W, H, title, out + text(W / 2, H - 72, "Front of the drawer (handle)", 18) + text(W / 2, H - 30, f"Red: separator holders. Grey: housings of the drawer slides.{low}", 17))
@@ -129,51 +129,51 @@ def drawer(id, title):
 
 def deep(title):
     s = 1.6
-    front, back = BINS["deep-organizer-front"]["tub"], BINS["deep-organizer-back"]["tub"]
-    wall, inside = 304.8 - front["depth"] - back["depth"], 304.8  # what the two sections leave of the 12 in inside depth is the fixed wall
-    W, H = s * front["width"] + 2 * MARGIN, s * inside + 2 * MARGIN
+    front, back = CONTAINERS["deep-organizer-front"], CONTAINERS["deep-organizer-back"]
+    wall, inside = 304.8 - front.depth - back.depth, 304.8  # what the two sections leave of the 12 in inside depth is the fixed wall
+    W, H = s * front.width + 2 * MARGIN, s * inside + 2 * MARGIN
     top = MARGIN - 10
-    pb = Plan(back, W / 2, top + s * back["depth"] / 2, s)
-    pf = Plan(front, W / 2, top + s * (back["depth"] + wall + front["depth"] / 2), s)
-    out = rect(W / 2 - s * front["width"] / 2 - 8, top - 8, s * front["width"] + 16, s * inside + 16, INK, 'rx="26"') + pb.draw() + pf.draw()
+    pb = Plan(back, W / 2, top + s * back.depth / 2, s)
+    pf = Plan(front, W / 2, top + s * (back.depth + wall + front.depth / 2), s)
+    out = rect(W / 2 - s * front.width / 2 - 8, top - 8, s * front.width + 16, s * inside + 16, INK, 'rx="26"') + pb.draw() + pf.draw()
     x = -84
     for p, letter in ((pf, "J"), (pb, "K")):
         d = p.floor("depth")
         out += span(*p.at(x, -d / 2), *p.at(x, d / 2)) + tag(letter, *p.at(x, 0), d)
     a, b, gap = pf.gap("back")
-    y = front["depth"] / 2 - 24
+    y = front.depth / 2 - 24
     a, b = -b, -a  # the gap on the right of the centre
     out += span(*pf.at(a, y), *pf.at(b, y)) + leader(pf.at(a, y), pf.at(a, y + 24)) + leader(pf.at(b, y), pf.at(b, y + 24)) + tag("L", *pf.at((a + b) / 2 - 12, y - 14), gap)
     r = pf.holders("front")[-1]
-    x, y = r["at"] + 14, -front["depth"] / 2
+    x, y = r["at"] + 14, -front.depth / 2
     out += span(*pf.at(x, y), *pf.at(x, y + r["reach"])) + leader(pf.at(x, y + 7), pf.at(x - 20, y + 34)) + tag("M", *pf.at(x - 24, y + 38), pf.projection(r), -1)
     out += text(W / 2, H - 64, "Front of the organizer (latches)", 18) + text(W / 2, H - 28, "The black band across the middle is the fixed wall. Measure J and K between the walls, at the floor.", 17)
     return page(W, H, title, out)
 
 
 def small(title):
-    t, s = BINS["low-profile-small"]["tub"], 4.0
-    r = next(r for r in t["ribs"] if r["wall"] == "front")
+    t, s = CONTAINERS["low-profile-small"], 4.0
+    r = next(r for r in t.ribs if r["wall"] == "front")
     gap = 90
-    W, H = 2 * s * t["width"] + gap + 2 * MARGIN, s * t["width"] + 180
-    p = Plan(t, MARGIN + s * t["width"] / 2, 80 + s * t["width"] / 2, s)
-    out, half = p.draw(), t["width"] / 2
-    out += span(*p.at(-half, 22), *p.at(half, 22)) + tag("N", *p.at(-10, 22), t["width"])
+    W, H = 2 * s * t.width + gap + 2 * MARGIN, s * t.width + 180
+    p = Plan(t, MARGIN + s * t.width / 2, 80 + s * t.width / 2, s)
+    out, half = p.draw(), t.width / 2
+    out += span(*p.at(-half, 22), *p.at(half, 22)) + tag("N", *p.at(-10, 22), t.width)
     out += text(p.at(0, 0)[0], p.at(0, -half)[1] + 34, "From above", 18)
     # The bin cut through the middle: the side holders stand against the walls, and their feet run down the bevel.
-    ox, oy = MARGIN + s * t["width"] + gap + s * half, 120 + s * 62
+    ox, oy = MARGIN + s * t.width + gap + s * half, 120 + s * 62
     at = lambda x, z: (ox + s * x, oy - s * z)
     path = lambda points, fill: f'<polygon points="{" ".join("%.1f,%.1f" % at(*q) for q in points)}" fill="{fill}" stroke="{INK}" stroke-width="2"/>'
-    f, h, b = half - t["bevel_run"], t["height"], t["bevel_rise"]
+    f, h, b = half - t.bevel_run, t.height, t.bevel_rise
     inner = [(-half, h), (-half, b), (-f, 0), (f, 0), (half, b), (half, h)]
     out += path([(-half - 2.5, h), *inner, (half + 2.5, h), (half + 2.5, -2.5), (-half - 2.5, -2.5)], WALL)
     for sign in (-1, 1):
         out += path([(sign * x, z) for x, z in ((half, r["top"]), (half - r["reach"], r["top"]), (half - r["reach"], b), (half - r["foot_reach"], b), (half - r["foot_reach"], 0), (f, 0), (half, b))], RED)
     lid = h + 4
     out += rect(*at(-half - 5, lid + 3), s * (2 * half + 10), 3 * s, "#8d97a1", f'stroke="{INK}" stroke-width="2"') + text(*at(0, lid + 6), "closed lid", 17)
-    out += span(*at(26, 0), *at(26, lid)) + tag("R", *at(26, 18), f"{t['insert_height']:g} mm or more", -1)
+    out += span(*at(26, 0), *at(26, lid)) + tag("R", *at(26, 18), f"{t.insert_height:g} mm", -1)
     for letter, z, reach in (("P", 30, r["reach"]), ("Q", 6, r["foot_reach"])):
-        out += span(*at(reach - half, z), *at(half - reach, z)) + tag(letter, *at(-20, z), t["width"] - 2 * reach)
+        out += span(*at(reach - half, z), *at(half - reach, z)) + tag(letter, *at(-20, z), t.width - 2 * reach)
     out += text(at(0, 0)[0], at(0, -2.5)[1] + 34, "Cut through the middle, from the side", 18)
     return page(W, H, title, out)
 

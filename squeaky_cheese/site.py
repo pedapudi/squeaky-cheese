@@ -9,9 +9,10 @@ import shutil
 import sys
 from pathlib import Path
 
-from .catalog import OUT as CATALOG, page_data
+from .page import catalogue
 
-WEB = Path(__file__).parent / "web"
+PACKAGE = Path(__file__).parent
+WEB, CATALOG = PACKAGE / "web", PACKAGE / "catalog"
 
 
 def build(folder):
@@ -24,7 +25,7 @@ def build(folder):
     if "<html " not in page:
         raise SystemExit("index.html has no <html> tag to mark as static.")
     (folder / "index.html").write_text(page.replace("<html ", "<html data-static ", 1))
-    (folder / "catalog.json").write_text(json.dumps(page_data()))
+    (folder / "catalog.json").write_text(json.dumps(catalogue()))
 
 
 if __name__ == "__main__":

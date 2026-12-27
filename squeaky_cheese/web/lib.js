@@ -1,9 +1,20 @@
 // Shared by the catalog and the insert designer.
+let clips = 0;
 export const $ = s => document.querySelector(s);
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 export const path = rings => rings.map(r => 'M' + r.map(p => p[0].toFixed(2) + ' ' + p[1].toFixed(2)).join('L') + 'Z').join('');
 export const mm = v => String(+(+v).toFixed(1)).replace('-', '−');
 export const el = (tag, attrs, parent) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent?.append(e); return e; };
+
+let toastTimer;
+// A message at the bottom of the page, for a while or until the next one.
+export function toast(text, keep) {
+  const box = $('#toast');
+  box.textContent = text;
+  box.hidden = !text;
+  clearTimeout(toastTimer);
+  if (!keep) toastTimer = setTimeout(() => box.hidden = true, 7000);
+}
 
 // Flat colour fields, one per family. A pocket is drawn in `cut` with contour lines in the field's colour.
 export const FAMILIES = {
@@ -17,11 +28,11 @@ export const RED = '#dd2a1b', INK = '#111', PAPER = '#fffdf5';
 export const burst = (word, fill, ink) => { const n = 13, p = [...Array(2 * n)].map((_, i) => { const a = i * Math.PI / n, r = i % 2 ? 62 : 92 + 9 * Math.sin(i * 2.4); return [r * 1.12 * Math.cos(a), r * .78 * Math.sin(a)].map(v => v.toFixed(1)).join(' '); }); return `<path d="M${p.join('L')}Z" fill="${fill}" stroke="${INK}" stroke-width="5" stroke-linejoin="miter"/><text class="comic" text-anchor="middle" y="15" style="font-size:${Math.min(46, 190 / word.length)}px;fill:${ink}" transform="rotate(-7)">${word}</text>`; };
 
 // The interior seen from the side: floor, lean, rim. Returns SVG path data with z up.
-const profile = (t, half = t.width / 2) => { const a = half - t.bevel_run, r = t.bevel_rise; return `M${-half} ${t.height}L${-half} ${r}L${-a} 0L${a} 0L${half} ${r}L${half} ${t.height}`; };
+const lean = (t, h) => Math.tan((t.lean || 0) * Math.PI / 180) * Math.max(0, h - t.bevel_rise);
+const profile = (t, half = t.width / 2) => { const a = half - t.bevel_run, r = t.bevel_rise, top = half + lean(t, t.height); return `M${-top} ${t.height}L${-half} ${r}L${-a} 0L${a} 0L${half} ${r}L${top} ${t.height}`; };
 // The same outline cut off at height h, closed, moved in by g.
-const filled = (t, h, g = 0) => { const half = t.width / 2 - g, a = half - t.bevel_run, r = Math.min(t.bevel_rise, h), at = t.bevel_rise ? half - t.bevel_run * (1 - r / t.bevel_rise) : half; return `M${-at} ${h}L${-at} ${r}L${-a} 0L${a} 0L${at} ${r}L${at} ${h}Z`; };
+const filled = (t, h, g = 0) => { const half = t.width / 2 - g, a = half - t.bevel_run, r = Math.min(t.bevel_rise, h), at = t.bevel_rise ? half - t.bevel_run * (1 - r / t.bevel_rise) : half, top = at + lean(t, h); return `M${-top} ${h}L${-at} ${r}L${-a} 0L${a} 0L${at} ${r}L${top} ${h}Z`; };
 export const holderRects = (holders, side) => holders.map(([, p, s]) => `<rect x="${p[0]}" y="${p[side ? 2 : 1]}" width="${s[0]}" height="${s[side ? 2 : 1]}"/>`).join('');
 
 // Side view: the space for an insert up to height h in colour, holders in red, walls and floor as a line.
-let clips = 0;
 export const sideView = (t, holders, h, colour, line, gap = 0, inside = '') => { const id = 'c' + ++clips; return `<clipPath id="${id}"><path d="${filled(t, t.height)}"/></clipPath><path d="${filled(t, h, gap)}" fill="${colour}"/><g fill="${RED}" clip-path="url(#${id})">${holderRects(holders, true)}</g>${inside}<path d="${profile(t)}" ${line}/>`; };

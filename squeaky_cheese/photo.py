@@ -6,6 +6,7 @@ camera. Knowing where the camera was matters because an object has height: its u
 edges are closer to the lens and look larger on the paper than they are.
 """
 import functools
+import json
 import os
 
 import cv2
@@ -136,6 +137,40 @@ def flatten(img, cal):
     size = (int((w + 2 * MARGIN) * PX_PER_MM), int((h + 2 * MARGIN) * PX_PER_MM))
     return cv2.warpPerspective(img, np.array(cal["to_image"]) @ to_mm, size,
                                flags=cv2.INTER_AREA | cv2.WARP_INVERSE_MAP, borderValue=(128, 128, 128))
+
+
+@functools.lru_cache(maxsize=4)
+def _flattened(file, changed, cal):
+    return flatten(cv2.imread(file), json.loads(cal))
+
+
+def flattened(file, cal):
+    """flatten() for a photo on disk. The last few are kept."""
+    return _flattened(str(file), file.stat().st_mtime, json.dumps(cal))
+
+
+def annotated(flat, sheet, outlines):
+    """A copy of a flattened photo with the edge of the sheet, a ruler in mm and outlines with their names."""
+    img, (width, depth) = flat.copy(), sheet
+    px = lambda points: np.round((np.asarray(points) + MARGIN) * PX_PER_MM).astype(np.int32)
+    blue, green = (255, 120, 0), (0, 200, 0)
+    cv2.polylines(img, [px([(0, 0), (width, 0), (width, depth), (0, depth)])], True, blue, 2)
+    marks = [(v, (v, -3)) for v in range(0, int(width) + 1, 20)] + [(v, (-12, v)) for v in range(0, int(depth) + 1, 20)]
+    for v, at in marks:
+        cv2.putText(img, str(v), px([at])[0].tolist(), 0, 0.6, blue, 2, cv2.LINE_AA)
+    for name, seen in outlines.items():
+        cv2.polylines(img, [px(seen)], True, green, 2, cv2.LINE_AA)
+        cv2.putText(img, name, px(seen).min(0).tolist(), 0, 1, (0, 140, 0), 2, cv2.LINE_AA)
+    return img
+
+
+def shrunk(img, longest):
+    k = longest / max(img.shape[:2])
+    return cv2.resize(img, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
+
+
+def png(img):
+    return cv2.imencode(".png", img)[1].tobytes()
 
 
 def _paper_relative(flat, sheet):

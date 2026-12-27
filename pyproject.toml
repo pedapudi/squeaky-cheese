@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Photo-to-3D-printed inserts for Milwaukee Packout bins, for people and AI agents"
 requires-python = ">=3.11"
 dependencies = [
-  "manifold3d>=4.0", "trimesh>=4.4", "shapely>=2.0", "numpy", "networkx", "lxml",
+  "manifold3d>=4.0", "trimesh>=4.4", "shapely>=2.1", "numpy", "networkx", "lxml",
   "opencv-python-headless>=4.9", "pillow>=10", "onnxruntime", "huggingface_hub", "mcp>=2.0", "uvicorn",
 ]
 [dependency-groups]

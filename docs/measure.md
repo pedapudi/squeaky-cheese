@@ -2,11 +2,11 @@
 
 The models in this project come from published sizes and photos, so readings from a real container improve them. Each letter below marks one size, and the blue number is the value in the model now. Only the containers you own matter, and a partial list is useful.
 
-Send readings as letters with the name of the container, for example "4-drawer box: A 409, C 88.5". Open an [issue](https://github.com/pedapudi/squeaky-cheese/issues), or give them to the AI agent that works on this project. To correct the walls of one project only, enter them under **Correct the interior**. The width there is the width just above the bevel at the floor. In a drawer that is A plus 11 mm.
+Send readings as letters with the name of the container, for example "4-drawer box: A 409, C 88.5". Open an [issue](https://github.com/pedapudi/squeaky-cheese/issues), or give them to the AI agent that works on this project. To correct the walls of one project only, enter them under **Adjust**, **Correct the inside of the container**. The width there is the width just above the bevel at the floor. In a drawer that is A plus 11 mm.
 
 ![Calipers used on a gap, on a projection, and clay used for the height under the lid](measure-calipers.svg)
 
-An insert has a gap of 0.4 mm to the walls and to the holders. Readings taken with calipers should therefore be good to about 0.2 mm. A tape measure is good enough for the sizes too long for calipers, if it is read to the nearest 0.5 mm. Press the hook of the tape against the wall, because it slides by its own thickness.
+An insert has a gap of 1 mm to the walls and floor strips of a drawer and 3 mm around the holders. Readings to the nearest millimetre are good enough there, so a tape measure will do for most sizes. In a bin the gap to the walls is 0.5 mm, so take the width between its walls with calipers. Press the hook of the tape against the wall, because it slides by its own thickness.
 
 ## Measuring without calipers
 
@@ -75,13 +75,13 @@ The rolling 1-drawer box (48-22-8420) is not supported.
 
 ![Small bin with the sizes N to R](measure-small-bin.svg)
 
-The bins of the full-height organizer take the same letters. Their separator holders have the same dimensions and are taller. The half-width organizers use the same bins as the full-width ones.
+The bins of the full-height organizer take the same letters. They have no separator holders. The half-width organizers use the same bins as the full-width ones.
 
 | | Size | How to take it | What it decides |
 |---|---|---|---|
 | N | Wall to wall, beside the holders and above the bevel | Small jaws | Width of the insert |
 | P | Gap between opposite holders, near their top | Small jaws | Depth of the notches: half of N minus P |
 | Q | Gap between the feet of the same holders, at the floor | Small jaws | Depth of the notches at the floor |
-| R | Floor to the closed lid | Soft clay, taller than the bin | Tallest insert that closes |
+| R | Floor to the closed lid | Soft clay, taller than the bin | Highest point for the insert and the objects. The model stays 1 mm below the reading |
 
 The diagrams are drawn from `squeaky_cheese/bins.json` by `python -m squeaky_cheese.measure`.
