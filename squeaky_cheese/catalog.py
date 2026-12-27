@@ -25,7 +25,7 @@ import numpy as np
 import trimesh
 from manifold3d import Manifold, Mesh
 
-from . import measure, solid
+from . import solid
 from .bins import BINS, CLIP, CONTAINERS
 from .blank import usual_gap, usual_nozzle
 from .insert import Insert, blank_of
@@ -168,7 +168,6 @@ def main():
         for line in pool.map(lambda id: build(id, args.solidcraft), args.bins or list(BINS)):
             print(line, flush=True)
     example().export(OUT / "example.stl")
-    measure.main()
 
 
 if __name__ == "__main__":

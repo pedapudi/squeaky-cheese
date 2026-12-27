@@ -109,11 +109,12 @@ Published sizes are taken as the size at the rim, and the floor is smaller. The 
 
 ## Measurements needed
 
-[Measuring a container](measure.md) shows each size on a diagram, with the value the model uses now and how to take the reading. The least certain sizes are these:
+Readings from a real container improve the models. Send them in an [issue](https://github.com/pedapudi/squeaky-cheese/issues) with the name of the container. A photo from above with a tape measure in view also helps. The least certain sizes are these:
 
-1. In the low-profile small bin: how far the holders project, at the top (P) and at the foot (Q), and the height under the closed lid (R). The model has 33 mm, about 1 mm below the lid.
-2. In a drawer: the width at the floor (A), how far the slide housings stand out (G), and the strips on the floor of the 2-drawer box (H).
-3. In the deep organizer: the depth of the front section (J) and of the back section (K), at the floor.
+1. In the low-profile small bin: how far the separator holders project from the wall, near their top and at the floor, and the height under the closed lid. The model has 33 mm, about 1 mm below the lid.
+2. In a drawer: the width at the floor, how far the housings of the drawer slides stand out from the side walls, and the height of the strips on the floor of the 2-drawer box.
+3. In the deep organizer: the depth of the front section and of the back section, at the floor.
+4. The 1-drawer box without wheels (48-22-8441) has no model yet. It needs the width and depth of the floor, and a photo from above with a sheet of letter or A4 paper on the floor for the scale.
 
 ## Sources
 

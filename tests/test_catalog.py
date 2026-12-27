@@ -7,7 +7,7 @@ import trimesh
 from manifold3d import Manifold, Mesh
 
 from helpers import built, project
-from squeaky_cheese import measure, solid
+from squeaky_cheese import solid
 from squeaky_cheese.bins import BINS, CONTAINERS
 from squeaky_cheese.blank import Blank
 from squeaky_cheese.catalog import OUT
@@ -62,11 +62,6 @@ def test_catalog_is_up_to_date(id):
     _, _, x, y = CONTAINERS[id].outline(tub["height"]).bounds
     assert np.allclose(high, [x + 2.4, y + 2.4, tub["height"]], atol=1e-3)
     assert len(cad(id)) - 1 == sum(1 if r["kind"] in ("ledge", "housing") else 2 for r in tub["ribs"]) + sum(2 if b["kind"] == "gusset" else 1 for b in tub["blocks"])
-
-
-def test_measuring_diagrams_show_the_current_models():
-    for name, svg in measure.drawings().items():
-        assert (measure.DOCS / f"{name}.svg").read_text() == svg, "run python -m squeaky_cheese.measure"
 
 
 def test_multi_depth_box_shares_its_drawers():

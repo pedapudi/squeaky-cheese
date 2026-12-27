@@ -167,8 +167,7 @@ function adjust() {
       ${traced.traced_length ? `<p class="note">The size from the photo is ${traced.traced_length} × ${traced.traced_width} mm.</p>` : ''}
       ${traced.warning ? `<div class="issue warning"><span>${esc(traced.warning)}</span></div>` : ''}</details>
     <details data-open="bin"><summary>Correct the inside of the container</summary><div class="numbers">${inside.join('')}</div>
-      <p class="note">The walls lean in towards the floor. Enter how much narrower the floor is on each side, and the height at which the lean starts.
-      <a href="https://github.com/pedapudi/squeaky-cheese/blob/main/docs/measure.md" target="_blank" rel="noopener">Diagrams of what to measure</a></p></details>`;
+      <p class="note">The walls lean in towards the floor. Enter how much narrower the floor is on each side, and the height at which the lean starts.</p></details>`;
 }
 
 // --- after the download ---

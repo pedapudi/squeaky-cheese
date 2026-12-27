@@ -28,7 +28,7 @@ Everything else follows from the objects. **Adjust** shows the values on a drawi
 
 An insert has a gap of 0.5 mm to the walls of a removable bin and 1 mm to the walls and floor strips of a drawer. Around the separator holders the gap is 1.5 mm in a bin and 3 mm in a drawer. In the other containers, which have not been tried with a printed part, it is 2 mm to the walls and 4 mm around the holders. The underside has hollows for the raised domes, pads and nubs on the floor.
 
-If the gauge does not fit, [measure the container](docs/measure.md), with calipers or with a printed measuring kit, and enter the sizes under **Adjust**, **Correct the inside of the container**.
+If the gauge does not fit, measure the container and enter the sizes under **Adjust**, **Correct the inside of the container**. A tape measure is good enough for a drawer, where the gap is 1 mm. Press its hook against the wall, because it slides by its own thickness. In a removable bin the gap is 0.5 mm, so take the width between the walls with calipers.
 
 ### Heights and depths
 
@@ -180,7 +180,7 @@ The tests lower an insert into the SolidCraft model of every container and requi
 | `squeaky_cheese/printfile.py`, `drawing.py` | 3MF and STL files, and the plan as a picture |
 | `squeaky_cheese/ops.py`, `app.py` | The operations, and the server that offers them to agents and to the web page |
 | `squeaky_cheese/page.py` | What the web page draws, as data |
-| `squeaky_cheese/catalog.py`, `measure.py`, `kit.py` | Builders for the catalog models, the measuring diagrams and the measuring kit |
+| `squeaky_cheese/catalog.py` | Builder for the catalog models |
 | `squeaky_cheese/site.py` | Static copy of the catalog for GitHub Pages |
 | `squeaky_cheese/web/` | Web page. `app.js` has the steps of a new insert and the commands, `state.js` the project on the screen, `entry.js`, `photo.js`, `plan.js`, `sidebar.js` and `panels.js` one part of the page each, `scene.js` the 3D drawings and `icons.js` the product pictures. Bundles three.js and ET Book (MIT) and Bangers (OFL) |
 
