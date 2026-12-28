@@ -8,11 +8,11 @@ from shapely import affinity
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
-from helpers import TIERS, WIDE, area, boards, built, copies, item, project, unsupported
+from helpers import TIERS, WIDE, area, boards, built, copies, item, project, unsupported, widest_bridge
 from squeaky_cheese import solid
 from squeaky_cheese.arrange import _sum, arranged, beside as beside_others, capacity, homes, places, spot
 from squeaky_cheese.bins import BINS, CONTAINERS
-from squeaky_cheese.blank import Region, pieces
+from squeaky_cheese.blank import Region, pieces, usual_gap
 from squeaky_cheese.check import faults, issues
 from squeaky_cheese.insert import form, settled, tiers
 from squeaky_cheese.limits import FINGER, GRASP, GRIP, HEAD, LIP, NOZZLES, PINCH, REACH, TONGUE, WALL
@@ -103,7 +103,7 @@ def test_raised_parts_of_the_floor_do_not_make_the_insert_taller():
 def test_a_pocket_leaves_a_floor_over_the_hollow_for_a_dome():
     p = project(items=[item(20, 20, depth=20, finger=True)], height=34.3)
     assert not faults(p)
-    p = replace(p, items=(replace(p.items[0], depth=p.height - 3.3),))  # the hollow ends 1.5 mm above the floor, and a floor of 2 mm belongs above it
+    p = replace(p, items=(replace(p.items[0], depth=p.height - 3.8),))  # the hollow ends 2 mm above the floor, and a floor of 2 mm belongs above it
     assert any("raised part of the floor" in m for m in messages(p, "error"))
 
 
@@ -286,7 +286,7 @@ def test_unlike_objects_get_room_for_a_finger_where_there_is_space():
 
 
 def test_an_insert_that_can_be_lifted_out_comes_before_more_space_than_a_finger_needs():
-    p = in_a_bin("low-profile-large", (20, 8, 16), (56, 20, 22), (56, 36, 22), (54, 31, 14))
+    p = in_a_bin("low-profile-large", (30, 20, 28), (46, 27, 15), (50, 33, 12), (70, 22, 22))
     insert = tiers(p)[0]
     assert not faults(p) and all(insert.notches) and not insert.tight(REACH - 0.05)
 
@@ -375,7 +375,7 @@ def test_objects_too_tall_for_two_tiers_are_reported():
 @pytest.mark.parametrize("bin, count", [("organizer-large", 64), ("organizer-small", 24)])
 def test_tiers_print_without_supports(bin, count, nozzle):
     for *_, body in built(boards(bin, count, nozzle, upper=TIERS)):
-        assert not unsupported(body, nozzle / 2)
+        assert not unsupported(body, nozzle / 2, widest_bridge(bin))
 
 
 # --- half a bin ---
@@ -387,8 +387,8 @@ def test_two_halves_stand_side_by_side_in_the_bin(bin):
     (insert, _, body), = built(p)
     assert not issues(p) and insert.labels and insert.notches[0]
     turned, c = body.rotate((0, 0, 180)), CONTAINERS[bin]
-    assert (body ^ turned).volume() == 0 and 0.4 < turned.bounding_box()[0] - body.bounding_box()[3] < 0.6
+    assert (body ^ turned).volume() == 0 and turned.bounding_box()[0] - body.bounding_box()[3] == pytest.approx(usual_gap(c), abs=0.05)
     for z in np.linspace(0.05, insert.height - 0.05, 9):
-        assert c.section(z, 0.4).buffer(1e-3).covers(area(turned, z))
+        assert c.section(z, 0.8 * usual_gap(c)).buffer(1e-3).covers(area(turned, z))
     slid = body.translate((3, 0, 0))
     assert any(not c.section(z).covers(area(slid, z)) for z in np.linspace(0.05, insert.height - 0.05, 40))

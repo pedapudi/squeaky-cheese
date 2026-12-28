@@ -26,9 +26,9 @@ The first trace downloads the SAM 2.1 outline model (about 180 MB, Apache-2.0). 
 
 Everything else follows from the objects. **Adjust** shows the values on a drawing and lets you change them: the space between objects, the height, the pocket depth, labels, notches and two tiers.
 
-An insert has a gap of 0.5 mm to the walls of a removable bin and 1 mm to the walls and floor strips of a drawer. Around the separator holders the gap is 1.5 mm in a bin and 3 mm in a drawer. In the other containers, which have not been tried with a printed part, it is 2 mm to the walls and 4 mm around the holders. The underside has hollows for the raised domes, pads and nubs on the floor.
+An insert has a gap of 0.5 mm to the walls of a shallow removable bin, 0.25 mm in a deep one and 1 mm to the walls and floor strips of a drawer. Around the separator holders the gap is 1.5 mm in a bin and 3 mm in a drawer. In the other containers, which have not been tried with a printed part, it is 2 mm to the walls and 4 mm around the holders. The underside has hollows for the raised domes, pads and nubs on the floor.
 
-If the gauge does not fit, measure the container and enter the sizes under **Adjust**, **Correct the inside of the container**. A tape measure is good enough for a drawer, where the gap is 1 mm. Press its hook against the wall, because it slides by its own thickness. In a removable bin the gap is 0.5 mm, so take the width between the walls with calipers.
+If the gauge does not fit, measure the container and enter the sizes under **Adjust**, **Correct the inside of the container**. A tape measure is good enough for a drawer, where the gap is 1 mm. Press its hook against the wall, because it slides by its own thickness. In a removable bin the gap is 0.5 mm or less, so take the width between the walls with calipers.
 
 ### Heights and depths
 
@@ -57,11 +57,11 @@ The full-height organizer bins have room for two inserts, one above the other. T
 
 - **Objects.** **Arrange** divides the objects between the tiers, about half of the pocket area in each, with the tallest objects in the lower tier. To choose the tier of an object, select the object and set **Tier** under **Adjust**, in its numbers.
 - **Support.** Where objects stand out of the lower tier, it has a post in each corner, 1 mm taller than its tallest object. The upper tier stands on the four posts. When all objects in the lower tier sit flush, the upper tier lies directly on it, and there are no posts.
-- **Taper.** The walls of these bins lean outwards by about 1.5 degrees. Each tier follows the walls at its own height, so the upper tier is slightly larger than the lower one, and the two are not interchangeable.
+- **Taper.** The walls of these bins lean outwards by about 1.8 degrees. Each tier follows the walls at its own height, so the upper tier is slightly larger than the lower one, and the two are not interchangeable.
 - **Lifting out.** Each tier has its own finger notches, on the straight edges between the posts.
 - **Printing.** The 3MF file holds both tiers as separate objects. Each has to fit on the print bed in one part. The fit gauge is for the lower tier.
 
-No two-tier insert has been printed yet. The lean comes from one printed ring that stopped where the walls became too narrow, and the height that fits under the lid of these bins is an estimate. Print the lower tier first and check it in the bin.
+No two-tier insert has been printed yet. The lean comes from a printed ring that fits at the bottom and a caliper reading at the rim, and the height that fits under the lid of these bins is an estimate. Print the lower tier first and check it in the bin.
 
 ## Print and use the insert
 
@@ -118,7 +118,7 @@ The notches can be turned off.
 
 The upright corners are rounded, which reduces warping, and smaller parts warp less than one large insert.
 
-No supports are included, because no face needs them. Every cavity on the underside has a 45 degree roof, and every other downward face is at least as steep.
+No supports are included, because no face needs them. Every downward face slopes at 45 degrees or steeper, except the ceilings of the hollows over raised parts of the floor. Over a small dome or nub the flat part is 7 mm wide and prints as a bridge. Over the pads in the full-height bins it is 30 mm wide and has not been printed yet.
 
 A sparse infill of 10 to 15% shrinks with less force than a dense one. The infill value is general printing practice and has not been tested on these inserts.
 

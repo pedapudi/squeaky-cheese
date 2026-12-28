@@ -61,7 +61,13 @@ def filled(shape):
     return unary_union([Polygon(g.exterior) for g in pieces(shape)])
 
 
-def unsupported(solid, layer):
+def widest_bridge(bin):
+    """The hollows over the pads in the full-height bins are the only ones that are wider than BRIDGE."""
+    c = CONTAINERS[bin]
+    return max([BRIDGE, *(min(b["w"], b["d"]) + 2 * usual_gap(c) for b in c.blocks if b["kind"] == "pad")])
+
+
+def unsupported(solid, layer, bridge):
     """What each layer reaches past the one below by more than a 45 degree slope or a short bridge allows, as (height, area)."""
     heights = np.arange(0.01, solid.bounding_box()[5], layer)
     cuts, out = [area(solid, z) for z in heights], []
@@ -71,8 +77,8 @@ def unsupported(solid, layer):
             x0, y0, x1, y1 = g.bounds
             free = g.exterior.difference(held.buffer(0.06))
             # A bridge may have one open end, such as where the hollow over a pad ends at the cut face of half an insert
-            end = free.length <= BRIDGE + 0.1 and free.minimum_rotated_rectangle.area < 2 * free.length
-            bridge = min(x1 - x0, y1 - y0) <= BRIDGE + 0.1 and (free.length < 0.1 * g.exterior.length or end)
-            if g.area > 0.01 and not bridge:
+            end = free.length <= bridge + 0.1 and free.minimum_rotated_rectangle.area < 2 * free.length
+            held_up = min(x1 - x0, y1 - y0) <= bridge + 0.1 and (free.length < 0.1 * g.exterior.length or end)
+            if g.area > 0.01 and not held_up:
                 out.append((float(z), g.area))
     return out

@@ -10,14 +10,14 @@ from shapely import affinity
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
-from helpers import area, bare, built, copies, filled, item, project, unsupported
+from helpers import area, bare, built, copies, filled, item, project, unsupported, widest_bridge
 from squeaky_cheese import printfile, solid
 from squeaky_cheese.arrange import arranged
 from squeaky_cheese.bins import BINS, CONTAINERS
 from squeaky_cheese.blank import ARC, pieces, usual_gap, usual_nozzle
 from squeaky_cheese.check import faults, issues
 from squeaky_cheese.insert import tiers
-from squeaky_cheese.limits import BRIM, BRIM_GAP, NOZZLES, TONGUE, WALL
+from squeaky_cheese.limits import BRIM, BRIM_GAP, GRIP, NOZZLES, TONGUE, WALL
 from squeaky_cheese.objects import typed
 
 SMALL = CONTAINERS["low-profile-small"]
@@ -56,30 +56,39 @@ def test_insert_is_inside_the_published_bin_models():
 
 
 @pytest.mark.parametrize("bin", ["organizer-small", "organizer-large"])
-def test_insert_follows_the_walls_that_the_rings_touched(bin):
-    """In a real full-height bin a printed ring touched the walls where they are 84 mm apart, 10 mm above the floor, and
-    a wider one where they are 86 mm apart, 48 mm above it. The walls are straight, so this gives the width at every height."""
+def test_insert_follows_the_walls_of_a_full_height_bin(bin):
+    """A printed ring 84 mm wide fits 10 mm above the floor, and a caliper gives 89.4 mm at the rim. The gap to the straight
+    wall between the two is the same at every height."""
     (_, _, body), = built(project(bin, notches=False))
     for z in np.linspace(12, CONTAINERS[bin].insert_height - 2, 20):
         _, y0, _, y1 = body.slice(z).bounds()
-        assert 0.4 < (84 + (z - 10) * 2 / 38 - (y1 - y0)) / 2 < 0.6
+        assert (np.interp(z, (10, 96), (84, 89.4)) - (y1 - y0)) / 2 == pytest.approx(0.25, abs=0.05)
 
 
 @pytest.mark.parametrize("bin", RAISED)
 def test_insert_stands_clear_of_raised_parts_of_the_floor(bin):
+    """Also with the first strands of the ceiling, which hang below their layer, and with 0.5 mm of sag."""
     solids = [body for *_, body in bare(bin, usual_nozzle(CONTAINERS[bin]))]
     for b in CONTAINERS[bin].blocks:
         if b["kind"] in ("dome", "pad"):
             w, d = b["w"] / 2, b["d"] / 2
-            shape = Point(b["x"], b["y"]).buffer(w) if b["kind"] == "dome" else box(b["x"] - w, b["y"] - d, b["x"] + w, b["y"] + d)
-            raised = solid.prism(shape, 0, b["top"])
+            if b["kind"] == "dome":  # a part of a ball, everywhere that the error of its position allows, and higher under the ceiling
+                top, half, middle = b["top"], b["across"] / 2, Point(b["x"], b["y"])
+                ball = (half ** 2 + top ** 2) / (2 * top)
+                wide = lambda z: w - half + math.sqrt(max(ball ** 2 - (ball - top + z) ** 2, 0))
+                raised = solid.hull(*((middle.buffer(wide(z)), z) for z in np.linspace(0, top, 9))) + solid.prism(middle.buffer(wide(top)), 0, top + 0.7)
+            else:
+                shape = box(b["x"] - w, b["y"] - d, b["x"] + w, b["y"] + d)
+                raised = solid.prism(shape, 0, b["top"]) + solid.prism(shape.buffer(-1), 0, b["top"] + 0.7)
             assert sum((raised ^ s).volume() for s in solids) < 1e-6
     assert all(s.bounding_box()[2] == 0 for s in solids)
 
 
 @pytest.mark.parametrize("bin", BINS)
 def test_air_can_get_under_the_insert(bin):
-    """Lifted at 0.1 m/s, the insert must not be held down by more than twice its own weight.
+    """Lifted at 0.1 m/s, the insert must not be held down by more than twice its own weight, once it is 2 mm up. The first
+    2 mm take 0.02 s. By then the gap has become wider wherever the walls are not upright: most at the bevel, and a little
+    where the walls above it lean.
 
     Air enters through the gap at the edge (laminar flow in a slot) and the quarter of each notch that a
     finger leaves open (flow through an orifice, coefficient 0.6). The insert weighs as much as PLA at 25 % fill.
@@ -87,10 +96,14 @@ def test_air_can_get_under_the_insert(bin):
     speed = 0.1
     for (insert, part, body), pair in zip(bare(bin, usual_nozzle(CONTAINERS[bin]), 34.3), bare(bin, usual_nozzle(CONTAINERS[bin]), 34.3)[0][0].notches):
         out = part.sharp(insert.height)
-        size, edge, gap = out.area * 1e-6, out.length * 1e-3, part.gap * 1e-3
+        size, edge, c = out.area * 1e-6, out.length * 1e-3, part.container
+        # A wall at an angle moves away by sin(angle) for each mm of lift. The narrower the gap, the more a stretch of wall resists.
+        low = min(c.bevel_rise, insert.height)
+        walls = (low, math.atan2(c.bevel_run, c.bevel_rise)), (insert.height - low, math.radians(c.lean))
+        resistance = sum(tall / (part.gap + 2 * math.sin(angle)) ** 3 for tall, angle in walls) * 1e6
         holes = 0.25e-6 * sum(n.shape.intersection(out).area for n in pair)
         # slot * dp + hole * sqrt(dp) = size * speed, a quadratic in sqrt(dp)
-        slot, hole = edge * gap ** 3 / (12 * 1.8e-5 * insert.height * 1e-3), 0.6 * holes * math.sqrt(2 / 1.2)
+        slot, hole = edge / (12 * 1.8e-5 * resistance), 0.6 * holes * math.sqrt(2 / 1.2)
         suction = ((math.sqrt(hole ** 2 + 4 * slot * size * speed) - hole) / (2 * slot)) ** 2 * size
         assert suction < 2 * body.volume() * 1e-9 * 1240 * 0.25 * 9.8
 
@@ -197,7 +210,7 @@ def test_prints_without_supports(bin, nozzle, height):
     """Each layer rests on the one below and reaches past it by no more than a 45 degree slope or a short bridge allows."""
     p = project(bin, [item(finger=True, depth=8)], nozzle, height)
     for *_, body in built(p) + built(p, solid.gauge):
-        assert not unsupported(body, nozzle / 2)
+        assert not unsupported(body, nozzle / 2, widest_bridge(bin))
         assert len(body.decompose()) == 1 or any("into pieces" in i["message"] for i in issues(p))
 
 
@@ -206,13 +219,13 @@ def test_prints_without_supports(bin, nozzle, height):
 def test_brim_and_first_two_layers(bin, nozzle):
     """The gap to the brim is the same along the complete edge, also in the notches and around the corners. Closer, the brim
     fuses to the part, and wider or missing, it does not hold the edge down. The second layer has the outline of the first:
-    past it, it would be printed on top of the brim."""
+    past it, it would be printed on top of the brim. There is no brim in the hollow over a dome."""
     for *_, body in bare(bin, nozzle, 40):
         ring = solid.brim(body, nozzle)
         for layer in (nozzle / 4 + 0.01, nozzle / 2, nozzle * 3 / 4 - 0.01):  # the first layer is printed, the second is not
             assert layer / 2 < ring.bounding_box()[5] < layer + nozzle / 8
         first, second, brim = area(body, nozzle / 4), area(body, nozzle * 3 / 4), area(ring, 0.01)
-        assert first.area > 0 and first.symmetric_difference(second).area < 0.05
+        assert first.area > 0 and filled(first).symmetric_difference(filled(second)).area < 0.05
         edge = np.concatenate([shapely.line_interpolate_point(g.exterior, np.arange(0, g.exterior.length, 0.2)) for g in pieces(first)])
         gaps = shapely.distance(edge, brim)
         assert BRIM_GAP - 0.015 < gaps.min() and np.quantile(gaps, 0.99) < BRIM_GAP + 0.015  # curves are printed as short lines
@@ -285,8 +298,9 @@ def test_notches_lift_level_and_leave_walls(bin):
         for n in (a, b):
             for hole in filter(None, (n.shape, n.undercut)):
                 assert hole.distance(insert.pockets[0]) >= part.wall - 1e-6
-            for gap in (n.shape.distance(box(*h.bounds)) for h in part.hollows):
-                assert gap == 0 or gap >= TONGUE - 1e-6
+            for h in part.hollows:  # what stands between a notch and a holder on the same wall is at least as wide as the notch is deep
+                gap = n.shape.distance(box(*h.bounds))
+                assert gap == 0 or gap >= (GRIP if h.side == {0: "right", 90: "back", 180: "left", 270: "front"}.get(n.turn) else TONGUE) - 1e-6
 
 
 def test_notches_give_way_and_say_so():

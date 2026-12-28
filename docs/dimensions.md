@@ -14,14 +14,14 @@ Milwaukee publishes the interior width, depth and height of each container, roun
 
 ## The low-profile small bin
 
-- The walls are 89 mm apart. A printed ring 86 mm wide lies loosely on the floor of a real bin. In a photo it touches one wall and lies 2.4 mm off centre, so the bin is about 90 mm wide, with an error of about 1 mm. The model uses the lower end of that range. The photos show no lean of the walls. The rim is 44 mm above the floor, measured with a caliper.
-- A bevel runs around the floor and leaves a flat area 76 mm wide. A block 89 mm wide with square lower edges would rest on the bevel, 10 mm above the floor.
+- The walls are 90 mm apart, measured with a caliper, and straight. Printed inserts 88 mm wide were loose. An insert is now 89 mm wide, which has not been printed yet. An owner sees no lean of the walls, and the widths near the floor and at the rim agree within the errors of the photos. The rim is 44 mm above the floor, measured with a caliper.
+- A bevel runs around the floor and leaves a flat area 76 mm wide. A block 90 mm wide with square lower edges would rest on the bevel, almost 11 mm above the floor.
 - The corners are cut at 45 degrees, which takes 12 mm from each wall.
-- A separator holder stands in the middle of each wall. It is 12 mm wide and 34.3 mm tall. It projects 4 mm. At its foot, a solid block reaches 10 mm from the wall and extends past the bevel onto the flat floor. The photo shows two of the walls, and the other two are assumed to match.
-- A raised dome about 7 mm wide stands within 3 mm of the middle of the floor. The large bin has two, 35 mm either side of the middle. They are 1 mm tall, according to an owner.
+- A separator holder stands in the middle of each wall. It is 12 mm wide and 34.3 mm tall. It projects 4.5 mm. At its foot, a solid block reaches 10.5 mm from the wall and extends past the bevel onto the flat floor. The photo shows two of the walls, and the other two are assumed to match.
+- A raised round dome about 6 mm wide and 1 mm tall stands in the middle of the floor. The low-profile large bin, which is the wide shallow one, has two such domes, 35 mm either side of the middle. An owner gave the height. The full-height bins have flat pads 3 mm tall instead. The hollow in the insert is 11 mm wide at the floor and 7 mm at its ceiling, 2 mm above the floor. An earlier one, 15 mm wide and 1.5 mm high, let printed inserts rock on the dome.
 - An insert or an object may reach 35 mm above the floor. An owner tried this height, and it fits under the closed lid. Layouts reach at most 34.7 mm. The other 0.3 mm covers the rounding of a pocket floor to whole layers and an object that is a little taller than entered.
 
-The projection of the fins is an estimate. The photo suggests 2 to 3 mm, and the HumanCrafted insert has notches 6.3 mm deep.
+The projection of the fins has an error of about 1 mm. It comes from a photo of a real bin with a printed insert. The HumanCrafted insert has notches 6.3 mm deep.
 
 ## The highest point in each container
 
@@ -73,11 +73,11 @@ A wall moulded in one piece with the body runs from side to side. In the catalog
 
 ## The full-height bins
 
-The walls of these bins lean outwards, so the bins are narrower at the floor than at the rim. In a real small bin, a printed ring 84 mm wide fits at the bottom. One 86 mm wide stops with its lower edge about 37 mm above the floor. The ring 84 mm wide also fits at the bottom of a real large bin.
+The walls of these bins lean outwards, so the bins are narrower at the floor than at the rim. In a real small bin, a printed ring 84 mm wide fits at the bottom. One 86 mm wide stops with its lower edge 37 to 40 mm above the floor, in two caliper readings of its depth. The ring 84 mm wide also fits at the bottom of a real large bin.
 
-The models are 84 mm wide just above the floor bevel, and each wall leans outwards by 1.5 degrees. With these two values the wider ring would stop 38 mm above the floor. The width at the rim is then 88.5 mm, and a photo gives 89.7 mm with an error of about 1 mm.
+The models are 84 mm wide just above the floor bevel, as the ring that fits there, and 89.4 mm at the rim, read from a photo of a caliper in a small bin. A straight wall between the two leans outwards by 1.8 degrees. A ring has its full width from 10 mm above its lower edge, so the wider one touched the walls 47 to 50 mm above the floor. The model is 86.4 mm wide there. If the real walls are that much closer, an insert touches them halfway up. No insert for these bins has been printed yet.
 
-An insert follows the walls with a gap of 0.5 mm on each side. It is 83 mm wide just above the bevel and 87 mm at the highest point of a layout, 85.7 mm above the floor. The model of the large bin is 184 mm long just above the bevel. The proportions of its floor in a photo give 183 mm.
+An insert follows the walls with a gap of 0.25 mm on each side. It is 83.5 mm wide just above the bevel and 88.3 mm at the highest point of a layout, 85.7 mm above the floor. The length of the large bin has not been measured. It is 184 mm if it is 100 mm longer than wide, as the low-profile bins are, and the proportions of its floor in a photo give 183 mm. The model uses 183.5 mm just above the bevel.
 
 A raised square pad about 28 mm wide lies in the middle of the floor of the small bin. The large bin has two pads of 38 × 27 mm, 55 mm either side of the middle. The pads are 3 mm tall and the floor between the two is raised by 1 mm, according to an owner. The model joins them to one rectangle, 3 mm tall, so that an insert has one long recess. The thin circles near the edges of both floors are flush.
 
@@ -105,7 +105,7 @@ The parametric drawer planner listed below puts the front and back holders 25 mm
 
 ## Wall lean
 
-Published sizes are taken as the size at the rim, and the floor is smaller. The drawer planner gives the drawer walls a lean of 1.5 degrees, and gives an organizer floor that is 10 mm shorter at each end than the published width. In the photo of the deep organizer, the floor starts 8 mm in from the rim. The models of the full-height bins and the 3-drawer box have this lean. The photos of the low-profile bins show none. The lean of the other drawers has not been measured, so their models have upright walls above the bevel, and an insert has more room at the rim than at the floor. Where the lean is unknown, the model has upright walls and the real floor may be narrower. Print the fit gauge before an insert for these containers.
+Published sizes are taken as the size at the rim, and the floor is smaller. The drawer planner gives the drawer walls a lean of 1.5 degrees, and gives an organizer floor that is 10 mm shorter at each end than the published width. In the photo of the deep organizer, the floor starts 8 mm in from the rim. The model of the 3-drawer box has this lean, and the full-height bins lean by 1.8 degrees, from readings on a real bin. The photos of the low-profile bins show none. The lean of the other drawers has not been measured, so their models have upright walls above the bevel, and an insert has more room at the rim than at the floor. Where the lean is unknown, the model has upright walls and the real floor may be narrower. Print the fit gauge before an insert for these containers.
 
 ## Measurements needed
 

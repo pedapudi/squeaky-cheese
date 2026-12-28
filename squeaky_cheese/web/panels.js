@@ -120,8 +120,9 @@ function cutaway(cut) {
   const arrow = (x, a, b) => `<path d="M${x} ${y(a)}V${y(b)}" ${thin} marker-start="url(#tip)" marker-end="url(#tip)"/>`;
   const size = (key, name, value, x, z, auto) => `<label style="left:${((x - left) * k).toFixed(0)}px;top:${(y(z) * k).toFixed(0)}px"><input type="number" step=".1" min="0"
     data-set="${key}" value="${+(+value).toFixed(1)}" aria-label="${name} in mm"> mm<small>${name}${auto ? '<br>automatic' : ''}</small></label>`;
-  const raised = ([w, t, rise]) => `<path d="M${-w / 2} ${y(.6)}V${y(t)}L0 ${y(Math.min(t + rise, floor - 1.4))}L${w / 2} ${y(t)}V${y(.6)}Z" fill="${PAPER}" ${thin}/>
-    <rect x="${-w / 2 + 1.5}" y="${y(t - 1)}" width="${Math.max(1, w - 3)}" height="${Math.max(.5, t - 1)}" fill="${RED}"/>`;
+  // Red is the raised part itself. A flat ceiling is 1 mm above it, and a roof starts at least 0.5 mm above it.
+  const raised = ([w, t, rise, flat], red = flat ? t + rise - 1 : t - .5, across = (flat || w) - 3) => `<path d="M${-w / 2} ${y(.6)}V${y(t)}L${-flat / 2} ${y(Math.min(t + rise, floor - 1.4))}H${flat / 2}L${w / 2} ${y(t)}V${y(.6)}Z" fill="${PAPER}" ${thin}/>
+    <rect x="${-across / 2}" y="${y(red)}" width="${across}" height="${red}" fill="${RED}"/>`;
   return `<div class="cut" style="width:${wide * k}px;height:${high * k}px"><svg width="${wide * k}" height="${high * k}" viewBox="${left} 0 ${wide} ${high}" aria-hidden="true">
     <defs><marker id="tip" viewBox="0 0 6 6" refX="5.5" refY="3" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M.5 .5L5.5 3L.5 5.5" fill="none" stroke="${INK}"/></marker></defs>
     <path d="M-44 ${y(wall)}V${y(0)}H44V${y(wall)}" fill="none" stroke="${INK}" stroke-width="1.6"/>

@@ -16,7 +16,7 @@ from shapely.geometry import LineString, box
 from shapely.ops import unary_union
 
 from .bins import Container
-from .limits import BRIM, BRIM_GAP, GRAIN, LARGE, LIP, POST, ROUND, SAG, TONGUE, WALL
+from .limits import BRIM, BRIM_GAP, GRAIN, HANG, LARGE, LIP, POST, ROUND, TONGUE, WALL
 
 ARC = 8          # segments in a quarter circle, within 0.04 mm of a true arc at the largest radius here
 FAR = 9999.0     # beyond every container
@@ -49,8 +49,8 @@ def rounded(shape, radius):
 class Hollow:
     """Room in the underside of a blank for one obstacle: a box up to `top`, closed by a 45 degree roof.
 
-    A flat ceiling would need support, so the sides marked in `slopes` lean in from `top` upwards and meet `rise` higher. A
-    dome or pad is narrow enough for a flat ceiling, which prints as a bridge and takes no more depth than the part itself.
+    A flat ceiling would need support, so the sides marked in `slopes` lean in from `top` upwards and meet `rise` higher. A dome
+    or pad gets a flat ceiling, which keeps the hollow low and prints as a bridge. Over a dome all four sides lean in to shorten it.
     """
     bounds: tuple
     top: float
@@ -64,9 +64,14 @@ class Hollow:
     def apex(self):
         return self.top + self.rise
 
+    @property
+    def flat(self):
+        """Whether it has a flat ceiling, which covers a dome or pad."""
+        return self.kind in ("dome", "pad")
+
     def over(self, wall):
         """The lowest floor of a pocket that leaves `wall` everywhere above the hollow."""
-        return self.apex + (SLOPE if self.rise else 1) * wall
+        return self.apex + (1 if self.flat else SLOPE) * wall
 
     def ridge(self):
         """The line, as bounds, where the roof closes."""
@@ -74,13 +79,9 @@ class Hollow:
 
     def blocks(self, z, wall):
         """The box that a pocket with its floor at z must stay out of to leave `wall` everywhere, or None."""
-        if not self.rise:
-            clear, inset = z >= self.top + wall, -wall
-        else:
-            inset = max(-wall, z - self.top - SLOPE * wall)
-            clear = inset >= self.rise
-        if clear:
+        if z >= self.over(wall):
             return None
+        inset = max(-wall, z - self.top - SLOPE * wall)
         grown = (v - o * wall for v, o in zip(self.bounds, (1, 1, -1, -1)))
         return tuple(b + s * inset if s else g for b, s, g in zip(self.bounds, self.slopes, grown))
 
@@ -207,8 +208,13 @@ class Blank:
         for b, side, top, kind, loose in _joined(kept):
             if self.cell and not box(*b).intersects(box(*self.cell)):
                 continue
-            slopes, rise = _roof(b, side) if kind not in ("dome", "pad") else ((0, 0, 0, 0), 0.0)
-            out.append(Hollow(b, top + self.gap + (SAG if kind == "pad" else 0), kind, side, slopes, rise, loose))
+            if kind == "dome":  # it is narrower at its top than at the floor, so the sides may lean in from HANG below its top
+                low = max(top - HANG, 0.0)
+                out.append(Hollow(b, low, kind, side, (1, 1, -1, -1), top + HANG - low, loose))
+            elif kind == "pad":  # so wide that leaning sides would hardly shorten the bridge
+                out.append(Hollow(b, top + HANG, kind, side, (0, 0, 0, 0), 0.0, loose))
+            else:
+                out.append(Hollow(b, top + self.gap, kind, side, *_roof(b, side), loose))
         return out
 
     def is_open(self, hollow, height):

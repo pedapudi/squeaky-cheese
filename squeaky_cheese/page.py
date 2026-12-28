@@ -60,7 +60,7 @@ def holder_boxes(container):
         width, depth = (b["across"], b["across"]) if b["kind"] == "dome" else (b["w"], b["d"])
         thick = 1.5 if b["kind"] == "gusset" else width
         for m, x in enumerate(sorted({b["x"] - width / 2, b["x"] + width / 2 - thick}), 1):
-            out.append((f"Floor {n}" + (f" rib {m}" if thick < width else ""), [x, b["y"] - depth / 2, 0], [thick, depth, b["top"]]))
+            out.append((f"{'Dome' if b['kind'] == 'dome' else 'Floor'} {n}" + (f" rib {m}" if thick < width else ""), [x, b["y"] - depth / 2, 0], [thick, depth, b["top"]]))
     return out
 
 
@@ -131,14 +131,15 @@ def _drawn(form, other, slot, depth, widest, arrow):
 
 
 def _under(insert, item, pocket):
-    """What a pocket clears on the floor, as (width, height, height of the roof over it), or None."""
+    """What a pocket clears on the floor, as (width, height, height of the roof over it, width of the flat part of the roof), or None."""
     low, found = insert.level(item), None
     x0, y0, x1, y1 = pocket.bounds
     for h in insert.blank.hollows:
         a, b, c, d = h.bounds
         if 0 < low - h.apex < 5 and a < x1 and c > x0 and b < y1 and d > y0 and pocket.intersects(box(*h.bounds)):
             if not found or h.apex > found[1] + found[2]:
-                found = min(c - a, d - b), h.top, h.rise
+                wide = min(c - a, d - b)
+                found = wide, h.top, h.rise, wide - 2 * h.rise if h.flat else 0
     return found
 
 

@@ -79,7 +79,11 @@ def script(container):
         do("solid.extrude", sketch="Floor", distance="height", operation="cut", targets=["Tub"], name="Walls")
     names = []
     for name, at, size in holder_boxes(c):
-        do("solid.box", corner=at, length=size[0], width=size[1], height=size[2], body_name=name, name=name, operation="new")
+        if name.startswith("Dome"):
+            middle = [at[0] + size[0] / 2, at[1] + size[1] / 2, at[2]]
+            do("solid.cylinder", base=middle, radius=size[0] / 2, height=size[2], body_name=name, name=name, operation="new")
+        else:
+            do("solid.box", corner=at, length=size[0], width=size[1], height=size[2], body_name=name, name=name, operation="new")
         if name.endswith((".3", ".4")):  # the foot belongs to the fin above it
             fin = f"{name[:-1]}{int(name[-1]) - 2}"
             do("solid.combine", target=fin, tools=[name], operation="join")

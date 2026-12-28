@@ -322,7 +322,7 @@ def _notches(insert, part):
     on past the notch and keeps its distance. An undercut comes before width, and both give way when room is short.
     """
     cx, cy, w, d = part.frame
-    solids = [(box(*h.bounds), 0.0, True) for h in part.hollows] + [(p, 0.0, False) for p in part.post_outlines] + [(s, z, False) for s, z in insert.cuts]
+    solids = [(box(*h.bounds), 0.0, h.side is not None) for h in part.hollows] + [(p, 0.0, False) for p in part.post_outlines] + [(s, z, False) for s, z in insert.cuts]
     shapes, floors, holders = (np.array(column) for column in zip(*solids)) if solids else (np.array([]),) * 3
 
     @functools.cache
@@ -363,8 +363,10 @@ def _best_pair(part, seen, reach, holders, half):
     found = []
     for angle, far, middle, slide in faces:
         depth, slant = far - GRIP, angle % 90 > 0
-        apart = TONGUE * (2 ** 0.5 if slant else 1)  # along the face, from a side of the notch
-        beside, others = [], []  # stretches of the face with a holder no deeper than the notch, and with anything else
+        stretch = 2 ** 0.5 if slant else 1  # along the face, from a side of the notch
+        # What stands between a notch and a holder is held at one end only. It is at least as wide as it is long, so it is never thin.
+        beyond, apart = GRIP * stretch, TONGUE * stretch
+        beside, others = [], []  # stretches of the face with a holder no deeper than the notch, and with anything else and its distance
         for turn in (angle, angle + 180) if len(reach) else ():
             close = shapely.bounds(seen(turn))[:, 2] > depth - reach
             near = shapely.intersection(seen(turn)[close], shapely.box(depth - reach[close], -FAR, far, FAR))
@@ -372,11 +374,15 @@ def _best_pair(part, seen, reach, holders, half):
                 if shape.area > 0:
                     x, y = shapely.get_coordinates(shape).T
                     y = y - np.sign(y) * (x - depth) * slant  # as seen along the sides of the notch
-                    (beside if holder and x.min() >= depth else others).append((y.min(), y.max()))
+                    if holder and x.min() >= depth:
+                        beside.append((y.min(), y.max()))
+                    else:
+                        others.append((y.min(), y.max(), beyond if holder else apart))
         beside = [(g.bounds[0], g.bounds[2]) for g in pieces(unary_union([box(a, 0, b, 1) for a, b in beside]))]
 
         def free(low, high, but=None):
-            return gaps(low, high, [(a - apart, b + apart) for a, b in beside + others if (a, b) != but])
+            taken = others + [(a, b, beyond) for a, b in beside if (a, b) != but]
+            return gaps(low, high, [(a - by, b + by) for a, b, by in taken])
         spots = [(v := min(max(middle, a + half), b - half), v - half, v + half)
                  for a, b in free(middle - slide - half, middle + slide + half) if b - a > 2 * half - GRAIN]
         for a, b in beside:  # the notch goes up to the holder and takes in the room for it

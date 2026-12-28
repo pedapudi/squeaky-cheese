@@ -14,6 +14,8 @@ from pathlib import Path
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
+from .limits import HANG
+
 CLIP = 2 - 2 ** 0.5  # moving all eight faces in by 1 shortens the leg of a 45 degree corner by this much
 
 
@@ -31,10 +33,11 @@ class Obstacle:
     top: float
     kind: str
 
-    def shape(self, grow=0.0):
+    def shape(self, grow=0.0, z=0.0):
+        """Its outline at height z. A dome is round at the top, so in its last HANG it gets narrower by at least what is climbed."""
         x0, y0, x1, y1 = self.bounds
         if self.kind == "dome":
-            return Point((x0 + x1) / 2, (y0 + y1) / 2).buffer((x1 - x0) / 2 + grow, quad_segs=8)
+            return Point((x0 + x1) / 2, (y0 + y1) / 2).buffer((x1 - x0) / 2 + grow - max(z - max(self.top - HANG, 0), 0), quad_segs=8)
         return box(x0 - grow, y0 - grow, x1 + grow, y1 + grow)
 
 
@@ -104,7 +107,7 @@ class Container:
         An insert is lowered in from above, so its material at height z passes every height above z on the way down. A
         holder that ends at `top` therefore blocks all heights below it. The walls only open upwards and need no such care.
         """
-        free = self.outline(z, inset).difference(unary_union([o.shape(inset) for o in self.obstacles() if z < o.top + inset]))
+        free = self.outline(z, inset).difference(unary_union([o.shape(inset, z) for o in self.obstacles() if z < o.top + inset]))
         return free.intersection(box(-self.width, -self.depth, 0, self.depth)) if self.half else free
 
 

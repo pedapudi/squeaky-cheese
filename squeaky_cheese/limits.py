@@ -4,8 +4,10 @@
 WALL = 2.0    # a thinner wall or floor bends and tears, whatever the nozzle. Walls of 2 mm between pockets, printed with a 0.8 mm nozzle, came out whole
 TONGUE = 4.0  # a wall that is held at one end only, such as between two notches at the edge. A finger that pushes such a wall 34 mm tall
               # and 8 mm wide with 10 N stresses it to 16 MPa, about half of what printed layers of PLA hold
-BRIDGE = 30   # the widest hollow over a raised part of the floor. Its flat ceiling prints as a bridge that rests on its sides
-SAG = 0.5     # extra height of the hollow over a pad, because a bridge almost BRIDGE wide hangs down a little. An estimate
+BRIDGE = 10   # the widest flat ceiling. It prints as a bridge that rests on its sides. General printing practice, and one of 22 mm came out
+              # with loose strands. The hollows over the pads in the full-height bins are 30 mm wide and have not been printed
+HANG = 1.0    # from a raised part of the floor to the ceiling of its hollow. The first strands of a bridge have nothing below them, so they
+              # stay round and hang 0.2 mm below their layer with a 0.8 mm nozzle, and they sag. With 0.5 mm, printed inserts rocked on the bump
 ROUND = 8     # radius of the upright corners. A print starts to peel off the bed at its corners, sharp ones first
 NOZZLES = (0.4, 0.6, 0.8)  # the common sizes above the 0.2 mm nozzle, which would take days for an insert
 LARGE = 256   # an insert longer than this takes several times the plastic of a bin insert and gets the 0.8 mm nozzle

@@ -53,12 +53,12 @@
     45.7
    ],
    "tub": {
-    "width": 89,
-    "depth": 89,
+    "width": 90,
+    "depth": 90,
     "height": 44,
     "corner": 12,
-    "bevel_run": 6.5,
-    "bevel_rise": 10,
+    "bevel_run": 7,
+    "bevel_rise": 10.8,
     "insert_height": 34.7,
     "spare": 0.3,
     "gap": 0.5,
@@ -67,40 +67,40 @@
       "wall": "front",
       "at": 0,
       "width": 12,
-      "reach": 4,
+      "reach": 4.5,
       "top": 34.3,
       "kind": "pair",
-      "foot_reach": 10,
+      "foot_reach": 10.5,
       "foot_top": 10
      },
      {
       "wall": "back",
       "at": 0,
       "width": 12,
-      "reach": 4,
+      "reach": 4.5,
       "top": 34.3,
       "kind": "pair",
-      "foot_reach": 10,
+      "foot_reach": 10.5,
       "foot_top": 10
      },
      {
       "wall": "left",
       "at": 0,
       "width": 12,
-      "reach": 4,
+      "reach": 4.5,
       "top": 34.3,
       "kind": "pair",
-      "foot_reach": 10,
+      "foot_reach": 10.5,
       "foot_top": 10
      },
      {
       "wall": "right",
       "at": 0,
       "width": 12,
-      "reach": 4,
+      "reach": 4.5,
       "top": 34.3,
       "kind": "pair",
-      "foot_reach": 10,
+      "foot_reach": 10.5,
       "foot_top": 10
      }
     ],
@@ -108,20 +108,37 @@
      {
       "x": 0,
       "y": 0,
-      "w": 14,
-      "d": 14,
+      "w": 10,
+      "d": 10,
       "top": 1,
       "kind": "dome",
-      "across": 7
+      "across": 6
      }
     ]
    },
    "evidence": [
     {
      "what": "Width between walls",
-     "use": 89,
-     "note": "Measured just above the bevel at the floor. In a photo the ring 86 mm wide touches one wall and lies 2.4 mm off centre, so the bin is about 90 mm wide, ±1. The model uses the lower end of that range. The photos show no lean of the walls.",
+     "use": 90,
+     "note": "The width just above the bevel at the floor, and the same up to the rim. An owner measured it with a caliper. Printed inserts 88 mm wide were loose. The walls are straight as far as an owner can tell, and the widths near the floor and at the rim agree within the errors of the photos.",
      "readings": [
+      {
+       "from": "Caliper, inside a real bin",
+       "value": 90
+      },
+      {
+       "from": "Photo from above of a printed insert in a real bin, width at the rim, ±1",
+       "value": 89.5
+      },
+      {
+       "from": "Two photos of printed rings in a real bin, width at the rim, ±2",
+       "value": 92
+      },
+      {
+       "from": "Printed insert, loose in a real bin",
+       "value": 88,
+       "min": 1
+      },
       {
        "from": "Position of a printed ring in a photo of a real bin, ±1",
        "value": 90.7
@@ -187,8 +204,8 @@
     },
     {
      "what": "Bevel height",
-     "use": 10,
-     "note": "Set above every source value, so that the insert does not touch the bevel.",
+     "use": 10.8,
+     "note": "Set above every source value, so that the insert does not touch the bevel. Printed inserts with this slope sat on the floor of a real bin.",
      "readings": [
       {
        "from": "electronsmith bin model",
@@ -233,9 +250,13 @@
     },
     {
      "what": "Holder projection",
-     "use": 4,
-     "note": "How far the holder stands out from the wall. This is an estimate: the photo suggests 2 to 3 mm, and the HumanCrafted insert has notches 6.3 mm deep.",
+     "use": 4.5,
+     "note": "How far the holder stands out from the wall. A photo with a printed insert in the bin puts the end of the holder 40.5 mm from the middle of the bin, ±1. The HumanCrafted insert has notches 6.3 mm deep.",
      "readings": [
+      {
+       "from": "Photo from above of a printed insert in a real bin, ±1",
+       "value": 4.5
+      },
       {
        "from": "Milwaukee catalog photo",
        "value": 2.5
@@ -263,8 +284,8 @@
     },
     {
      "what": "Holder foot",
-     "use": 10,
-     "note": "How far the solid block at the foot of a holder reaches from the wall, just above the bevel. In a photo it extends 1.6 to 3.2 mm past the bevel onto the flat floor. The model adds the higher value to the 6.5 mm width of the bevel and rounds up.",
+     "use": 10.5,
+     "note": "How far the solid block at the foot of a holder reaches from the wall, just above the bevel. In a photo it extends 1.6 to 3.2 mm past the bevel onto the flat floor. The model adds the higher value to the 7 mm width of the bevel and rounds up.",
      "readings": [
       {
        "from": "Photo of a real low-profile small bin, low",
@@ -290,7 +311,7 @@
     {
      "what": "Dome on the floor, height",
      "use": 1,
-     "note": "A raised dome about 7 mm wide stands within 3 mm of the middle of the floor. An owner gives the height. The insert has a hollow over each one, with room for the error of its position and for a bin that is turned round.",
+     "note": "A raised dome about 6 mm wide stands in the middle of the floor. An owner gives the height and the place, and two photos of a real bin show it within 1.5 mm of the middle. The insert has a hollow over it, with room for this error and for the gap at the walls.",
      "readings": [
       {
        "from": "Owner of a real bin",
@@ -316,12 +337,12 @@
     45.7
    ],
    "tub": {
-    "width": 189,
-    "depth": 89,
+    "width": 190,
+    "depth": 90,
     "height": 44,
     "corner": 12,
-    "bevel_run": 6.5,
-    "bevel_rise": 10,
+    "bevel_run": 7,
+    "bevel_rise": 10.8,
     "insert_height": 34.7,
     "spare": 0.3,
     "gap": 0.5,
@@ -330,40 +351,40 @@
       "wall": "front",
       "at": -32.2,
       "width": 12,
-      "reach": 4,
+      "reach": 4.5,
       "top": 34.3,
       "kind": "pair",
-      "foot_reach": 10,
+      "foot_reach": 10.5,
       "foot_top": 10
      },
      {
       "wall": "front",
       "at": 32.2,
       "width": 12,
-      "reach": 4,
+      "reach": 4.5,
       "top": 34.3,
       "kind": "pair",
-      "foot_reach": 10,
+      "foot_reach": 10.5,
       "foot_top": 10
      },
      {
       "wall": "back",
       "at": -32.2,
       "width": 12,
-      "reach": 4,
+      "reach": 4.5,
       "top": 34.3,
       "kind": "pair",
-      "foot_reach": 10,
+      "foot_reach": 10.5,
       "foot_top": 10
      },
      {
       "wall": "back",
       "at": 32.2,
       "width": 12,
-      "reach": 4,
+      "reach": 4.5,
       "top": 34.3,
       "kind": "pair",
-      "foot_reach": 10,
+      "foot_reach": 10.5,
       "foot_top": 10
      }
     ],
@@ -391,7 +412,7 @@
    "evidence": [
     {
      "what": "Length between walls",
-     "use": 189,
+     "use": 190,
      "note": "Measured just above the bevel at the floor. The model is 100 mm longer than wide. The length has not been measured.",
      "readings": [
       {
@@ -470,8 +491,8 @@
     },
     {
      "what": "Bevel height",
-     "use": 10,
-     "note": "Set above every source value, so that the insert does not touch the bevel.",
+     "use": 10.8,
+     "note": "Set above every source value, so that the insert does not touch the bevel. Printed inserts with this slope sat on the floor of a real bin.",
      "readings": [
       {
        "from": "electronsmith bin model",
@@ -516,9 +537,13 @@
     },
     {
      "what": "Holder projection",
-     "use": 4,
-     "note": "How far the holder stands out from the wall. This is an estimate: the photo suggests 2 to 3 mm, and the HumanCrafted insert has notches 6.3 mm deep.",
+     "use": 4.5,
+     "note": "How far the holder stands out from the wall. A photo with a printed insert in the bin puts the end of the holder 40.5 mm from the middle of the bin, ±1. The HumanCrafted insert has notches 6.3 mm deep.",
      "readings": [
+      {
+       "from": "Photo from above of a printed insert in a real bin, ±1",
+       "value": 4.5
+      },
       {
        "from": "Milwaukee catalog photo",
        "value": 2.5
@@ -546,8 +571,8 @@
     },
     {
      "what": "Holder foot",
-     "use": 10,
-     "note": "How far the solid block at the foot of a holder reaches from the wall, just above the bevel. In a photo it extends 1.6 to 3.2 mm past the bevel onto the flat floor. The model adds the higher value to the 6.5 mm width of the bevel and rounds up.",
+     "use": 10.5,
+     "note": "How far the solid block at the foot of a holder reaches from the wall, just above the bevel. In a photo it extends 1.6 to 3.2 mm past the bevel onto the flat floor. The model adds the higher value to the 7 mm width of the bevel and rounds up.",
      "readings": [
       {
        "from": "Photo of a real low-profile small bin, low",
@@ -614,10 +639,10 @@
     "corner": 12,
     "bevel_run": 6,
     "bevel_rise": 10,
-    "lean": 1.5,
+    "lean": 1.8,
     "insert_height": 85.7,
     "spare": 0.3,
-    "gap": 0.5,
+    "gap": 0.25,
     "ribs": [],
     "blocks": [
      {
@@ -645,11 +670,15 @@
     },
     {
      "what": "Lean of the walls, degrees",
-     "use": 1.5,
-     "note": "How far each wall leans outwards above the bevel. With 84 mm just above the bevel, this lean gives 86 mm at 48 mm above the floor. The ring 86 mm wide touches the walls 10 mm above its lower edge, so it would stop with that edge 38 mm above the floor.",
+     "use": 1.8,
+     "note": "How far each wall leans outwards above the bevel. A straight wall from 84 mm just above the bevel to 89.4 mm at the rim leans by 1.8 degrees. A printed ring 86 mm wide touched the walls 47 to 50 mm above the floor, where the model is 86.4 mm wide. If the real walls are that much closer there, an insert touches them.",
      "readings": [
       {
-       "from": "Printed ring 86 mm wide, stops 37 mm above the floor of the small bin",
+       "from": "Caliper at the rim of a real small bin, 89.4 mm, read from a photo",
+       "value": 1.8
+      },
+      {
+       "from": "Printed ring 86 mm wide, stops 37 to 40 mm above the floor of the small bin",
        "value": 1.5
       },
       {
@@ -760,16 +789,16 @@
     99.1
    ],
    "tub": {
-    "width": 184,
+    "width": 183.5,
     "depth": 84,
     "height": 96,
     "corner": 12,
     "bevel_run": 6,
     "bevel_rise": 10,
-    "lean": 1.5,
+    "lean": 1.8,
     "insert_height": 85.7,
     "spare": 0.3,
-    "gap": 0.5,
+    "gap": 0.25,
     "ribs": [],
     "blocks": [
      {
@@ -786,7 +815,7 @@
     {
      "what": "Width between walls",
      "use": 84,
-     "note": "Measured just above the bevel at the floor. The model uses the width of the ring that is known to fit, so the real bin is at least this wide. The length of 184 mm agrees with a photo of the floor, in which the proportions give 183 mm.",
+     "note": "Measured just above the bevel at the floor. The model uses the width of the ring that is known to fit, so the real bin is at least this wide. The length has not been measured. 100 mm more than the width, as in the low-profile bins, gives 184 mm, and the proportions of the floor in a photo give 183 mm. The model uses 183.5 mm.",
      "readings": [
       {
        "from": "Printed ring, fits at the bottom of a real bin",
@@ -801,11 +830,15 @@
     },
     {
      "what": "Lean of the walls, degrees",
-     "use": 1.5,
-     "note": "How far each wall leans outwards above the bevel. With 84 mm just above the bevel, this lean gives 86 mm at 48 mm above the floor. The ring 86 mm wide touches the walls 10 mm above its lower edge, so it would stop with that edge 38 mm above the floor.",
+     "use": 1.8,
+     "note": "How far each wall leans outwards above the bevel. A straight wall from 84 mm just above the bevel to 89.4 mm at the rim leans by 1.8 degrees. A printed ring 86 mm wide touched the walls 47 to 50 mm above the floor, where the model is 86.4 mm wide. If the real walls are that much closer there, an insert touches them.",
      "readings": [
       {
-       "from": "Printed ring 86 mm wide, stops 37 mm above the floor of the small bin",
+       "from": "Caliper at the rim of a real small bin, 89.4 mm, read from a photo",
+       "value": 1.8
+      },
+      {
+       "from": "Printed ring 86 mm wide, stops 37 to 40 mm above the floor of the small bin",
        "value": 1.5
       },
       {

@@ -102,7 +102,7 @@ class Block:
 
     def room(self, h):
         """The space of a hollow. Only the holders have enough room around them for its upright edges to be round. A dome is
-        round itself. A hollow over a dome or pad needs no bevel, since nothing slides into it."""
+        round itself. A hollow over a dome or pad needs no bevel at its lower edge, since nothing slides into it."""
         whole, wall = box(*h.bounds), self.blank.wall
         if h.kind == "dome":
             wide = lambda by: whole.centroid.buffer((h.bounds[2] - h.bounds[0]) / 2 + by, quad_segs=ARC)
@@ -112,12 +112,12 @@ class Block:
             wide = lambda by: whole.buffer(by, join_style="mitre")
         through, foot, H = self.blank.is_open(h, self.height), self.foot, self.height
         out = [prism(wide(0), -1, H + 1 if through else h.top)]
-        if foot and h.rise:
+        if foot and not h.flat:
             out += [prism(wide(foot), -1, foot), hull((wide(foot), foot), (wide(0), 2 * foot))]
         if through and self.top:
             out.append(hull((wide(0), H - self.top), (wide(self.top + 0.01), H + 0.01)))
         elif not through and h.rise:
-            out.append(hull((wide(0), h.top), (LineString(np.reshape(h.ridge(), (2, 2))), h.apex)))
+            out.append(hull((wide(0), h.top), (wide(-h.rise) if h.flat else LineString(np.reshape(h.ridge(), (2, 2))), h.apex)))
         return union(out)
 
 
@@ -252,7 +252,8 @@ def gauge(insert, part):
     # A holder in the middle of the floor is inside the ring. One that a seam runs along is part of the ring's own edge.
     edge = part.sharp(0, part.gap).exterior if part.cell else Polygon().exterior
     box_of = lambda b: box(b["x"] - b["w"] / 2, b["y"] - b["d"] / 2, b["x"] + b["w"] / 2, b["y"] + b["d"] / 2)
-    kept = tuple(b for b in part.container.blocks if box_of(b).buffer(-1).intersects(edge))
+    kept = [b for b in part.container.blocks if box_of(b).buffer(-1).intersects(edge)]
+    kept = tuple({**b, "top": b["top"] + part.wall} if b["kind"] == "pad" else b for b in kept)  # the gap does not raise its ceiling
     inner = replace(part, container=replace(part.container, blocks=kept), gap=part.gap + part.wall)
     # The inside goes on above the ring, so that the grooves for the strips are closed there and the roof over them is a shell.
     tall = height + LARGE
