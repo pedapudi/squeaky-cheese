@@ -26,9 +26,9 @@ The first trace downloads the SAM 2.1 outline model (about 180 MB, Apache-2.0). 
 
 Everything else follows from the objects. **Adjust** shows the values on a drawing and lets you change them: the space between objects, the height, the pocket depth, labels, notches and two tiers.
 
-An insert has a gap of 0.5 mm to the walls of a shallow removable bin, 0.25 mm in a deep one and 1 mm to the walls and floor strips of a drawer. Around the separator holders the gap is 1.5 mm in a bin and 3 mm in a drawer. In the other containers, which have not been tried with a printed part, it is 2 mm to the walls and 4 mm around the holders. The underside has hollows for the raised domes, pads and nubs on the floor.
+An insert has a gap of 0.4 mm to the walls of a shallow removable bin, 0.6 mm to those of a full-height one, and 1 mm to the walls and floor strips of a drawer. Around the separator holders the gap is 1.2 mm in a bin and 3 mm in a drawer. In the other containers, which have not been tried with a printed part, it is 2 mm to the walls and 4 mm around the holders. The underside has hollows for the raised domes, pads and nubs on the floor.
 
-If the gauge does not fit, measure the container and enter the sizes under **Adjust**, **Correct the inside of the container**. A tape measure is good enough for a drawer, where the gap is 1 mm. Press its hook against the wall, because it slides by its own thickness. In a removable bin the gap is 0.5 mm or less, so take the width between the walls with calipers.
+If the gauge does not fit, measure the container and enter the sizes under **Adjust**, **Correct the inside of the container**. A tape measure is good enough for a drawer, where the gap is 1 mm. Press its hook against the wall, because it slides by its own thickness. In a removable bin the gap is 0.4 to 0.6 mm, so take the width between the walls with calipers.
 
 ### Heights and depths
 
@@ -43,7 +43,7 @@ An object that you add later takes a free place, and the others stay where they 
 
 A single object goes in the middle, or turned to an angle at which it fits. If it fits at no angle, a message names containers that hold it.
 
-**Label strips** keep a strip 9 mm high free along the front and the back, and the plan shows the places for labels. They are on in an insert started in the web page. An AI agent can set another height with `label`. The insert is made tall enough to be flat there, 20 to 21 mm in the shallow bins.
+**Label strips** keep a strip 9 mm high free along the front and the back, and the plan shows the places for labels. They are on in an insert started in the web page. An AI agent can set another height with `label`. The insert is made tall enough to be flat there, 16 to 17 mm in the shallow bins.
 
 Enter a height or a pocket depth to replace the automatic value. Clear the field to return to it.
 
@@ -118,7 +118,7 @@ The notches can be turned off.
 
 The upright corners are rounded, which reduces warping, and smaller parts warp less than one large insert.
 
-No supports are included, because no face needs them. Every downward face slopes at 45 degrees or steeper, except the ceilings of the hollows over raised parts of the floor. Over a small dome or nub the flat part is 7 mm wide and prints as a bridge. Over the pads in the full-height bins it is 30 mm wide and has not been printed yet.
+Leave the supports of the slicer off. Every downward face slopes at 45 degrees or steeper, except the ceilings of the hollows over raised parts of the floor. Over a small dome or nub the flat part is 7 mm wide and prints as a bridge. Over the pads in the full-height bins it is 30 mm wide, so the 3MF file contains a support there: a grid of thin ribs that stands on the print bed. At least one layer between the ribs and the ceiling stays empty at every usual layer height, so the grid can be pulled out from below with pliers. It has not been printed yet. An STL file does not contain it.
 
 A sparse infill of 10 to 15% shrinks with less force than a dense one. The infill value is general printing practice and has not been tested on these inserts.
 

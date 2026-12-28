@@ -1,7 +1,7 @@
-"""The solids to print: an insert, its brim, and the fit gauge.
+"""The solids to print: an insert, its brim and support, and the fit gauge.
 
-An insert prints standing on its floor without supports: every face that looks down slopes at 45 degrees or steeper, and
-starts from solid material.
+An insert prints standing on its floor: every face that looks down slopes at 45 degrees or steeper, and starts from solid
+material. The only ceiling too wide for a bridge has a support of its own, which is pulled out from below.
 """
 import math
 from dataclasses import replace
@@ -11,13 +11,13 @@ import shapely
 import trimesh
 from manifold3d import CrossSection, Manifold, OpType
 from shapely import affinity
-from shapely.geometry import LineString, Polygon, box
+from shapely.geometry import Polygon, box
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 
 from .blank import ARC, FAR, pieces
 from .insert import form
-from .limits import BRIM, BRIM_GAP, FIRST_LINE, GAUGE, GRAIN, HOOK, LARGE, LIP, TONGUE
+from .limits import BRIDGE, BRIM, BRIM_GAP, FIRST_LINE, GAUGE, GRAIN, HOOK, LARGE, LAYER, LIP, STRAND, TONGUE
 
 PAST = 0.05  # how far a cut goes past the face that it meets, so that no skin is left on it
 
@@ -101,13 +101,15 @@ class Block:
         return out - union([self.room(h) for h in self.blank.hollows])
 
     def room(self, h):
-        """The space of a hollow. Only the holders have enough room around them for its upright edges to be round. A dome is
+        """The space of a hollow. Only the holders have enough room around them for its upright edges to be round. With a
+        radius no larger than that room, it is as wide at the corners of the holder as elsewhere. A dome is
         round itself. A hollow over a dome or pad needs no bevel at its lower edge, since nothing slides into it."""
         whole, wall = box(*h.bounds), self.blank.wall
         if h.kind == "dome":
             wide = lambda by: whole.centroid.buffer((h.bounds[2] - h.bounds[0]) / 2 + by, quad_segs=ARC)
         elif h.loose:
-            wide = lambda by: whole.buffer(-wall, join_style="mitre").buffer(wall + by, quad_segs=ARC)
+            r = min(wall, h.loose)
+            wide = lambda by: whole.buffer(-r, join_style="mitre").buffer(r + by, quad_segs=ARC)
         else:
             wide = lambda by: whole.buffer(by, join_style="mitre")
         through, foot, H = self.blank.is_open(h, self.height), self.foot, self.height
@@ -117,7 +119,7 @@ class Block:
         if through and self.top:
             out.append(hull((wide(0), H - self.top), (wide(self.top + 0.01), H + 0.01)))
         elif not through and h.rise:
-            out.append(hull((wide(0), h.top), (wide(-h.rise) if h.flat else LineString(np.reshape(h.ridge(), (2, 2))), h.apex)))
+            out.append(hull((wide(0), h.top), (wide(-h.rise) if h.flat else box(*h.ridge()), h.apex)))
         return union(out)
 
 
@@ -239,6 +241,29 @@ def brim(solid, nozzle):
     width = line + (2 * int((BRIM - line + step) / step / 2) - 1) * step + 0.05
     first = unary_union([Polygon(g.exterior) for g in section(solid, 0.01)])
     return prism(first.buffer(BRIM_GAP + width), 0, nozzle * 3 / 8) - prism(first.buffer(BRIM_GAP), -1, nozzle)
+
+
+def support(blank):
+    """A grid of thin ribs under each flat ceiling of a blank that is too wide for a bridge. It stands on the bed and touches nothing.
+
+    A slicer prints a layer where the model reaches its middle. The ribs end lower than the ceiling by the thickest layer
+    there is for the nozzle, so at least one layer between them stays empty, whatever the layer height. The strands of the
+    ceiling sag onto the ribs, which hold them, but are not pressed on. The ribs run both ways, because the slicer chooses the
+    direction of the strands.
+    """
+    rib, ribs = 2 * 1.025 * blank.nozzle, []  # two lines side by side
+    def places(low, high):
+        count = math.ceil((high - low - STRAND) / (STRAND + rib))
+        step = (high - low + rib) / (count + 1)
+        return [low + n * step - rib for n in range(1, count + 1)]
+    for h in blank.hollows:
+        ceiling = box(*h.ridge()).intersection(box(*blank.seams))
+        if not h.flat or ceiling.is_empty or min(np.subtract(ceiling.bounds[2:], ceiling.bounds[:2])) <= BRIDGE:
+            continue
+        x0, y0, x1, y1 = ceiling.bounds
+        grid = [box(x, y0, x + rib, y1) for x in places(x0, x1)] + [box(x0, y, x1, y + rib) for y in places(y0, y1)]
+        ribs += [(r.intersection(ceiling.buffer(-blank.nozzle, join_style="mitre")), h.apex - LAYER * blank.nozzle) for r in grid]
+    return union(prism(r, 0, top) for r, top in ribs)
 
 
 def gauge(insert, part):

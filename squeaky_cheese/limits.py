@@ -4,10 +4,14 @@
 WALL = 2.0    # a thinner wall or floor bends and tears, whatever the nozzle. Walls of 2 mm between pockets, printed with a 0.8 mm nozzle, came out whole
 TONGUE = 4.0  # a wall that is held at one end only, such as between two notches at the edge. A finger that pushes such a wall 34 mm tall
               # and 8 mm wide with 10 N stresses it to 16 MPa, about half of what printed layers of PLA hold
-BRIDGE = 10   # the widest flat ceiling. It prints as a bridge that rests on its sides. General printing practice, and one of 22 mm came out
-              # with loose strands. The hollows over the pads in the full-height bins are 30 mm wide and have not been printed
+BRIDGE = 10   # the widest flat ceiling without a support. It prints as a bridge that rests on its sides. General printing practice, and one
+              # of 22 mm came out with loose strands. Only the hollows over the pads in the full-height bins are wider, 30 mm
+STRAND = 5    # most that a strand of a wider ceiling spans between the ribs of its support: half of BRIDGE, so that it sags less.
+              # Printed once with a 0.8 mm nozzle: the support came out cleanly, and the insert sat flat on the floor of the bin
+LAYER = 0.6   # the thickest layer that slicers offer, as a part of the nozzle width: 0.24 mm for a 0.4 mm nozzle in the Bambu Lab profiles
 HANG = 1.0    # from a raised part of the floor to the ceiling of its hollow. The first strands of a bridge have nothing below them, so they
-              # stay round and hang 0.2 mm below their layer with a 0.8 mm nozzle, and they sag. With 0.5 mm, printed inserts rocked on the bump
+              # stay round and hang 0.2 mm below their layer with a 0.8 mm nozzle, and they sag. With 0.5 mm, printed inserts rocked on the bump.
+              # With 1 mm they sit flat
 ROUND = 8     # radius of the upright corners. A print starts to peel off the bed at its corners, sharp ones first
 NOZZLES = (0.4, 0.6, 0.8)  # the common sizes above the 0.2 mm nozzle, which would take days for an insert
 LARGE = 256   # an insert longer than this takes several times the plastic of a bin insert and gets the 0.8 mm nozzle

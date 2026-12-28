@@ -547,8 +547,9 @@ def check(project: str) -> dict:
 @op()
 def export(project: str, part: Literal["insert", "gauge"] = "insert", format: Literal["stl", "3mf"] = "3mf") -> dict:
     """Writes the printable file and returns its path. "gauge" is a thin ring with the insert's outside shape: print
-    it first to confirm the fit in the bin. Both print as they stand, without supports. Tell the person
-    which nozzle to use and what `brim` says. Only the 3mf file contains the brim.
+    it first to confirm the fit in the bin. Both print as they stand, with the supports of the slicer off.
+    Tell the person which nozzle to use and what `brim` says, and `support` if there is one. Only the 3mf file contains the brim
+    and the support.
 
     An insert made in several parts is written as a 3mf file with one object for each part, or as a zip file with one
     stl for each. The parts may need arranging on the print bed in the slicer. The same holds for the tiers of an insert with

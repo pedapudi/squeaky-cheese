@@ -1,4 +1,5 @@
 """What is printed: it fits the bin, prints without supports, has no thin or sharp places, and its brim peels off."""
+import itertools
 import math
 from dataclasses import replace
 
@@ -17,7 +18,7 @@ from squeaky_cheese.bins import BINS, CONTAINERS
 from squeaky_cheese.blank import ARC, pieces, usual_gap, usual_nozzle
 from squeaky_cheese.check import faults, issues
 from squeaky_cheese.insert import tiers
-from squeaky_cheese.limits import BRIM, BRIM_GAP, GRIP, NOZZLES, TONGUE, WALL
+from squeaky_cheese.limits import BRIDGE, BRIM, BRIM_GAP, GRIP, LAYER, NOZZLES, STRAND, TONGUE, WALL
 from squeaky_cheese.objects import typed
 
 SMALL = CONTAINERS["low-profile-small"]
@@ -62,7 +63,7 @@ def test_insert_follows_the_walls_of_a_full_height_bin(bin):
     (_, _, body), = built(project(bin, notches=False))
     for z in np.linspace(12, CONTAINERS[bin].insert_height - 2, 20):
         _, y0, _, y1 = body.slice(z).bounds()
-        assert (np.interp(z, (10, 96), (84, 89.4)) - (y1 - y0)) / 2 == pytest.approx(0.25, abs=0.05)
+        assert (np.interp(z, (10, 96), (84, 89.4)) - (y1 - y0)) / 2 == pytest.approx(CONTAINERS[bin].gap, abs=0.05)
 
 
 @pytest.mark.parametrize("bin", RAISED)
@@ -212,6 +213,25 @@ def test_prints_without_supports(bin, nozzle, height):
     for *_, body in built(p) + built(p, solid.gauge):
         assert not unsupported(body, nozzle / 2, widest_bridge(bin))
         assert len(body.decompose()) == 1 or any("into pieces" in i["message"] for i in issues(p))
+
+
+@pytest.mark.parametrize("nozzle", NOZZLES)
+@pytest.mark.parametrize("bin", BINS)
+def test_support_under_wide_ceilings(bin, nozzle):
+    """No strand of a ceiling spans more than STRAND, in either direction. The support touches nothing, and an empty layer
+    parts it from the ceiling at every layer height, also when the first layer has another height than the rest."""
+    parts = bare(bin, nozzle, 40)
+    assert any(not solid.support(part).is_empty() for _, part, _ in parts) == (widest_bridge(bin) > BRIDGE)
+    for _, part, body in parts:
+        grid = solid.support(part)
+        for h in part.hollows if not grid.is_empty() else ():
+            ceiling = area(body, h.apex + 0.01).intersection(box(*h.bounds).difference(area(body, h.apex - 0.01)))
+            assert (grid ^ body).volume() == 0 and grid.bounding_box()[2] == 0
+            assert ceiling.difference(area(grid, 0.01)).buffer(-STRAND / 2 - 0.01).is_empty
+            for layer, first in itertools.product(np.arange(0.2, 0.601, 0.05) * nozzle, np.arange(0.25, 0.76, 0.1) * nozzle):
+                middles = first + layer * (np.arange(200) + 0.5)
+                empty = np.sum((middles > grid.bounding_box()[5]) & (middles < h.apex))
+                assert 1 <= empty and (empty - 1) * layer < LAYER * nozzle
 
 
 @pytest.mark.parametrize("nozzle", NOZZLES)

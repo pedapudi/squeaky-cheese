@@ -49,7 +49,8 @@ def rounded(shape, radius):
 class Hollow:
     """Room in the underside of a blank for one obstacle: a box up to `top`, closed by a 45 degree roof.
 
-    A flat ceiling would need support, so the sides marked in `slopes` lean in from `top` upwards and meet `rise` higher. A dome
+    A flat ceiling would need support, so the sides marked in `slopes` lean in from `top` upwards. They meet `rise` higher, or
+    end there at the wall of the container or at a higher hollow. An obstacle that is narrower at its top gets a lower roof. A dome
     or pad gets a flat ceiling, which keeps the hollow low and prints as a bridge. Over a dome all four sides lean in to shorten it.
     """
     bounds: tuple
@@ -58,7 +59,7 @@ class Hollow:
     side: str | None       # the wall that the obstacle stands on, None for the floor
     slopes: tuple          # direction in which each of the bounds moves
     rise: float
-    loose: bool            # it has more room around it than the gap, because its position is less certain
+    loose: float           # the room around the obstacle where that is more than the gap, because its position is less certain, or 0
 
     @property
     def apex(self):
@@ -74,7 +75,7 @@ class Hollow:
         return self.apex + (1 if self.flat else SLOPE) * wall
 
     def ridge(self):
-        """The line, as bounds, where the roof closes."""
+        """Where the roof closes, as bounds."""
         return tuple(v + s * self.rise for v, s in zip(self.bounds, self.slopes))
 
     def blocks(self, z, wall):
@@ -204,8 +205,9 @@ class Blank:
             x0, y0, x1, y1 = o.shape(self.gap).buffer(spare, join_style="mitre").bounds
             beyond = {"left": x0 < -c.width / 2, "right": x1 > c.width / 2, "front": y0 < -c.depth / 2, "back": y1 > c.depth / 2}
             sides = [side for side, past in beyond.items() if past]  # a ridge across the floor touches two walls and stands on neither
-            kept.append(((x0, y0, x1, y1), sides[0] if len(sides) == 1 else None, o.top, o.kind, spare > 0))
-        for b, side, top, kind, loose in _joined(kept):
+            kept.append(((x0, y0, x1, y1), sides[0] if len(sides) == 1 else None, o.top, o.kind, spare and self.gap + spare, o.taper))
+        kept = _joined(kept)
+        for b, side, top, kind, loose, taper in kept:
             if self.cell and not box(*b).intersects(box(*self.cell)):
                 continue
             if kind == "dome":  # it is narrower at its top than at the floor, so the sides may lean in from HANG below its top
@@ -214,8 +216,25 @@ class Blank:
             elif kind == "pad":  # so wide that leaning sides would hardly shorten the bridge
                 out.append(Hollow(b, top + HANG, kind, side, (0, 0, 0, 0), 0.0, loose))
             else:
-                out.append(Hollow(b, top + self.gap, kind, side, *_roof(b, side), loose))
+                ways = []
+                for slopes, rise in self._roofs(b, side, top, kept):
+                    # The slope passes the obstacle's upper edge at the gap, and starts above the bevel at the lower edge of the hollow
+                    low = max(top + self.gap - min(t for t, s in zip(taper, slopes) if s), self.gap, 2 * self.foot)
+                    ways.append((b, low, kind, side, slopes, rise, loose))
+                out.append(Hollow(*min(ways, key=lambda way: way[1] + way[5])))
         return out
+
+    def _roofs(self, b, side, top, kept):
+        """The ways to close a hollow, as the sides that lean in and how high they climb: as a gable across it, or, for one on a
+        wall, from its front up to that wall, or to a higher hollow that is as wide, such as the one for the fins above a foot."""
+        yield (0, 1, 0, -1), (b[3] - b[1]) / 2
+        yield (1, 0, -1, 0), (b[2] - b[0]) / 2
+        if side:
+            front = {"right": 0, "back": 1, "left": 2, "front": 3}[side]
+            k = 1 - front % 2  # the direction along the wall
+            ends = [(self.container.width, self.container.depth)[front % 2] / 2]
+            ends += [abs(a[front]) for a, wall, high, *_ in kept if wall == side and high > top and a[k] <= b[k] and a[k + 2] >= b[k + 2]]
+            yield tuple((1, 1, -1, -1)[n] if n == front else 0 for n in range(4)), max(min(ends) - abs(b[front]), 0.0)
 
     def is_open(self, hollow, height):
         """Whether a hollow goes through to the top of an insert of this height, because its roof would leave less than a wall there."""
@@ -369,27 +388,18 @@ def usual_gap(container):
 
 
 def _joined(kept):
-    """Hollows as (bounds, wall, top, kind, loose). Two on one wall with less than a TONGUE between them become one, as high as
+    """Hollows as (bounds, wall, top, kind, loose, taper). Two on one wall with less than a TONGUE between them become one, as high as
     the higher. Where one spans the other along the wall, such as the fin of a holder and its foot, both stay as they are."""
     out = []
-    for b, side, top, kind, loose in sorted(kept, key=lambda h: h[0]):
+    for b, side, top, kind, loose, taper in sorted(kept, key=lambda h: h[0]):
         k = 0 if side in ("front", "back") else 1  # the direction along the wall
-        for n, (a, wall, high, name, spare) in enumerate(out):
+        for n, (a, wall, high, name, spare, _) in enumerate(out):
             if side and wall == side and a[k] < b[k] < a[k + 2] + TONGUE and a[k + 2] < b[k + 2]:
-                out[n] = (min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3])), side, max(top, high), name, loose or spare
+                out[n] = (min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3])), side, max(top, high), name, max(loose, spare), (0, 0, 0, 0)
                 break
         else:
-            out.append((b, side, top, kind, loose))
+            out.append((b, side, top, kind, loose, taper))
     return out
-
-
-def _roof(b, side):
-    """Which sides of a hollow lean in, and how high they meet: as a gable across it, or up to the wall that it stands on, whichever is lower."""
-    w, d = b[2] - b[0], b[3] - b[1]
-    along_x, along_y = ((0, 1, 0, -1), d / 2), ((1, 0, -1, 0), w / 2)
-    ways = {None: (along_x, along_y), "left": (along_x, ((0, 0, -1, 0), w)), "right": (along_x, ((1, 0, 0, 0), w)),
-            "front": (along_y, ((0, 0, 0, -1), d)), "back": (along_y, ((0, 1, 0, 0), d))}[side]
-    return min(ways, key=lambda way: way[1])
 
 
 def _names(n, first, last):

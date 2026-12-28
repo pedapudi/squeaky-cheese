@@ -78,10 +78,17 @@ def script(container):
         sketch("Floor", "0 mm", "width", "depth", corner)
         do("solid.extrude", sketch="Floor", distance="height", operation="cut", targets=["Tub"], name="Walls")
     names = []
-    for name, at, size in holder_boxes(c):
+    for name, at, size, taper in holder_boxes(c):
         if name.startswith("Dome"):
             middle = [at[0] + size[0] / 2, at[1] + size[1] / 2, at[2]]
             do("solid.cylinder", base=middle, radius=size[0] / 2, height=size[2], body_name=name, name=name, operation="new")
+        elif any(taper):
+            for level, k in ("foot", 0), ("top", 1):
+                x0, y0, x1, y1 = (v + k * t for v, t in zip((at[0], at[1], at[0] + size[0], at[1] + size[1]), np.multiply(taper, (1, 1, -1, -1))))
+                do("sketch.create", plane="XY", name=f"{name} {level}", offset=at[2] + k * size[2])
+                do("sketch.line", points=[[x0, y0], [x1, y0], [x1, y1], [x0, y1]], closed=True)
+                do("sketch.finish")
+            do("solid.loft", sections=[{"sketch": f"{name} foot"}, {"sketch": f"{name} top"}], operation="new", body_name=name, name=name)
         else:
             do("solid.box", corner=at, length=size[0], width=size[1], height=size[2], body_name=name, name=name, operation="new")
         if name.endswith((".3", ".4")):  # the foot belongs to the fin above it

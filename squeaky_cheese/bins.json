@@ -62,46 +62,46 @@
     "lean": 0.65,
     "insert_height": 34.7,
     "spare": 0.3,
-    "gap": 0.5,
+    "gap": 0.4,
     "ribs": [
      {
       "wall": "front",
       "at": 0,
-      "width": 12,
-      "reach": 4.1,
+      "width": 9,
+      "reach": 4.6,
       "top": 34.3,
       "kind": "pair",
-      "foot_reach": 10.1,
+      "foot_reach": 8.2,
       "foot_top": 10
      },
      {
       "wall": "back",
       "at": 0,
-      "width": 12,
-      "reach": 4.1,
+      "width": 9,
+      "reach": 4.6,
       "top": 34.3,
       "kind": "pair",
-      "foot_reach": 10.1,
+      "foot_reach": 8.2,
       "foot_top": 10
      },
      {
       "wall": "left",
       "at": 0,
-      "width": 12,
-      "reach": 4.1,
+      "width": 9,
+      "reach": 4.6,
       "top": 34.3,
       "kind": "pair",
-      "foot_reach": 10.1,
+      "foot_reach": 8.2,
       "foot_top": 10
      },
      {
       "wall": "right",
       "at": 0,
-      "width": 12,
-      "reach": 4.1,
+      "width": 9,
+      "reach": 4.6,
       "top": 34.3,
       "kind": "pair",
-      "foot_reach": 10.1,
+      "foot_reach": 8.2,
       "foot_top": 10
      }
     ],
@@ -266,12 +266,16 @@
     },
     {
      "what": "Holder projection",
-     "use": 4.1,
-     "note": "How far the holder stands out from the wall. A photo with a printed insert in the bin puts the end of the holder 40.5 mm from the middle of the bin, ±1. The HumanCrafted insert has notches 6.3 mm deep.",
+     "use": 4.6,
+     "note": "How far the fins stand out from the wall. They reach further near the floor than at the top, and the notch in an insert has to pass both.",
      "readings": [
       {
-       "from": "Photo from above of a printed insert in a real bin, ±1",
-       "value": 4.5
+       "from": "Three photos of printed parts in a real bin, at the top, ±0.7",
+       "value": 3.9
+      },
+      {
+       "from": "Three photos of printed parts in a real bin, near the floor, ±0.7",
+       "value": 4.8
       },
       {
        "from": "Milwaukee catalog photo",
@@ -285,9 +289,17 @@
     },
     {
      "what": "Holder width",
-     "use": 12,
-     "note": "A holder is two fins with a slot between them for the separator. Its foot runs down the bevel to the floor.",
+     "use": 9,
+     "note": "A holder is two fins with a slot between them for the separator. Its foot runs down the bevel to the floor and is no wider.",
      "readings": [
+      {
+       "from": "Three photos of printed parts in a real bin, low",
+       "value": 8.2
+      },
+      {
+       "from": "Three photos of printed parts in a real bin, high",
+       "value": 9.0
+      },
       {
        "from": "Milwaukee catalog photo",
        "value": 10.5
@@ -300,9 +312,17 @@
     },
     {
      "what": "Holder foot",
-     "use": 10.1,
-     "note": "How far the solid block at the foot of a holder reaches from the wall, just above the bevel. In a photo it extends 1.6 to 3.2 mm past the bevel onto the flat floor. The model adds the higher value to the 6.6 mm width of the bevel and rounds up.",
+     "use": 8.2,
+     "note": "How far the block at the foot of a holder reaches from the wall, just above the bevel. It ends on the flat floor, just past the bevel. An insert keeps 1.2 mm away from the model, which also clears the highest reading.",
      "readings": [
+      {
+       "from": "Photo of a printed insert in a real bin, its notch as the scale, low, ±1",
+       "value": 6.0
+      },
+      {
+       "from": "Photo of a printed insert in a real bin, its notch as the scale, high, ±1",
+       "value": 7.0
+      },
       {
        "from": "Photo of a real low-profile small bin, low",
        "value": 7.6
@@ -362,46 +382,46 @@
     "lean": 0.65,
     "insert_height": 34.7,
     "spare": 0.3,
-    "gap": 0.5,
+    "gap": 0.4,
     "ribs": [
      {
       "wall": "front",
-      "at": -32.2,
-      "width": 12,
-      "reach": 4.1,
+      "at": -34,
+      "width": 10,
+      "reach": 4.6,
       "top": 34.3,
       "kind": "pair",
-      "foot_reach": 10.1,
+      "foot_reach": 8.2,
       "foot_top": 10
      },
      {
       "wall": "front",
-      "at": 32.2,
-      "width": 12,
-      "reach": 4.1,
+      "at": 34,
+      "width": 10,
+      "reach": 4.6,
       "top": 34.3,
       "kind": "pair",
-      "foot_reach": 10.1,
+      "foot_reach": 8.2,
       "foot_top": 10
      },
      {
       "wall": "back",
-      "at": -32.2,
-      "width": 12,
-      "reach": 4.1,
+      "at": -34,
+      "width": 10,
+      "reach": 4.6,
       "top": 34.3,
       "kind": "pair",
-      "foot_reach": 10.1,
+      "foot_reach": 8.2,
       "foot_top": 10
      },
      {
       "wall": "back",
-      "at": 32.2,
-      "width": 12,
-      "reach": 4.1,
+      "at": 34,
+      "width": 10,
+      "reach": 4.6,
       "top": 34.3,
       "kind": "pair",
-      "foot_reach": 10.1,
+      "foot_reach": 8.2,
       "foot_top": 10
      }
     ],
@@ -454,9 +474,13 @@
     },
     {
      "what": "Holder position, long walls",
-     "use": 32.2,
-     "note": "Distance from the centre of the wall. The HumanCrafted insert is divided at the holders.",
+     "use": 34,
+     "note": "Distance from the centre of the wall, ±1 mm. The photo shows two holders on each long wall at 33 to 33.6 mm and at 35.1 to 35.7 mm from the middle of the two domes on the floor. The HumanCrafted insert is divided at the holders.",
      "readings": [
+      {
+       "from": "Photo of a printed ring in a real bin, mean of four holders, ±1",
+       "value": 34.3
+      },
       {
        "from": "HumanCrafted insert",
        "value": 32.2
@@ -554,12 +578,16 @@
     },
     {
      "what": "Holder projection",
-     "use": 4.1,
-     "note": "How far the holder stands out from the wall. A photo with a printed insert in the bin puts the end of the holder 40.5 mm from the middle of the bin, ±1. The HumanCrafted insert has notches 6.3 mm deep.",
+     "use": 4.6,
+     "note": "How far the fins stand out from the wall. They reach further near the floor than at the top, and the notch in an insert has to pass both.",
      "readings": [
       {
-       "from": "Photo from above of a printed insert in a real bin, ±1",
-       "value": 4.5
+       "from": "Three photos of printed parts in a real bin, at the top, ±0.7",
+       "value": 3.9
+      },
+      {
+       "from": "Three photos of printed parts in a real bin, near the floor, ±0.7",
+       "value": 4.8
       },
       {
        "from": "Milwaukee catalog photo",
@@ -573,9 +601,17 @@
     },
     {
      "what": "Holder width",
-     "use": 12,
-     "note": "A holder is two fins with a slot between them for the separator. Its foot runs down the bevel to the floor.",
+     "use": 10,
+     "note": "A holder is two fins with a slot between them for the separator. Its foot runs down the bevel to the floor and is no wider. The model is 1 mm wider than the holder, because the position of the holders is uncertain by about 1 mm.",
      "readings": [
+      {
+       "from": "Three photos of printed parts in a real bin, low",
+       "value": 8.2
+      },
+      {
+       "from": "Three photos of printed parts in a real bin, high",
+       "value": 9.0
+      },
       {
        "from": "Milwaukee catalog photo",
        "value": 10.5
@@ -588,9 +624,17 @@
     },
     {
      "what": "Holder foot",
-     "use": 10.1,
-     "note": "How far the solid block at the foot of a holder reaches from the wall, just above the bevel. In a photo it extends 1.6 to 3.2 mm past the bevel onto the flat floor. The model adds the higher value to the 6.6 mm width of the bevel and rounds up.",
+     "use": 8.2,
+     "note": "How far the block at the foot of a holder reaches from the wall, just above the bevel. It ends on the flat floor, just past the bevel. An insert keeps 1.2 mm away from the model, which also clears the highest reading.",
      "readings": [
+      {
+       "from": "Photo of a printed insert in a real bin, its notch as the scale, low, ±1",
+       "value": 6.0
+      },
+      {
+       "from": "Photo of a printed insert in a real bin, its notch as the scale, high, ±1",
+       "value": 7.0
+      },
       {
        "from": "Photo of a real low-profile small bin, low",
        "value": 7.6
@@ -659,7 +703,7 @@
     "lean": 1.8,
     "insert_height": 85.7,
     "spare": 0.3,
-    "gap": 0.25,
+    "gap": 0.6,
     "ribs": [],
     "blocks": [
      {
@@ -815,7 +859,7 @@
     "lean": 1.8,
     "insert_height": 85.7,
     "spare": 0.3,
-    "gap": 0.25,
+    "gap": 0.6,
     "ribs": [],
     "blocks": [
      {
@@ -1083,7 +1127,8 @@
       "w": 20,
       "d": 322,
       "top": 10,
-      "kind": "ridge"
+      "kind": "ridge",
+      "taper": 4
      },
      {
       "x": 69.8,
@@ -1091,23 +1136,26 @@
       "w": 20,
       "d": 322,
       "top": 10,
-      "kind": "ridge"
+      "kind": "ridge",
+      "taper": 4
      },
      {
       "x": -69.8,
       "y": 150.5,
       "w": 21.5,
       "d": 21,
-      "top": 32,
-      "kind": "gusset"
+      "top": 20,
+      "kind": "gusset",
+      "taper": 20
      },
      {
       "x": 69.8,
       "y": 150.5,
       "w": 21.5,
       "d": 21,
-      "top": 32,
-      "kind": "gusset"
+      "top": 20,
+      "kind": "gusset",
+      "taper": 20
      },
      {
       "x": -140,
@@ -1328,7 +1376,7 @@
     {
      "what": "Floor strip height",
      "use": 10,
-     "note": "A strip 19 mm wide at its base runs across the full depth of the floor between each front holder and the one behind it. The model is 20 mm wide.",
+     "note": "A strip 19 mm wide at its base runs across the full depth of the floor between each front holder and the one behind it. Its sides slope, and its flat top is about 11 mm wide. The model is 20 mm wide at the floor and 12 mm at the top.",
      "readings": [
       {
        "from": "Calipers in a real drawer, read from a photo",
@@ -1346,12 +1394,20 @@
     },
     {
      "what": "Gusset height",
-     "use": 32,
-     "note": "Two triangular ribs stand beside each back holder and reach 21 mm from the wall along the floor. Three photos give 15 to 18 mm, and an owner estimates 30 mm by eye. The front holders have none in the photos. The model uses the highest value, because a groove that is too tall still fits and one that is too low lifts the insert.",
+     "use": 20,
+     "note": "Two triangular ribs stand beside each back holder. They slope from the wall down to the floor, 21 mm in front of it. Photos give 15 to 20 mm at the wall, and an owner estimated 30 mm by eye. The front holders have none in the photos. The roof over them in an insert rises at 45 degrees and clears ribs up to 24 mm.",
      "readings": [
       {
-       "from": "Photos of a 3-drawer box with a tape measure",
+       "from": "Three photos of a 3-drawer box, solved together",
        "value": 17
+      },
+      {
+       "from": "Photo of a 3-drawer box, compared with the bevel at the floor, low",
+       "value": 15.5
+      },
+      {
+       "from": "Photo of a 3-drawer box, compared with the bevel at the floor, high",
+       "value": 19.9
       }
      ]
     },
@@ -1555,7 +1611,8 @@
       "w": 20,
       "d": 322,
       "top": 10,
-      "kind": "ridge"
+      "kind": "ridge",
+      "taper": 4
      },
      {
       "x": 69.8,
@@ -1563,23 +1620,26 @@
       "w": 20,
       "d": 322,
       "top": 10,
-      "kind": "ridge"
+      "kind": "ridge",
+      "taper": 4
      },
      {
       "x": -69.8,
       "y": 150.5,
       "w": 21.5,
       "d": 21,
-      "top": 32,
-      "kind": "gusset"
+      "top": 20,
+      "kind": "gusset",
+      "taper": 20
      },
      {
       "x": 69.8,
       "y": 150.5,
       "w": 21.5,
       "d": 21,
-      "top": 32,
-      "kind": "gusset"
+      "top": 20,
+      "kind": "gusset",
+      "taper": 20
      },
      {
       "x": -140,
@@ -1781,7 +1841,7 @@
     {
      "what": "Floor strip height",
      "use": 10,
-     "note": "A strip 19 mm wide at its base runs across the full depth of the floor between each front holder and the one behind it. The model is 20 mm wide. Assumed to match the drawer that was measured.",
+     "note": "A strip 19 mm wide at its base runs across the full depth of the floor between each front holder and the one behind it. Its sides slope, and its flat top is about 11 mm wide. The model is 20 mm wide at the floor and 12 mm at the top. Assumed to match the drawer that was measured.",
      "readings": [
       {
        "from": "Calipers in a real drawer, read from a photo",
@@ -1799,12 +1859,20 @@
     },
     {
      "what": "Gusset height",
-     "use": 32,
-     "note": "Two triangular ribs stand beside each back holder and reach 21 mm from the wall along the floor. Three photos give 15 to 18 mm, and an owner estimates 30 mm by eye. The front holders have none in the photos. Assumed to match the 3-drawer box. The model uses the highest value, because a groove that is too tall still fits and one that is too low lifts the insert.",
+     "use": 20,
+     "note": "Two triangular ribs stand beside each back holder. They slope from the wall down to the floor, 21 mm in front of it. Photos give 15 to 20 mm at the wall, and an owner estimated 30 mm by eye. The front holders have none in the photos. The roof over them in an insert rises at 45 degrees and clears ribs up to 24 mm. Assumed to match the 3-drawer box.",
      "readings": [
       {
-       "from": "Photos of a 3-drawer box with a tape measure",
+       "from": "Three photos of a 3-drawer box, solved together",
        "value": 17
+      },
+      {
+       "from": "Photo of a 3-drawer box, compared with the bevel at the floor, low",
+       "value": 15.5
+      },
+      {
+       "from": "Photo of a 3-drawer box, compared with the bevel at the floor, high",
+       "value": 19.9
       }
      ]
     },
@@ -2016,7 +2084,8 @@
       "w": 17,
       "d": 322,
       "top": 6.5,
-      "kind": "ridge"
+      "kind": "ridge",
+      "taper": 2.5
      },
      {
       "x": 0,
@@ -2024,7 +2093,8 @@
       "w": 17,
       "d": 322,
       "top": 6.5,
-      "kind": "ridge"
+      "kind": "ridge",
+      "taper": 2.5
      },
      {
       "x": 106,
@@ -2032,7 +2102,8 @@
       "w": 17,
       "d": 322,
       "top": 6.5,
-      "kind": "ridge"
+      "kind": "ridge",
+      "taper": 2.5
      }
     ]
    },
@@ -2196,7 +2267,7 @@
     {
      "what": "Floor strip height",
      "use": 6.5,
-     "note": "A strip about 17 mm wide runs across the full depth of the floor between each front holder and the one behind it. This drawer has no gussets and no floor fins.",
+     "note": "A strip about 17 mm wide runs across the full depth of the floor between each front holder and the one behind it. Its sides slope, and its flat top is about 11 mm wide. The model is 17 mm wide at the floor and 12 mm at the top. This drawer has no gussets and no floor fins.",
      "readings": [
       {
        "from": "Calipers in a real drawer, read from a photo",
@@ -2382,7 +2453,8 @@
       "w": 20,
       "d": 322,
       "top": 10,
-      "kind": "ridge"
+      "kind": "ridge",
+      "taper": 4
      },
      {
       "x": 69.8,
@@ -2390,23 +2462,26 @@
       "w": 20,
       "d": 322,
       "top": 10,
-      "kind": "ridge"
+      "kind": "ridge",
+      "taper": 4
      },
      {
       "x": -69.8,
       "y": 150.5,
       "w": 21.5,
       "d": 21,
-      "top": 32,
-      "kind": "gusset"
+      "top": 20,
+      "kind": "gusset",
+      "taper": 20
      },
      {
       "x": 69.8,
       "y": 150.5,
       "w": 21.5,
       "d": 21,
-      "top": 32,
-      "kind": "gusset"
+      "top": 20,
+      "kind": "gusset",
+      "taper": 20
      },
      {
       "x": -140,
@@ -2608,7 +2683,7 @@
     {
      "what": "Floor strip height",
      "use": 10,
-     "note": "A strip 19 mm wide at its base runs across the full depth of the floor between each front holder and the one behind it. The model is 20 mm wide. Assumed to match the drawer that was measured.",
+     "note": "A strip 19 mm wide at its base runs across the full depth of the floor between each front holder and the one behind it. Its sides slope, and its flat top is about 11 mm wide. The model is 20 mm wide at the floor and 12 mm at the top. Assumed to match the drawer that was measured.",
      "readings": [
       {
        "from": "Calipers in a real drawer, read from a photo",
@@ -2626,12 +2701,20 @@
     },
     {
      "what": "Gusset height",
-     "use": 32,
-     "note": "Two triangular ribs stand beside each back holder and reach 21 mm from the wall along the floor. Three photos give 15 to 18 mm, and an owner estimates 30 mm by eye. The front holders have none in the photos. Assumed to match the 3-drawer box. The model uses the highest value, because a groove that is too tall still fits and one that is too low lifts the insert.",
+     "use": 20,
+     "note": "Two triangular ribs stand beside each back holder. They slope from the wall down to the floor, 21 mm in front of it. Photos give 15 to 20 mm at the wall, and an owner estimated 30 mm by eye. The front holders have none in the photos. The roof over them in an insert rises at 45 degrees and clears ribs up to 24 mm. Assumed to match the 3-drawer box.",
      "readings": [
       {
-       "from": "Photos of a 3-drawer box with a tape measure",
+       "from": "Three photos of a 3-drawer box, solved together",
        "value": 17
+      },
+      {
+       "from": "Photo of a 3-drawer box, compared with the bevel at the floor, low",
+       "value": 15.5
+      },
+      {
+       "from": "Photo of a 3-drawer box, compared with the bevel at the floor, high",
+       "value": 19.9
       }
      ]
     },
@@ -2847,7 +2930,8 @@
       "w": 17,
       "d": 322,
       "top": 6.5,
-      "kind": "ridge"
+      "kind": "ridge",
+      "taper": 2.5
      },
      {
       "x": 0,
@@ -2855,7 +2939,8 @@
       "w": 17,
       "d": 322,
       "top": 6.5,
-      "kind": "ridge"
+      "kind": "ridge",
+      "taper": 2.5
      },
      {
       "x": 106,
@@ -2863,7 +2948,8 @@
       "w": 17,
       "d": 322,
       "top": 6.5,
-      "kind": "ridge"
+      "kind": "ridge",
+      "taper": 2.5
      }
     ]
    },
@@ -3027,7 +3113,7 @@
     {
      "what": "Floor strip height",
      "use": 6.5,
-     "note": "A strip about 17 mm wide runs across the full depth of the floor between each front holder and the one behind it. This drawer has no gussets and no floor fins. Assumed to match the drawer that was measured.",
+     "note": "A strip about 17 mm wide runs across the full depth of the floor between each front holder and the one behind it. Its sides slope, and its flat top is about 11 mm wide. The model is 17 mm wide at the floor and 12 mm at the top. This drawer has no gussets and no floor fins. Assumed to match the drawer that was measured.",
      "readings": [
       {
        "from": "Calipers in a real drawer, read from a photo",

@@ -30,7 +30,8 @@ def _points(line):
 # --- the catalogue ---
 
 def holder_boxes(container):
-    """The visible parts of each holder as (name, [x, y, z], [dx, dy, dz]), inside its keep-out box.
+    """The visible parts of each holder as (name, [x, y, z], [dx, dy, dz], taper), inside its keep-out box. The taper is how
+    much further in its left, front, right and back sides are at the top.
 
     The keep-out sizes are the evidence. Only the split into parts is drawn from the photos: a pair is two
     fins with the separator's slot between them, a ladder the same but raised, a ledge a shelf, a housing one box.
@@ -55,12 +56,13 @@ def holder_boxes(container):
             at, size = [u, v], [fin, reach + lean]
             if not horizontal:
                 at, size = at[::-1], size[::-1]
-            out.append((f"Holder {n}.{m}", [*at, z0], [*size, top - z0]))
-    for n, b in enumerate(container.blocks, 1):
+            out.append((f"Holder {n}.{m}", [*at, z0], [*size, top - z0], (0, 0, 0, 0)))
+    raised = container.obstacles()[-len(container.blocks):] if container.blocks else []
+    for n, (b, o) in enumerate(zip(container.blocks, raised), 1):
         width, depth = (b["across"], b["across"]) if b["kind"] == "dome" else (b["w"], b["d"])
         thick = 1.5 if b["kind"] == "gusset" else width
         for m, x in enumerate(sorted({b["x"] - width / 2, b["x"] + width / 2 - thick}), 1):
-            out.append((f"{'Dome' if b['kind'] == 'dome' else 'Floor'} {n}" + (f" rib {m}" if thick < width else ""), [x, b["y"] - depth / 2, 0], [thick, depth, b["top"]]))
+            out.append((f"{'Dome' if b['kind'] == 'dome' else 'Floor'} {n}" + (f" rib {m}" if thick < width else ""), [x, b["y"] - depth / 2, 0], [thick, depth, b["top"]], o.taper))
     return out
 
 
@@ -131,15 +133,20 @@ def _drawn(form, other, slot, depth, widest, arrow):
 
 
 def _under(insert, item, pocket):
-    """What a pocket clears on the floor, as (width, height, height of the roof over it, width of the flat part of the roof), or None."""
+    """What a pocket clears on the floor, or None. The hollow, as its width, its height, the height of its roof, the width of
+    the flat part of the roof and whether the roof leans to one side only. Then the raised part: its height, and how much further
+    in its sides are at the top."""
     low, found = insert.level(item), None
     x0, y0, x1, y1 = pocket.bounds
+    raised = insert.blank.container.obstacles()
     for h in insert.blank.hollows:
         a, b, c, d = h.bounds
         if 0 < low - h.apex < 5 and a < x1 and c > x0 and b < y1 and d > y0 and pocket.intersects(box(*h.bounds)):
             if not found or h.apex > found[1] + found[2]:
-                wide = min(c - a, d - b)
-                found = wide, h.top, h.rise, wide - 2 * h.rise if h.flat else 0
+                one = sum(map(abs, h.slopes)) == 1
+                wide = h.rise if one else min(c - a, d - b)
+                part = max((o for o in raised if o.kind == h.kind and box(*h.bounds).covers(box(*o.bounds))), key=lambda o: o.top)
+                found = wide, h.top, h.rise, wide - 2 * h.rise if h.flat else 0, one, part.top, max(part.taper)
     return found
 
 

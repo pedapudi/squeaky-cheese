@@ -32,7 +32,7 @@ const lean = (t, h) => Math.tan((t.lean || 0) * Math.PI / 180) * Math.max(0, h -
 const profile = (t, half = t.width / 2) => { const a = half - t.bevel_run, r = t.bevel_rise, top = half + lean(t, t.height); return `M${-top} ${t.height}L${-half} ${r}L${-a} 0L${a} 0L${half} ${r}L${top} ${t.height}`; };
 // The same outline cut off at height h, closed, moved in by g.
 const filled = (t, h, g = 0) => { const half = t.width / 2 - g, a = half - t.bevel_run, r = Math.min(t.bevel_rise, h), at = t.bevel_rise ? half - t.bevel_run * (1 - r / t.bevel_rise) : half, top = at + lean(t, h); return `M${-top} ${h}L${-at} ${r}L${-a} 0L${t.half ? `${-g} 0L${-g} ${h}` : `${a} 0L${at} ${r}L${top} ${h}`}Z`; };
-export const holderRects = (holders, side) => holders.map(([, p, s]) => `<rect x="${p[0]}" y="${p[side ? 2 : 1]}" width="${s[0]}" height="${s[side ? 2 : 1]}"/>`).join('');
+export const holderRects = (holders, side) => holders.map(([, [x, y, z], [w, d, h], t]) => side ? `<path d="M${x} ${z}H${x + w}L${x + w - t[2]} ${z + h}H${x + t[0]}Z"/>` : `<rect x="${x}" y="${y}" width="${w}" height="${d}"/>`).join('');
 
 // Side view: the space for an insert up to height h in colour, holders in red, walls and floor as a line.
 export const sideView = (t, holders, h, colour, line, gap = 0, inside = '') => { const id = 'c' + ++clips; return `<clipPath id="${id}"><path d="${filled(t, t.height)}"/></clipPath><path d="${filled(t, h, gap)}" fill="${colour}"/><g fill="${RED}" clip-path="url(#${id})">${holderRects(holders, true)}</g>${inside}<path d="${profile(t)}" ${line}/>`; };

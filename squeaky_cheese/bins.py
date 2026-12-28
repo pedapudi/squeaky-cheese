@@ -32,10 +32,11 @@ class Obstacle:
     bounds: tuple
     top: float
     kind: str
+    taper: tuple = (0, 0, 0, 0)  # how much further in each of the bounds is at the top than on the floor
 
     def shape(self, grow=0.0, z=0.0):
         """Its outline at height z. A dome is round at the top, so in its last HANG it gets narrower by at least what is climbed."""
-        x0, y0, x1, y1 = self.bounds
+        x0, y0, x1, y1 = (v + s * t * min(z / self.top, 1) for v, s, t in zip(self.bounds, (1, 1, -1, -1), self.taper))
         if self.kind == "dome":
             return Point((x0 + x1) / 2, (y0 + y1) / 2).buffer((x1 - x0) / 2 + grow - max(z - max(self.top - HANG, 0), 0), quad_segs=8)
         return box(x0 - grow, y0 - grow, x1 + grow, y1 + grow)
@@ -97,8 +98,10 @@ class Container:
                 v0, v1 = sorted((sign * (half - reach), sign * (half + 5)))
                 out.append(Obstacle((u0, v0, u1, v1) if horizontal else (v0, u0, v1, u1), top, rib["kind"]))
         for b in self.blocks:
-            w, d = b["w"] / 2, b["d"] / 2
-            out.append(Obstacle((b["x"] - w, b["y"] - d, b["x"] + w, b["y"] + d), b["top"], b["kind"]))
+            w, d, t = b["w"] / 2, b["d"] / 2, b.get("taper", 0)
+            # A gusset slopes down from the wall behind it. A strip is narrower at its top, on both sides.
+            taper = ((0, t, 0, 0) if b["y"] > 0 else (0, 0, 0, t)) if b["kind"] == "gusset" else (t, 0, t, 0) if w < d else (0, t, 0, t)
+            out.append(Obstacle((b["x"] - w, b["y"] - d, b["x"] + w, b["y"] + d), b["top"], b["kind"], taper))
         return out
 
     def section(self, z, inset=0.0):

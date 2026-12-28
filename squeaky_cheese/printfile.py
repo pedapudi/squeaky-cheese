@@ -10,16 +10,18 @@ import trimesh
 from .blank import fits
 from .insert import tiers
 from .limits import BRIM, BRIM_GAP
-from .solid import brim, build, gauge, to_trimesh
+from .solid import brim, build, gauge, support, to_trimesh
 
 APART = 5  # between the brims of two pieces in one file
 BRIM_SETTING = (f"The 3mf file contains the brim: a ring one layer high around each part, {BRIM_GAP:g} mm away from it. Leave the brim of the slicer off. "
                 f"An stl file has no brim, so turn on an outer brim {BRIM:g} mm wide in the slicer.")
+SUPPORT = ("The 3mf file contains a support, a grid of thin ribs in the hollow under the insert. Leave the supports of the slicer off, and pull the "
+           "grid out from below after the print. An stl file does not contain it, so turn on supports in the slicer.")
 
 
 @dataclass
 class Piece:
-    """One body to print, with its brim."""
+    """One body to print, with its brim. A support under it is a part of the brim: both come off after the print."""
     name: str
     mesh: trimesh.Trimesh
     brim: trimesh.Trimesh
@@ -36,8 +38,9 @@ def pieces(project, part="insert"):
     for insert in tiers(project)[:None if part == "insert" else 1]:
         for blank in insert.parts:
             solid = (build if part == "insert" else gauge)(insert, blank)
+            off = brim(solid, blank.nozzle) + support(blank) if part == "insert" else brim(solid, blank.nozzle)
             tier = f"{insert.name} tier" if insert.name and part == "insert" else ""
-            piece = Piece(tier or blank.name or part, to_trimesh(solid), to_trimesh(brim(solid, blank.nozzle)))
+            piece = Piece(tier or blank.name or part, to_trimesh(solid), to_trimesh(off))
             if project.ironing and part == "insert":
                 # The topmost layer of a tier with posts is the ends of the posts, so there the slicer has to iron the pocket floors too.
                 piece.ironing = "top" if blank.seat is not None and blank.post_outlines else "topmost"
@@ -65,6 +68,7 @@ def write(project, folder, part="insert", format="3mf"):
             for piece in made:
                 z.writestr(f"{name}-{piece.name.replace(' ', '-')}.stl", piece.mesh.export(file_type="stl"))
     return {"path": str(f), "nozzle": project.nozzle, "brim": BRIM_SETTING,
+            **({"support": SUPPORT} if part == "insert" and any(not support(b).is_empty() for i in tiers(project) for b in i.parts) else {}),
             "parts": [{"part": piece.name, "size": np.round(piece.mesh.extents, 1).tolist()} for piece in made],
             "volume_cm3": round(sum(piece.mesh.volume for piece in made) / 1000, 1),
             "watertight": all(bool(piece.mesh.is_watertight) for piece in made)}
