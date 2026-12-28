@@ -260,7 +260,8 @@ class Blank:
         that closes above every hollow below the pocket."""
         def clear(z):
             if z not in self._usable:
-                self._usable[z] = self.region(z, WALL - GRAIN / 2)  # so that the rounded result passes check(), which allows GRAIN
+                # Rounding moves a pocket by up to GRAIN / 2, so a little more is allowed here. check() allows GRAIN.
+                self._usable[z] = self.region(z, WALL - 0.6 * GRAIN)
             return self._usable[z].holds(shape)
         lid = self.container.insert_height
         closed = max((top for around, top in self._closing if around.intersects(shape)), default=0.0)

@@ -119,9 +119,10 @@ def test_new_paper_size_corrects_traced_outlines(data):
 
 def test_half_a_bin_is_offered_but_only_a_person_chooses_it():
     id = ops.create_project(name="Bar")["id"]
-    ops.add_shape(project=id, name="Bar", shape="rectangle", length=84, width=70, thickness=10)
+    ops.add_shape(project=id, name="Bar", shape="rectangle", length=83, width=70, thickness=10)
     offered = ops.choices(project=id)["bins"]
     assert "low-profile-small" not in offered and offered.index("low-profile-large-half") < offered.index("low-profile-large")
     assert ops.arrange(project=id)["bin"] == "low-profile-large"
-    p = ops.update_project(project=id, bin="low-profile-large-half")
-    assert not errors(ops.arrange(project=id))
+    for half in ("low-profile-large-half", "organizer-large-half"):  # the pocket touches the least wall beside the seam
+        p = ops.update_project(project=id, bin=half)
+        assert not errors(ops.arrange(project=id))
